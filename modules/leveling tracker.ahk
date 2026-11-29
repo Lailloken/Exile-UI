@@ -3275,7 +3275,7 @@ Leveltracker_Progress(mode := 0) ;advances the guide and redraws the overlay
 	Gui, %GUI_name_main%: Show, % "NA w" width
 
 	Gui, %GUI_back%: New, % "-DPIScale +LastFound -Caption +AlwaysOnTop +ToolWindow +E0x02000000 +E0x00080000 HWNDleveltracker_back" (vars.leveltracker.hover ? "" : " +E0x20")
-	Gui, %GUI_back%: Color, Purple
+	Gui, %GUI_back%: Color, Black
 	Gui, %GUI_back%: Margin, 0, 0
 	WinSet, TransColor, % "Purple" (settings.leveltracker.trans = 5 ? "" : " " 100 + settings.leveltracker.trans * 31)
 	Gui, %GUI_back%: Font, % "s"settings.leveltracker.fSize " cWhite", % vars.system.font

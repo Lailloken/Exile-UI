@@ -4338,7 +4338,7 @@ Settings_menu(section := "", mode := 0, NA := 1) ;mode parameter is used when ma
 
 	vars.settings.GUI_toggle := toggle := !toggle, GUI_name := "settings_menu" toggle
 	Gui, %GUI_name%: New, % "-DPIScale -Caption +LastFound +AlwaysOnTop +ToolWindow +E0x02000000 +E0x00080000 HWNDsettings_menu", LLK-UI: Settings Menu (%section%)
-	Gui, %GUI_name%: Color, Purple
+	Gui, %GUI_name%: Color, Black
 	WinSet, TransColor, Purple
 	Gui, %GUI_name%: Margin, % vars.settings.xMargin, % vars.settings.line1
 	Gui, %GUI_name%: Font, % "s" settings.general.fSize - 2 " cWhite", % vars.system.font
@@ -6743,7 +6743,7 @@ Settings_CharTracking(mode, wEdits := "", yCoord := 0)
 	vars.hwnd.settings.save_buildinfo := hwnd
 
 	If (mode = "general" && settings.general.character || mode = "leveltracker")
-		Gui_Label(GUI, (mode = "leveltracker" && !char ? "Hidden " : "") "xp y+0 w" (mode = "general" ? wChar2 : wChar) " Center gSettings_CharTracking2", Lang_Trans("global_update"), "settings_active character whois", ["hwnd.settings.refresh_class", "_bar"], [0, 0, !build, 0],,, cButtons)
+		Gui_Label(GUI, (mode = "leveltracker" && !char ? "Hidden " : "") "xp y+0 w" (mode = "general" ? wChar2 : wChar) " Center gSettings_CharTracking2", Lang_Trans("global_update"), "settings_active character whois", ["hwnd.settings.refresh_class", "_bar"], [0, 0, (mode = "general" && !build), 0],,, cButtons)
 		, Gui_Label(GUI, (mode = "leveltracker" && !char ? "" : "Hidden ") "xp yp wp",,, ["hwnd.settings.filler", "_bar"])
 
 	Gui_Label(GUI, "ys x+0 w" wEdits,, "settings_" (mode = "general" ? "active character" : "leveltracker character info"),, [0, 1, 0, (mode = "general" && !settings.general.character)],,, "0x50" cButtons2)
@@ -6753,17 +6753,9 @@ Settings_CharTracking(mode, wEdits := "", yCoord := 0)
 	Gui, %GUI%: Add, Edit, % "xp yp wp hp cBlack HWNDhwnd1 LowerCase gSettings_CharTracking2", % char_text
 
 	If (mode = "general" && settings.general.character || mode = "leveltracker")
-		Gui_Label(GUI, "xs xp y+0 wp h" fHeight - 2 " 0x200", " " Lang_Trans("system_parenthesis",, [(level ? level : "00")]) " " (level ? vars.log.character_class : Lang_Trans("m_permission_unknown")), "settings_ascendancy",, [0, 0, 0, !build],,, 0)
+		Gui_Label(GUI, "xs xp y+0 wp h" fHeight - 2 " 0x200", " " Lang_Trans("system_parenthesis",, [(level ? level : "00")]) " " (level ? vars.log.character_class : Lang_Trans("m_permission_unknown")), "settings_ascendancy",, [0, 0, 0, (mode = "general" && !build)],,, 0)
 	Gui, %GUI%: Font, % "s" settings.general.fSize
 	vars.hwnd.settings.charinfo := hwnd1
-	ControlGetPos, xEdit1, yEdit1, wEdit1, hEdit1,, ahk_id %hwnd1%
-
-	If bla && (mode = "general" && settings.general.character || mode = "leveltracker" && char)
-	{
-		Gui, %GUI%: Add, Pic, % "ys x+4 " (valid_char ? "y" yEdit1 + 1 + fHeight//2 : "yp+2") " w" fHeight - 4 " h-1 BackgroundTrans HWNDhwnd1", % "HBitmap:*" vars.pics.global.reload
-		Gui_Label(GUI, "xp-4 y" yEdit1 " w" fHeight + 3 + (fHeight//10) . (valid_char ? " h" 2*fHeight : "") " gSettings_CharTracking2",, "settings_active character whois|", ["hwnd.settings.refresh_class", "_bar"], [0, slop, 0, slop], radius,, (valid_char ? cButtons : ""))
-		vars.hwnd.settings.refresh_class_pic := vars.hwnd.help_tooltips["settings_active character whois"] := hwnd1, reload_button := 1
-	}
 
 	If vars.log.level && settings.features.maptracker && settings.maptracker.character || (mode = "leveltracker")
 	{

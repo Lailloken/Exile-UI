@@ -1983,7 +1983,7 @@ Lootfilter_Match(array, dev_check := 0)
 			object.matches[basetype] := 1
 		Else If class || mirrored || corrupted || links || ilvl || influence || eaterexarch || rarity || IDed || quality || fractured || memstrands || imbued || synth || anyenchantment || hascruciblepassivetree || sockets || gemlevel
 		|| transfigured || replica || foulborn || blight_ravaged || blight || maptier || implicit || stacksize || explicit || passivenum || socketgroup || corruptedmods || unidentifiedtier || baseevasion || baseenergyshield
-		|| basearmour || waystonetier || hasvaaluniquemod || isvaalunique
+		|| basearmour || waystonetier || hasvaaluniquemod || isvaalunique || isfated
 			object.matches[basename] := 1
 	}
 

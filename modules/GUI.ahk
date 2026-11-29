@@ -52,9 +52,9 @@
 
 	pBitmap := Gdip_CreateBitmap(size.w, size.h), G := Gdip_GraphicsFromImage(pBitmap,, (is_window ? 3 : 4)), Gdip_SetPixelOffsetMode(G, 4)
 	If !brushes[0]
-		brushes[0] := Gdip_BrushCreateSolid(0xFF000000)
-	If !is_window && LLK_HasVal(rounded_corners, 1)
-		Gdip_FillRectangle(G, brushes[0], 0, 0, size.w, size.h)
+		brushes[0] := Gdip_BrushCreateSolid(0xFF000000), brushes["800080"] := Gdip_BrushCreateSolid(0xFF800080)
+	If LLK_HasVal(rounded_corners, 1)
+		Gdip_FillRectangle(G, brushes[(!is_window ? 0 : "800080")], 0, 0, size.w, size.h)
 
 	For index, hex in border
 	{
@@ -184,7 +184,7 @@ Gui_DropDownList(object, coord_array, align := "", altsubmit := 0, prev_align :=
 
 	type := object.type
 	Gui, DDL: New, -Caption -DPIScale +LastFound +ToolWindow +AlwaysOnTop +E0x02000000 +E0x00080000 HWNDhwnd_ddl, Exile UI: Drop-Down List
-	Gui, DDL: Color, Purple
+	Gui, DDL: Color, Black
 	WinSet, TransColor, Purple
 	Gui, DDL: Font, % "s" object.fSize " cWhite", % vars.system.font
 	Gui, DDL: Margin, % (object.type = "minimap" ? settings.lootfilter.fWidth//2 : 0), % (object.type = "minimap" ? settings.lootfilter.fWidth//2 : 0)
@@ -310,7 +310,7 @@ Gui_HelpToolTip(HWND_key)
 
 	toggle := !toggle, GUI_name := "help_tooltip" toggle, fHeight := settings.general.fHeight
 	Gui, %GUI_name%: New, -Caption -DPIScale +LastFound +AlwaysOnTop +ToolWindow +E0x20 +E0x02000000 +E0x00080000 HWNDtooltip
-	Gui, %GUI_name%: Color, Purple
+	Gui, %GUI_name%: Color, Black
 	WinSet, TransColor, Purple
 	Gui, %GUI_name%: Margin, % fHeight//2, % fHeight//3
 	Gui, %GUI_name%: Font, % "s" settings.general.fSize - 2 " cWhite", % vars.system.font
@@ -687,7 +687,7 @@ Gui_MsgBox(usecase, title := "exile ui", text := "[]", coords := "[]", choices :
 
 	GUI := "MsgBox_" LLK_StringReplace(usecase, [[" ", "_"], ["-", "_"]]), fHeight := settings.general.fHeight
 	Gui, %GUI%: New, -DPIScale -Caption +LastFound +AlwaysOnTop +ToolWindow HWNDhwnd_msgbox +E0x02000000 +E0x00080000
-	Gui, %GUI%: Color, Purple
+	Gui, %GUI%: Color, Black
 	WinSet, TransColor, Purple
 	Gui, %GUI%: Margin, % fHeight//2, % fHeight//3
 	Gui, %GUI%: Font, % "Bold s" settings.general.fSize " cWhite", % vars.system.font
@@ -1272,7 +1272,7 @@ LLK_ToolTip(message, duration := 1, x := "", y := "", name := "", color := "Whit
 	yPos := InStr(y, "+") || InStr(y, "+-") ? vars.general.yMouse + StrReplace(y, "+") : (y != "") ? y : vars.general.yMouse
 
 	Gui, tooltip%name%: New, % "-DPIScale +E0x20 +LastFound +AlwaysOnTop +ToolWindow -Caption +E0x02000000 +E0x00080000 HWNDhwnd"
-	Gui, tooltip%name%: Color, Purple
+	Gui, tooltip%name%: Color, Black
 	Gui, tooltip%name%: Margin, % settings.general.fHeight//2, % settings.general.fHeight//3
 	WinSet, TransColor, % "Purple" (trans != 255 ? " " trans : "")
 	Gui, tooltip%name%: Font, % "s" size* (name = "update" ? 1.4 : 1) " cWhite", % vars.system.font
