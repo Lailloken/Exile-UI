@@ -3210,14 +3210,14 @@ Leveltracker_Progress(mode := 0) ;advances the guide and redraws the overlay
 		width += 1
 	exp := Leveltracker_Experience("", 1), exp := (InStr(exp, "100%") && InStr(exp, "|") ? StrReplace(exp, "100%") : exp), gear_rdy := (settings.leveltracker.geartracker && vars.leveltracker.gear_ready)
 
-	If (prev_settings != settings.leveltracker.fSize "|" (vars.poe_version ? Lang_Trans("lvltracker_exp") " +99" : exp) "|" gear_rdy "|" (vars.poe_version && settings.leveltracker.recommend) "|" settings.leveltracker.timer)
+	If (prev_settings != settings.leveltracker.fSize "|" (vars.poe_version ? Lang_Trans("m_general_level") . Lang_Trans("global_colon") " +99" : exp) "|" gear_rdy "|" (vars.poe_version && settings.leveltracker.recommend) "|" settings.leveltracker.timer)
 	{
-		dimensions := [(vars.poe_version ? Lang_Trans("lvltracker_exp") " +99" : (Blank(exp) ? "1" : exp)), (settings.leveltracker.timer ? "99:59:59" : "")]
-		dimensions.Push((gear_rdy ? Lang_Trans("lvltracker_gearready") : (vars.poe_version && settings.leveltracker.recommend ? "99.5 | 99 | 99.5")))
-		LLK_PanelDimensions(dimensions, settings.leveltracker.fSize, wExp, hExp)
+		dimensions := [(vars.poe_version ? " " Lang_Trans("m_general_level") . Lang_Trans("global_colon") " +99 " : " " (Blank(exp) ? "1" : exp) " "), (settings.leveltracker.timer ? " 99:59:59 " : "")]
+		dimensions.Push((gear_rdy ? Lang_Trans("lvltracker_gearready") : (vars.poe_version && settings.leveltracker.recommend ? "99.5 | 99 | 99.5" : "")))
+		LLK_PanelDimensions(dimensions, settings.leveltracker.fSize, wExp, hExp,,, 0)
 		While Mod(wExp, 2)
 			wExp += 1
-		prev_settings := settings.leveltracker.fSize "|" (vars.poe_version ? Lang_Trans("lvltracker_exp") " +99" : exp) "|" gear_rdy "|" (vars.poe_version && settings.leveltracker.recommend) "|" settings.leveltracker.timer
+		prev_settings := settings.leveltracker.fSize "|" (vars.poe_version ? Lang_Trans("m_general_level") . Lang_Trans("global_colon") " +99" : exp) "|" gear_rdy "|" (vars.poe_version && settings.leveltracker.recommend) "|" settings.leveltracker.timer
 	}
 
 	wButtons := Round(settings.leveltracker.fWidth*2)
@@ -3250,7 +3250,7 @@ Leveltracker_Progress(mode := 0) ;advances the guide and redraws the overlay
 	If vars.log.level
 	{
 		level_diff := vars.log.level - vars.log.arealevel
-		exp_info := vars.poe_version ? (RegExMatch(vars.log.areaID, "i)^hideout|_town$") ? "" : Lang_Trans("lvltracker_exp") " " (level_diff > 0 ? "+" : "") level_diff) : Leveltracker_Experience("", 1)
+		exp_info := vars.poe_version ? (RegExMatch(vars.log.areaID, "i)^hideout|_town$") ? "" : Lang_Trans("m_general_level") . Lang_Trans("global_colon") " " (level_diff > 0 ? "+" : "") level_diff) : Leveltracker_Experience("", 1)
 		If !vars.poe_version
 			color := " c" (!InStr(exp_info, "100%") ? (InStr(exp_info, "+") && IsNumber(target_lvl := db.leveltracker.arealvls[vars.leveltracker.guide.target_area]) && target_lvl > vars.log.arealevel ? "Fuchsia" : "Red") : "Lime")
 		Else
@@ -3262,7 +3262,7 @@ Leveltracker_Progress(mode := 0) ;advances the guide and redraws the overlay
 		iArea := LLK_HasVal(db.leveltracker.areas[vars.log.act], vars.log.areaID,,,, 1), recommendation := db.leveltracker.areas[vars.log.act][iArea].recommendation
 
 	Gui, %GUI_name_main%: Font, % "s" settings.leveltracker.fSize - 2
-	Gui, %GUI_name_main%: Add, Text, % "Section xs w" wExp2 . (time ? " y+-1" : (offset > 0 ? " x" offset//2 : "") " y+-2") " h" fHeight " BackgroundTrans HWNDhwnd_leftpanel Center" (recommendation ? "" : " cLime")
+	Gui, %GUI_name_main%: Add, Text, % "Section xs w" wExp2 . (time ? " y+-1" : (offset > 0 ? " x" offset//2 : "") " y+-2") " h" fHeight " 0x200 BackgroundTrans HWNDhwnd_leftpanel Center" (recommendation ? "" : " cLime")
 	, % (recommendation ? StrReplace(recommendation, "|", "| " vars.log.level " |") : (gear_rdy ? Lang_Trans("lvltracker_gearready") : ""))
 	Gui, %GUI_name_main%: Font, % "s" settings.leveltracker.fSize
 	Gui, %GUI_name_main%: Add, Text, % "ys x+-1 hp BackgroundTrans Center w" wButtons, % "<"
