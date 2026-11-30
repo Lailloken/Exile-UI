@@ -1845,16 +1845,17 @@ Settings_general()
 	Gui, %GUI%: Add, Text, % "Section x" vars.settings.x_anchor " y+" vars.settings.spacing " BackgroundTrans", % Lang_Trans("global_ui")
 	Gui, %GUI%: Font, norm
 
+	Gui_Label(GUI, "ys gSettings_general2", " " Lang_Trans("global_animations") " ", "settings_animations", "hwnd.settings.animations", 1,,, cButtons, settings.general.animations.enable)
+
 	DDL := []
 	Loop, Files, data\*, R
 		If (A_LoopFileName = "client.txt")
 			parse := StrReplace(StrReplace(A_LoopFilePath, "data\"), "\client.txt"), DDL.Push(parse)
 	If (dev || DDL.Count() > 1)
 		LLK_PanelDimensions(ddl, fSize, wDDL, hDDL)
-		, Gui_Label(GUI, "ys", " " Lang_Trans("m_general_language",,, 1) " ", "settings_lang language",, [1, 0, 1, 0])
+		, Gui_Label(GUI, "ys", " " Lang_Trans("m_general_language", 5) " ", "settings_lang language",, [1, 0, 1, 0])
 		, Gui_Label(GUI, "ys x+0 w" wDDL " Center gSettings_general2 cLime", settings.general.lang, "settings_lang translators", "hwnd.settings.language", [0, 1, 0, 1],,, cButtons)
 		, vars.ddl.lang_select := {"cHWND": vars.hwnd.settings.language, "current": settings.general.lang, "list": DDL.Clone(), "fSize": settings.general.fSize, "color": cButtons}
-
 
 	Gui_Label(GUI, "Section xs", " " Lang_Trans("global_font",,, 1) " ",,, [1, 0, 1, 0])
 	Gui_Label(GUI, "ys x+0 w" fHeight " Center gSettings_general2", "–", "settings_font-size", "hwnd.settings.font_minus",,,, cButtons)
@@ -1947,8 +1948,8 @@ Settings_general2(cHWND := "")
 			Reload
 			ExitApp
 		Case "animations":
-			IniWrite, % (settings.general.animations := !settings.general.animations), % "ini" vars.poe_version "\config.ini", settings, animations
-			GuiControl, % "+c" (settings.general.animations ? "Lime" : settings.general.cDisabled), % cHWND
+			IniWrite, % (settings.general.animations.enable := !settings.general.animations.enable), % "ini\config.ini", settings, animations
+			GuiControl, % "+c" (settings.general.animations.enable ? "Lime" : settings.general.cDisabled), % cHWND
 			GuiControl, % "movedraw", % cHWND
 		Case "language":
 			If Blank(input := Gui_DropDownList(vars.ddl.lang_select, LLK_WinGetPos(cHWND, "array"), "Center",, "Center"))
@@ -3622,11 +3623,6 @@ Settings_macros2(cHWND)
 				DeleteObject(hbm)
 			vars.pics.radial.macros := {}, Settings_menu("macros")
 
-		Case (check = "animations"):
-			IniWrite, % (settings.macros.animations := !settings.macros.animations), % "ini" vars.poe_version, settings, animations
-			GuiControl, % "+c" (settings.macros.animations ? "Lime" : settings.general.cDisabled), % cHWND
-			GuiControl, % "movedraw", % cHWND
-
 		Case InStr(check, "fasttravel_"):
 			IniWrite, % (settings.macros[control] := !settings.macros[control]), % "ini" vars.poe_version "\chat macros.ini", settings, % "enable " control
 			GuiControl, % (settings.macros[control] ? "-" : "+") "Hidden", % vars.hwnd.settings["fasttravel_" control "_bar"]
@@ -4332,6 +4328,9 @@ Settings_menu(section := "", mode := 0, NA := 1) ;mode parameter is used when ma
 		vars.updater.changelog := json.Load(LLK_FileRead("data\changelog.json"))
 		, UpdateSort()
 
+	If !IsObject(vars.hwnd.settings)
+		animate := 1
+
 	If vars.settings.wait
 		Return
 	Else If !settings.general.dev && (WinExist("ahk_id " vars.hwnd.cheatsheet_menu.main) || WinExist("ahk_id " vars.hwnd.searchstrings_menu.main) || WinExist("ahk_id "vars.hwnd.leveltracker_screencap.main)
@@ -4395,10 +4394,10 @@ Settings_menu(section := "", mode := 0, NA := 1) ;mode parameter is used when ma
 		vars.settings.x := xPos, vars.settings.y := yPos
 	}
 
-	vars.settings.GUI_toggle := toggle := !toggle, GUI_name := "settings_menu" toggle
+	vars.settings.GUI_toggle := toggle := !toggle, GUI_name := "settings_menu" toggle, animations := settings.general.animations
 	Gui, %GUI_name%: New, % "-DPIScale -Caption +LastFound +AlwaysOnTop +ToolWindow +E0x02000000 +E0x00080000 HWNDsettings_menu", LLK-UI: Settings Menu (%section%)
 	Gui, %GUI_name%: Color, Black
-	WinSet, TransColor, Purple
+	WinSet, TransColor, % "Purple" (animate && animations.enable ? " " animations.trans : "")
 	Gui, %GUI_name%: Margin, % vars.settings.xMargin, % vars.settings.line1
 	Gui, %GUI_name%: Font, % "s" settings.general.fSize - 2 " cWhite", % vars.system.font
 	hwnd_old := vars.hwnd.settings.main, vars.hwnd.settings := {"main": settings_menu, "GUI_name": GUI_name}
@@ -4528,6 +4527,9 @@ Settings_menu(section := "", mode := 0, NA := 1) ;mode parameter is used when ma
 	Gui, %GUI_name%: Show, % "NA x" vars.settings.x " y" vars.settings.y
 	LLK_Overlay(vars.hwnd.settings.main, "show", NA, GUI_name), LLK_Overlay(hwnd_old, "destroy")
 	vars.settings.w := w, vars.settings.h := h, vars.settings.restart := vars.settings.wait := ""
+
+	If animate && settings.general.animations.enable
+		Gui_Animate("open", vars.hwnd.settings.main)
 }
 
 Settings_menu2(section, mode := 0, sub_section := "") ;mode parameter used when manually calling this function to refresh the window
@@ -4609,6 +4611,9 @@ Settings_menuClose(activate := 1)
 	KeyWait, LButton
 	If (vars.settings.active = "hotkeys")
 		Init_hotkeys()
+	If settings.general.animations.enable
+		Gui_Animate("close", vars.hwnd.settings.main)
+
 	LLK_Overlay(vars.hwnd.settings.main, "destroy"), vars.settings.active := "", vars.hwnd.Delete("settings"), vars.settings.mapinfo_search := ""
 	If !settings.general.dev && activate
 		WinActivate, ahk_group poe_window

@@ -1,4 +1,17 @@
-﻿Gui_BackgroundPanel(HWND, rounded_corners := "[]", radius := "", border := "[]", color := 0)
+﻿Gui_Animate(mode, hwnd)
+{
+	local
+	global vars, settings
+
+	multi := (mode = "close" ? -1 : 1)
+	Loop 10
+	{
+		WinSet, TransColor, % "Purple " (mode = "close" ? 255 : settings.general.animations.trans) + multi * A_Index * 20, % "ahk_id " hwnd
+		Sleep, % 15
+	}
+}
+
+Gui_BackgroundPanel(HWND, rounded_corners := "[]", radius := "", border := "[]", color := 0)
 {
 	local
 	global vars, settings
@@ -749,11 +762,11 @@ Gui_RadialMenu(selection := "", longpress := 0)
 	static toggle := 0
 
 	active := (vars.radial.active = "menu" ? "menu" : "macros"), height := 4 * settings[(active = "menu" ? "general" : "macros")].wMenu, toggle := !toggle, GUI := "radial_menu" toggle
-	vars.radial.click_select := (longpress ? vars.radial.click_select : ""), vars.radial.wait := 1
+	vars.radial.click_select := (longpress ? vars.radial.click_select : ""), vars.radial.wait := 1, animations := settings.general.animations
 
 	Gui, %GUI%: New, -DPIScale -Caption +LastFound +AlwaysOnTop +ToolWindow HWNDradial_menu +E0x02000000 +E0x00080000
 	Gui, %GUI%: Color, Purple
-	WinSet, TransColor, Purple
+	WinSet, TransColor, % "Purple" (animations.enable && !longpress ? " " animations.trans : "")
 	Gui, %GUI%: Margin, % (margin := Round(height/6)), % margin
 	Gui, %GUI%: Font, % "s" settings[(active = "menu" ? "general" : "macros")].sMenu " cWhite", % vars.system.font
 	hwnd_old := vars.hwnd.radial.main, vars.hwnd.radial := {"main": radial_menu, "indexed": {}}, positions := [], poe2 := {"anoints": 1, "lootfilter": 1}
@@ -810,7 +823,7 @@ Gui_RadialMenu(selection := "", longpress := 0)
 		positions[index] := [xPos, yPos]
 	}
 
-	If (vars.radial.active = "menu") && settings.general.animations || InStr("fasttravel, custommacros", vars.radial.active) && settings.macros.animations
+	If longpress && animations.enable
 		Loop 9
 		{
 			ControlMove,, % positions[5].1 + (positions[A_Index].1 - positions.5.1) / 2, positions.5.2 + (positions[A_Index].2 - positions.5.2) / 2,,, % "ahk_id " vars.hwnd.radial.indexed[A_Index]
@@ -828,8 +841,11 @@ Gui_RadialMenu(selection := "", longpress := 0)
 	WinGetPos, xWin, yWin, wWin, hWin, % "ahk_id " radial_menu
 	vars.radial.window := {"x1": xWin, "y1": yWin, "x2": xWin + wWin, "y2": yWin + hWin}
 
+	If !longpress && animations.enable
+		Gui_Animate("open", radial_menu)
+
 	SetControlDelay, 0
-	If (vars.radial.active = "menu") && settings.general.animations || InStr("fasttravel, custommacros", vars.radial.active) && settings.macros.animations
+	If longpress && animations.enable
 	{
 		Loop, % (count := positions.5.1 - positions.4.1)
 		{
@@ -843,6 +859,7 @@ Gui_RadialMenu(selection := "", longpress := 0)
 					yPos := positions.5.2 + (InStr("123", A_Index) ? -outer : (InStr("789", A_Index) ? outer : 0))
 					ControlMove,, % xPos, % yPos,,, % "ahk_id " vars.hwnd.radial.indexed[A_Index]
 				}
+			Sleep, 15
 		}
 		If (vars.radial.active = "custommacros")
 			Loop 9

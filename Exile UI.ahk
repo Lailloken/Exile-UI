@@ -591,7 +591,7 @@ Init_general()
 
 	settings.general.sMenu := !Blank(check := ini.settings["menu-widget size"]) ? check : Max(settings.general.fSize, 10)
 	LLK_FontDimensions(settings.general.sMenu, height, width), settings.general.wMenu := width
-	settings.general.animations := 0 ; !Blank(check := ini.settings.animations) ? check : 1
+	settings.general.animations := {"enable": (!Blank(check := ini%target%.settings.animations) ? check : 1), "trans": 55}
 	settings.features.browser := !Blank(check := ini.settings["enable browser features"]) ? check : 1
 	settings.features.runeshaping := !Blank(check := ini.features["enable rune-ninja"]) ? check : 0
 	settings.features.sanctum := !Blank(check := ini.features["enable sanctum planner"]) ? check : 0

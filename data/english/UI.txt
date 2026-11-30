@@ -965,6 +965,7 @@
 		m_general_language		=	"detected language:"
 		m_general_language		=	"not supported"
 		m_general_language		=	"(some features may not be available)"
+		m_general_language		=	"lang"
 		m_general_display		=	"detected window:"						;## refers to the client-window
 		m_general_display		=	"wind. fullscreen"
 		m_general_display		=	"windowed"
