@@ -331,6 +331,8 @@
 		global_override		=	"override"
 		global_web			=	"web"			;## as in website or weblink
 		global_misc			=	"misc."			;## miscellaneous
+		global_changes			=	"changes"			;## as in recent changes/updates
+		global_changes			=	"major changes"
 
 		mechanic_bestiary		=	"bestiary"
 		mechanic_betrayal		=	"betrayal"

@@ -887,6 +887,58 @@ UpdateParseVersion(string)
 	Return string
 }
 
+UpdateSort()
+{
+	local
+	global vars, settings
+
+	features := {"0major changes": []}, remove := []
+	For iVersion, aVersion in vars.updater.changelog
+		For iLine, vLine in aVersion
+		{
+			If (iLine = 1)
+				version := vLine.1, date := ""
+			Else If (iLine = 2)
+				date := vLine
+			Else If (check := InStr(vLine, ":"))
+			{
+				If InStr(vLine, "new feature:")
+				{
+					If !IsObject(features["new feature"])
+						features["new feature"] := []
+					vLine := StrReplace(vLine, "new feature: "), check := InStr(vLine, ":")
+					features["new feature"].Push(version " (" date ")`n" vLine)
+				}
+				feature := SubStr(vLine, 1, check - 1), change := SubStr(vLine, check + 2)
+			}
+			Else change := vLine, feature := ""
+
+			If InStr(vLine, "/highlight")
+				features["0major changes"].Push((feature ? feature ":" : "") . (date ? " " version " (" date ")" : "") "`n" change)
+			If date
+				change := version " (" date ")`n" change
+			If !feature || (iLine < 3)
+				Continue
+
+			If !IsObject(features[feature])
+				features[feature] := []
+			features[feature].Push(change)
+		}
+
+	For key in vars.help.settings
+		If InStr(key, "recentchanges")
+			remove.Push(key)
+	For iRemove, kRemove in remove
+		vars.help.settings.Delete(kRemove)
+	For key, array in features
+	{
+		vars.help.settings["recentchanges " (key := StrReplace(key, 0))] := array.Clone()
+		While !Blank(vars.help.settings["recentchanges " key].6)
+			vars.help.settings["recentchanges " key].RemoveAt(6)
+	}
+	Return features
+}
+
 URL(cHWND)
 {
 	local

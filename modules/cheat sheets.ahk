@@ -126,7 +126,7 @@ Cheatsheet_Add(name, type)
 		Return
 	}
 	If FileExist("cheat-sheets" vars.poe_version "\" name "\")
-		If !Gui_MsgBox("cheatsheet duplicate", Lang_Trans("global_errorname", 4), Lang_Trans("cheat_duplicate"),, ["yes", "no"])
+		If !Gui_MsgBox("cheatsheet duplicate", Lang_Trans("global_errorname", 4), Lang_Trans("cheat_duplicate"),, ["yes", "no"], "Center")
 		{
 			WinActivate, % "ahk_id " vars.hwnd.settings.main
 			Return

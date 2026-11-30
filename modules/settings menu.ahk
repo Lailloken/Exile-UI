@@ -8,13 +8,17 @@
 	enabled := settings.features.actdecoder
 
 	Gui_Label(GUI, "Section x" x_anchor " y" vars.settings.ySelection " gSettings_actdecoder2", " " Lang_Trans("global_enable") " ", "settings_actdecoder enable", "hwnd.settings.enable", slop,,, cButtons, enabled)
+
+	If enabled && (changes := vars.help.settings["recentchanges act-decoder"].Count())
+		Gui_Label(GUI, "ys cFFFF00", " " Lang_Trans("global_changes") " ", "settings_recentchanges act-decoder",, 1)
+
 	Gui_Label(GUI, "ys", " " Lang_Trans("global_web") " ",,, [1, 0, 1, 0])
-	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki page ", "settings_website",, [0, !enabled, 0, !enabled],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Act‐Decoder"}
+	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki ", "settings_website",, [0, !enabled, 0, !enabled],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Act‐Decoder"}
 
 	If !enabled
 		Return
 
-	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " ahk: key list ", "settings_website|",, [0, slop, 0, slop],,, cButtons), vars.URLs[hwnd.text] := "https://www.autohotkey.com/docs/v1/KeyList.htm"
+	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " ahk: keys ", "settings_website|",, [0, slop, 0, slop],,, cButtons), vars.URLs[hwnd.text] := "https://www.autohotkey.com/docs/v1/KeyList.htm"
 	FileDelete, % "img\GUI\act-decoder\Exile-UI*"
 	Loop, Files, % "img\GUI\act-decoder\Exile-UI*", D
 		FileRemoveDir, % A_LoopFilePath, 1
@@ -259,7 +263,11 @@ Settings_addons(mode := 0)
 	cDisabled := settings.general.cDisabled
 
 	Gui_Label(GUI, "Section x" x_anchor " y" vars.settings.ySelection " gSettings_addons2", " " Lang_Trans("global_enable") " ", "settings_addons enable", "hwnd.settings.enable", slop,,, cButtons, settings.features.addons)
-	;hwnd := Gui_Label(GUI, "ys gURL cAqua", " wiki page ", "settings_website",, slop,,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Enchant-Finder"}
+
+	If settings.features.addons && vars.help.settings["recentchanges add-ons"].Count()
+		Gui_Label(GUI, "ys cFFFF00", " " Lang_Trans("global_changes") " ", "settings_recentchanges add-ons",, 1)
+	;Gui_Label(GUI, "ys", " " Lang_Trans("global_web") " ",,, [1, 0, 1, 0])
+	;hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki ", "settings_website",, slop,,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Enchant-Finder"}
 
 	If !settings.features.addons
 	{
@@ -509,8 +517,12 @@ Settings_anoints()
 	enabled := settings.features.anoints
 
 	Gui_Label(GUI, "Section x" x_anchor " y" vars.settings.ySelection " gSettings_anoints2", " " Lang_Trans("global_enable") " ", "settings_anoints enable", "hwnd.settings.enable", slop,,, cButtons, settings.features.anoints)
+
+	If settings.features.anoints && vars.help.settings["recentchanges enchant finder"].Count()
+		Gui_Label(GUI, "ys cFFFF00", " " Lang_Trans("global_changes") " ", "settings_recentchanges enchant finder",, 1)
+
 	Gui_Label(GUI, "ys", " " Lang_Trans("global_web") " ",,, [1, 0, 1, 0])
-	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki page ", "settings_website",, [0, 1, 0, 1],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Enchant-Finder"}
+	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki ", "settings_website",, [0, 1, 0, 1],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Enchant-Finder"}
 
 	If !enabled
 		Return
@@ -599,8 +611,12 @@ Settings_betrayal()
 	GUI := "settings_menu" vars.settings.GUI_toggle, x_anchor := vars.settings.x_anchor, slop := settings.general.slop, cButtons := settings.general.cButtons, fWidth := settings.general.fWidth, fHeight := settings.general.fHeight
 
 	Gui_Label(GUI, "Section x" x_anchor " y" vars.settings.ySelection " gSettings_betrayal2", " " Lang_Trans("global_enable") " ", "settings_betrayal enable", "hwnd.settings.enable", slop,,, cButtons, settings.features.betrayal)
+
+	If settings.features.betrayal && vars.help.settings["recentchanges betrayal-info"].Count()
+		Gui_Label(GUI, "ys cFFFF00", " " Lang_Trans("global_changes") " ", "settings_recentchanges betrayal-info",, 1)
+
 	Gui_Label(GUI, "ys", " " Lang_Trans("global_web") " ",,, [1, 0, 1, 0])
-	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki page ", "settings_website",, [0, 1, 0, 1],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Betrayal-Info"}
+	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki ", "settings_website",, [0, 1, 0, 1],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Betrayal-Info"}
 
 	If !settings.features.betrayal
 		Return
@@ -754,8 +770,12 @@ Settings_cheatsheets()
 	fHeight := settings.general.fHeight, fWidth := settings.general.fWidth
 
 	Gui_Label(GUI, "Section x" x_anchor " y" ySelection " gSettings_cheatsheets2", " " Lang_Trans("global_enable") " ", "settings_cheatsheets enable", "hwnd.settings.enable", slop,,, cButtons, settings.features.cheatsheets)
+	
+	If settings.features.cheatsheets && vars.help.settings["recentchanges cheat-sheets"].Count()
+		Gui_Label(GUI, "ys cFFFF00", " " Lang_Trans("global_changes") " ", "settings_recentchanges cheat-sheets",, 1)
+	
 	Gui_Label(GUI, "ys", " " Lang_Trans("global_web") " ",,, [1, 0, 1, 0])
-	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki page ", "settings_website",, [0, 1, 0, 1],,, cButtons)
+	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki ", "settings_website",, [0, 1, 0, 1],,, cButtons)
 	vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Cheat-sheet-Overlay-Toolkit"}
 
 	If !settings.features.cheatsheets
@@ -764,7 +784,7 @@ Settings_cheatsheets()
 	If (fSize != settings.general.fSize)
 	{
 		fSize := settings.general.fSize
-		LLK_PanelDimensions([Lang_Trans("m_cheat_images"), Lang_Trans("m_cheat_app"), Lang_Trans("m_cheat_advanced")], fSize - 2, wDDL, hDDL)
+		LLK_PanelDimensions([Lang_Trans("m_cheat_images"), Lang_Trans("m_cheat_app"), Lang_Trans("m_cheat_advanced")], fSize, wDDL, hDDL)
 		LLK_PanelDimensions([Lang_Trans("global_alt"), Lang_Trans("global_ctrl")], settings.general.fSize, wAlt, hAlt)
 	}
 
@@ -798,11 +818,11 @@ Settings_cheatsheets()
 	Gui, %GUI%: Font, norm
 
 	Gui_Label(GUI, "Section xs", " " Lang_Trans("global_type",,, 1) " ",,, [slop, 0, slop, 0])
-	Gui, %GUI%: Font, % "s" settings.general.fSize - 2
+	Gui, %GUI%: Font, % "s" settings.general.fSize
 
 	DDL := [Lang_Trans("m_cheat_images"), Lang_Trans("m_cheat_app"), Lang_Trans("m_cheat_advanced")]
-	Gui_Label(GUI, "ys x+0 w" wDDL " h" fHeight - 2 " Center gSettings_cheatsheets2", DDL.1, "settings_cheatsheets types", "hwnd.settings.type", [0, slop, 0, slop],,, cButtons)
-	vars.ddl.cheatsheet_type := {"cHWND": vars.hwnd.settings.type, "current": Lang_Trans("m_cheat_images"), "list": DDL.Clone(), "fSize": settings.general.fSize - 2, "color": cButtons}
+	Gui_Label(GUI, "ys x+0 w" wDDL " Center gSettings_cheatsheets2", DDL.1, "settings_cheatsheets types", "hwnd.settings.type", [0, slop, 0, slop],,, cButtons)
+	vars.ddl.cheatsheet_type := {"cHWND": vars.hwnd.settings.type, "current": Lang_Trans("m_cheat_images"), "list": DDL.Clone(), "fSize": fSize, "color": cButtons}
 	Gui, %GUI%: Add, Button, % "Hidden xp yp wp hp Default HWNDhwnd2 gSettings_cheatsheets2", ok
 	vars.hwnd.settings.add := hwnd2
 	Gui, %GUI%: Font, % "s"settings.general.fSize
@@ -1008,7 +1028,10 @@ Settings_client()
 	cButtons := settings.general.cButtons, slop := settings.general.slop, fWidth := settings.general.fWidth, fHeight := settings.general.fHeight, radius := settings.general.radius, xMargin := vars.settings.xMargin
 	fullscreen := vars.client.fullscreen
 
-	Gui_Label(GUI, "Section x" x_anchor " y" vars.settings.ySelection, " " Lang_Trans("global_web") " ",,, [1, 0, 1, 0])
+	If (changes := vars.help.settings["recentchanges game-client"].Count())
+		Gui_Label(GUI, "Section x" x_anchor " y" vars.settings.ySelection " cFFFF00", " " Lang_Trans("global_changes") " ", "settings_recentchanges game-client",, 1)
+
+	Gui_Label(GUI, (changes ? "ys" : "Section x" x_anchor " y" vars.settings.ySelection), " " Lang_Trans("global_web") " ",,, [1, 0, 1, 0])
 	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki && setup guide ", "settings_website",, [0, 1, 0, 1],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki"}
 
 	If (fSize != settings.general.fSize)
@@ -1288,8 +1311,11 @@ Settings_cloneframes()
 	GUI := "settings_menu" vars.settings.GUI_toggle, x_anchor := vars.settings.x_anchor, xMargin := settings.general.fWidth * 0.75, slop := settings.general.slop, cButtons := settings.general.cButtons
 	fWidth := settings.general.fWidth, fHeight := settings.general.fHeight, xMax := x_anchor + vars.settings.min_width * fWidth
 
-	Gui_Label(GUI, "Section x" x_anchor " y" vars.settings.ySelection, " " Lang_Trans("global_web") " ",,, [1, 0, 1, 0])
-	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki page ", "settings_website",, [0, 1, 0, 1],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Clone-frames"}
+	If (changes := vars.help.settings["recentchanges clone-frames"].Count())
+		Gui_Label(GUI, "Section x" x_anchor " y" vars.settings.ySelection " cFFFF00", " " Lang_Trans("global_changes") " ", "settings_recentchanges clone-frames",, 1)
+
+	Gui_Label(GUI, (changes ? "ys" : "Section x" x_anchor " y" vars.settings.ySelection), " " Lang_Trans("global_web") " ",,, [1, 0, 1, 0])
+	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki ", "settings_website",, [0, 1, 0, 1],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Clone-frames"}
 
 	If vars.general.MultiThreading && (vars.cloneframes.list.Count() > 1)
 	{
@@ -1636,8 +1662,11 @@ Settings_exchange()
 			wAsync := target_width - wEnable, wPercent := 4*fWidth
 		Else wPercent := target_width - (wName + wChange)
 	}
-	Gui_Label(GUI, "Section x" x_anchor " y" vars.settings.ySelection, " " Lang_Trans("global_web") " ",,, [1, 0, 1, 0])
-	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki page ", "settings_website",, [0, 1, 0, 1],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Vaal-Street"}
+	If (changes := vars.help.settings["recentchanges vaal street"].Count())
+		Gui_Label(GUI, "Section x" x_anchor " y" vars.settings.ySelection " cFFFF00", " " Lang_Trans("global_changes") " ", "settings_recentchanges vaal street",, 1)
+
+	Gui_Label(GUI, (changes ? "ys" : "Section x" x_anchor " y" vars.settings.ySelection), " " Lang_Trans("global_web") " ",,, [1, 0, 1, 0])
+	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki ", "settings_website",, [0, 1, 0, 1],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Vaal-Street"}
 
 	Gui_Label(GUI, "Section xs y+" vars.settings.spacing " w" wEnable " Center gSettings_exchange2", Lang_Trans("global_enable"), "settings_exchange enable", "hwnd.settings.enable", [slop, 0, (slop && !settings.features.exchange), 0],,, cButtons, settings.features.exchange)
 	Gui_Label(GUI, "ys x+0" (settings.features.exchange ? " w" wExchange : " c" cDisabled), " " Lang_Trans("m_exchange_currency") " ", "settings_exchange enable|",, [0, slop, 0, (slop && !settings.features.exchange)])
@@ -1771,7 +1800,10 @@ Settings_general()
 	GUI := "settings_menu" vars.settings.GUI_toggle, x_anchor := vars.settings.x_anchor, cButtons := settings.general.cButtons, cButtons2 := settings.general.cButtons2, slop := settings.general.slop, dev := settings.general.dev
 	fWidth := settings.general.fWidth, fHeight := settings.general.fHeight
 
-	Gui_Label(GUI, "Section x" x_anchor " y" vars.settings.ySelection, " " Lang_Trans("global_web") " ",,, [1, 0, 1, 0])
+	If (changes := vars.help.settings["recentchanges major changes"].Count())
+		Gui_Label(GUI, "Section x" x_anchor " y" vars.settings.ySelection " cFFFF00", " " Lang_Trans("global_changes", 2) " ", "settings_recentchanges major changes",, 1)
+
+	Gui_Label(GUI, (changes ? "ys" : "Section x" x_anchor " y" vars.settings.ySelection), " " Lang_Trans("global_web") " ",,, [1, 0, 1, 0])
 	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki && setup guide ", "settings_website",, [0, 1, 0, 1],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki"}
 
 	If (fSize != settings.general.fSize)
@@ -2033,9 +2065,12 @@ Settings_hotkeys()
 	vars.settings.tabblock_provisional := settings.hotkeys.tabblock, vars.settings.emergencykey_ctrl_provisional := settings.hotkeys.emergencykey_ctrl, vars.settings.emergencykey_alt_provisional := settings.hotkeys.emergencykey_alt
 	fWidth := settings.general.fWidth, fHeight := settings.general.fHeight, spacing := vars.settings.spacing, rebound_c := settings.hotkeys.rebound_c
 
-	Gui_Label(GUI, "Section x" x_anchor " y" vars.settings.ySelection, " " Lang_Trans("global_web") " ",,, [1, 0, 1, 0])
-	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " ahk: key list ", "settings_website",,,,, cButtons), vars.URLs := {(hwnd.text): "https://www.autohotkey.com/docs/v1/KeyList.htm"}
-	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " ahk: formatting ", "settings_website|",, [0, 1, 0, 1],,, cButtons), vars.URLs[hwnd.text] := "https://www.autohotkey.com/docs/v1/Hotkeys.htm"
+	If (changes := vars.help.settings["recentchanges hotkeys"].Count())
+		Gui_Label(GUI, "Section x" x_anchor " y" vars.settings.ySelection " cFFFF00", " " Lang_Trans("global_changes") " ", "settings_recentchanges hotkeys",, 1)
+
+	Gui_Label(GUI, (changes ? "ys" : "Section x" x_anchor " y" vars.settings.ySelection), " " Lang_Trans("global_web") " ",,, [1, 0, 1, 0])
+	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " ahk: keys ", "settings_website",,,,, cButtons), vars.URLs := {(hwnd.text): "https://www.autohotkey.com/docs/v1/KeyList.htm"}
+	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " ahk: format ", "settings_website|",, [0, 1, 0, 1],,, cButtons), vars.URLs[hwnd.text] := "https://www.autohotkey.com/docs/v1/Hotkeys.htm"
 
 	If !vars.client.stream || settings.features.leveltracker
 	{
@@ -2213,8 +2248,12 @@ Settings_iteminfo()
 	}
 
 	Gui_Label(GUI, "Section x" x_anchor " y" vars.settings.ySelection " gSettings_iteminfo2", " " Lang_Trans("global_enable") " ", "settings_iteminfo enable", "hwnd.settings.enable", slop,,, cButtons, settings.features.iteminfo)
+
+	If settings.features.iteminfo && vars.help.settings["recentchanges item-info"].Count()
+		Gui_Label(GUI, "ys cFFFF00", " " Lang_Trans("global_changes") " ", "settings_recentchanges item-info",, 1)
+
 	Gui_Label(GUI, "ys", " " Lang_Trans("global_web") " ",,, [1, 0, 1, 0])
-	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki page ", "settings_website",, [0, 1, 0, 1],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Item-info"}
+	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki ", "settings_website",, [0, 1, 0, 1],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Item-info"}
 
 	If !settings.features.iteminfo
 		Return
@@ -2583,8 +2622,11 @@ Settings_leveltracker()
 	cButtons2 := settings.general.cButtons2, fWidth := settings.general.fWidth, fHeight := settings.general.fHeight, xMargin := vars.settings.xMargin, radius := settings.general.radius
 	Gui_Label(GUI, "Section x" x_anchor " y" vars.settings.ySelection " gSettings_leveltracker2", " " Lang_Trans("global_enable") " ", "settings_leveltracker enable", "hwnd.settings.enable", slop,,, cButtons, settings.features.leveltracker)
 
+	If settings.features.leveltracker && vars.help.settings["recentchanges act-tracker"].Count()
+		Gui_Label(GUI, "ys cFFFF00", " " Lang_Trans("global_changes") " ", "settings_recentchanges act-tracker",, 1)
+
 	Gui_Label(GUI, "ys", " " Lang_Trans("global_web") " ",,, [1, 0, 1, 0])
-	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki page ", "settings_website",, [0, 1, 0, 1],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Act‐Tracker"}
+	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki ", "settings_website",, [0, 1, 0, 1],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Act‐Tracker"}
 	If !settings.features.leveltracker
 		Return
 
@@ -3198,8 +3240,11 @@ Settings_lootfilter()
 
 	Gui_Label(GUI, "Section x" x_anchor " y" vars.settings.ySelection " gSettings_lootfilter2", " " Lang_Trans("global_enable") " ", "settings_lootfilter enable", "hwnd.settings.enable", slop,,, cButtons, settings.features.lootfilter)
 
+	If settings.features.lootfilter && vars.help.settings["recentchanges filterspoon"].Count()
+		Gui_Label(GUI, "ys cFFFF00", " " Lang_Trans("global_changes") " ", "settings_recentchanges filterspoon",, 1)
+
 	Gui_Label(GUI, "ys", " " Lang_Trans("global_web") " ",,, [1, 0, 1, 0])
-	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki page ", "settings_website",, [0, 1, 0, 1],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/FilterSpoon"}
+	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki ", "settings_website",, [0, 1, 0, 1],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/FilterSpoon"}
 	If !settings.features.lootfilter
 		Return
 
@@ -3469,10 +3514,12 @@ Settings_macros()
 	GUI := "settings_menu" vars.settings.GUI_toggle, x_anchor := vars.settings.x_anchor, margin := vars.settings.xMargin, slop := settings.general.slop, cButtons := settings.general.cButtons, fWidth := settings.general.fWidth
 	fHeight := settings.general.fHeight, radius := settings.general.radius
 
-	Gui_Label(GUI, "Section x" x_anchor " y" vars.settings.ySelection, " " Lang_Trans("global_web") " ",,, [1, 0, 1, 0])
-	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki page ", "settings_website",,,,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Chat-Macros"}
+	If (changes := vars.help.settings["recentchanges chat macros"].Count())
+		Gui_Label(GUI, "Section x" x_anchor " y" vars.settings.ySelection " cFFFF00", " " Lang_Trans("global_changes") " ", "settings_recentchanges chat macros",, 1)
 
-	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " ahk: key list ", "settings_website|",,,,, cButtons), vars.URLs[hwnd.text] := "https://www.autohotkey.com/docs/v1/KeyList.htm"
+	Gui_Label(GUI, (changes ? "ys" : "Section x" x_anchor " y" vars.settings.ySelection), " " Lang_Trans("global_web") " ",,, [1, 0, 1, 0])
+	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki ", "settings_website",,,,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Chat-Macros"}
+	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " ahk: keys ", "settings_website|",,,,, cButtons), vars.URLs[hwnd.text] := "https://www.autohotkey.com/docs/v1/KeyList.htm"
 	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " poe.wiki ", "settings_website||",, [0, 1, 0, 1],,, cButtons), vars.URLs[hwnd.text] := "https://www.poe" StrReplace(vars.poe_version, " ") "wiki.net/wiki/Chat#Commands"
 
 	Gui, %GUI%: Font, bold underline
@@ -3667,8 +3714,12 @@ Settings_mapinfo()
 	}
 
 	Gui_Label(GUI, "Section x" x_anchor " y" vars.settings.ySelection " gSettings_mapinfo2", " " Lang_Trans("global_enable") " ", "settings_mapinfo enable", "hwnd.settings.enable", slop,,, cButtons, settings.features.mapinfo)
+
+	If settings.features.mapinfo && vars.help.settings["recentchanges map-info"].Count()
+		Gui_Label(GUI, "ys cFFFF00", " " Lang_Trans("global_changes") " ", "settings_recentchanges map-info",, 1)
+
 	Gui_Label(GUI, "ys", " " Lang_Trans("global_web") " ",,, [1, 0, 1, 0])
-	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki page ", "settings_website",, [0, 1, 0, 1],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Map-info-panel"}
+	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki ", "settings_website",, [0, 1, 0, 1],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Map-info-panel"}
 
 	If !settings.features.mapinfo
 		Return
@@ -3955,13 +4006,17 @@ Settings_maptracker()
 	}
 
 	Gui_Label(GUI, "Section x" x_anchor " y" vars.settings.ySelection " gSettings_maptracker2", " " Lang_Trans("global_enable") " ", "settings_maptracker enable", "hwnd.settings.enable", slop,,, cButtons, enabled)
+
+	If settings.features.maptracker && vars.help.settings["recentchanges map-tracker"].Count()
+		Gui_Label(GUI, "ys cFFFF00", " " Lang_Trans("global_changes") " ", "settings_recentchanges map-tracker",, 1)
+
 	Gui_Label(GUI, "ys", " " Lang_Trans("global_web") " ",,, [1, 0, 1, 0])
-	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki page ", "settings_website",, [0, !enabled, 0, !enabled],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Map‐Tracker"}
+	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki ", "settings_website",, [0, !enabled, 0, !enabled],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Map‐Tracker"}
 
 	If !settings.features.maptracker
 		Return
 
-	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " ahk: key list ", "settings_website|",, [0, 1, 0, 1],,, cButtons), vars.URLs[hwnd.text] := "https://www.autohotkey.com/docs/v1/KeyList.htm"
+	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " ahk: keys ", "settings_website|",, [0, 1, 0, 1],,, cButtons), vars.URLs[hwnd.text] := "https://www.autohotkey.com/docs/v1/KeyList.htm"
 	If (fSize != settings.general.fSize)
 	{
 		fSize := settings.general.fSize, columns := [[], [], [], []], column := 1, wColumns := [], column2 := 1
@@ -4270,8 +4325,12 @@ Settings_maptracker2(cHWND)
 Settings_menu(section := "", mode := 0, NA := 1) ;mode parameter is used when manually calling this function to refresh the window
 {
 	local
-	global vars, settings
+	global vars, settings, json
 	static toggle := 0, fSize, section_width, dIcon, fHeight, wHeader, cBorder, cBorder_check
+
+	If !IsObject(vars.updater.changelog)
+		vars.updater.changelog := json.Load(LLK_FileRead("data\changelog.json"))
+		, UpdateSort()
 
 	If vars.settings.wait
 		Return
@@ -4636,8 +4695,11 @@ Settings_notifications()
 		LLK_PanelDimensions(DDL, fSize, wDDL, hDDL), wDDL := Max(wDDL, 2*fHeight + 3*fWidth)
 	}
 
+	If (changes := vars.help.settings["recentchanges notifications"].Count())
+		Gui_Label(GUI, "Section x" x_anchor " y" vars.settings.ySelection " cFFFF00", " " Lang_Trans("global_changes") " ", "settings_recentchanges notifications",, 1)
+
 	Gui, %GUI%: Font, bold underline
-	Gui, %GUI%: Add, Text, % "Section x" x_anchor " y" vars.settings.ySelection " BackgroundTrans", % Lang_Trans("global_general")
+	Gui, %GUI%: Add, Text, % "Section " (changes ? "xs y+" vars.settings.spacing : "x" x_anchor " y" vars.settings.ySelection) " BackgroundTrans", % Lang_Trans("global_general")
 	Gui, %GUI%: Font, norm
 
 	Gui_Label(GUI, "Section xs w" wFont " Center", Lang_Trans("global_font",,, 1),,, [slop, 0, 0, 0])
@@ -4860,11 +4922,14 @@ Settings_qol()
 		wPath := target_width - wHotkey
 	}
 
-	Gui_Label(GUI, "Section x" x_anchor " y" vars.settings.ySelection, " " Lang_Trans("global_web") " ",,, [1, 0, 1, 0]), quickpob := settings.qol.quickpob
-	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki page ", "settings_website",, [0, !quickpob, 0, !quickpob],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Minor-Features"}
+	If (changes := vars.help.settings["recentchanges minor qol"].Count())
+		Gui_Label(GUI, "Section x" x_anchor " y" vars.settings.ySelection " cFFFF00", " " Lang_Trans("global_changes") " ", "settings_recentchanges minor qol",, 1)
+
+	Gui_Label(GUI, (changes ? "ys" : "Section x" x_anchor " y" vars.settings.ySelection), " " Lang_Trans("global_web") " ",,, [1, 0, 1, 0]), quickpob := settings.qol.quickpob
+	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki ", "settings_website",, [0, !quickpob, 0, !quickpob],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Minor-Features"}
 
 	If quickpob
-		hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " ahk: key list ", "settings_website|",, [0, 1, 0, 1],,, cButtons), vars.URLs[hwnd.text] := "https://www.autohotkey.com/docs/v1/KeyList.htm"
+		hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " ahk: keys ", "settings_website|",, [0, 1, 0, 1],,, cButtons), vars.URLs[hwnd.text] := "https://www.autohotkey.com/docs/v1/KeyList.htm"
 
 	hwnd := Gui_Label(GUI, "Section xs y+" vars.settings.spacing " w" wEnable " Center gSettings_qol2", Lang_Trans("global_enable"), "settings_alarm enable", "hwnd.settings.enable_alarm", [slop, 0, (slop && !settings.qol.alarm), 0],,, cButtons, settings.qol.alarm).text
 	Gui_Label(GUI, "ys x+0" (settings.qol.alarm ? " w" wAlarm : " c" cDisabled), " " Lang_Trans("m_qol_alarm",,, 1) " ", "settings_alarm enable|",, [0, slop, 0, (slop && !settings.qol.alarm)])
@@ -5184,8 +5249,12 @@ Settings_runeshaping()
 	GUI := "settings_menu" vars.settings.GUI_toggle, x_anchor := vars.settings.x_anchor, slop := settings.general.slop, cButtons := settings.general.cButtons, fHeight := settings.general.fHeight, fWidth := settings.general.fWidth
 
 	Gui_Label(GUI, "Section x" x_anchor " y" vars.settings.ySelection " gSettings_runeshaping2", " " Lang_Trans("global_enable") " ", "settings_runeshaping enable", "hwnd.settings.enable", slop,,, cButtons, settings.features.runeshaping)
+
+	If settings.features.runeshaping && vars.help.settings["recentchanges rune-ninja"].Count()
+		Gui_Label(GUI, "ys cFFFF00", " " Lang_Trans("global_changes") " ", "settings_recentchanges rune-ninja",, 1)
+
 	Gui_Label(GUI, "ys", " " Lang_Trans("global_web") " ",,, [1, 0, 1, 0])
-	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki page ", "settings_website",, [0, 1, 0, 1],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Rune‐Ninja"}
+	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki ", "settings_website",, [0, 1, 0, 1],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Rune‐Ninja"}
 
 	If !settings.features.runeshaping
 		Return
@@ -5347,8 +5416,12 @@ Settings_sanctum()
 	GUI := "settings_menu" vars.settings.GUI_toggle, x_anchor := vars.settings.x_anchor, slop := settings.general.slop, cButtons := settings.general.cButtons, fHeight := settings.general.fHeight, fWidth := settings.general.fWidth
 
 	Gui_Label(GUI, "Section x" x_anchor " y" vars.settings.ySelection " gSettings_sanctum2", " " Lang_Trans("global_enable") " ", "settings_sanctum enable", "hwnd.settings.enable", slop,,, cButtons, settings.features.sanctum)
+
+	If settings.features.sanctum && vars.help.settings["recentchanges sanctum/sekhema"].Count()
+		Gui_Label(GUI, "ys cFFFF00", " " Lang_Trans("global_changes") " ", "settings_recentchanges sanctum/sekhema",, 1)
+
 	Gui_Label(GUI, "ys", " " Lang_Trans("global_web") " ",,, [1, 0, 1, 0])
-	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki page ", "settings_website",, [0, 1, 0, 1],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Sanctum-and-Sekhema-Planner"}
+	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki ", "settings_website",, [0, 1, 0, 1],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Sanctum-and-Sekhema-Planner"}
 
 	If !settings.features.sanctum
 		Return
@@ -5429,8 +5502,12 @@ Settings_screenchecks()
 	global vars, settings
 
 	GUI := "settings_menu" vars.settings.GUI_toggle, x_anchor := vars.settings.x_anchor, slop := settings.general.slop, cButtons := settings.general.cButtons, fWidth := settings.general.fWidth
-	Gui_Label(GUI, "Section x" x_anchor " y" vars.settings.ySelection, " " Lang_Trans("global_web") " ",,, [1, 0, 1, 0])
-	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki page ", "settings_website",, [0, 1, 0, 1],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Screen-checks"}
+
+	If (changes := vars.help.settings["recentchanges screen-checks"].Count())
+		Gui_Label(GUI, "Section x" x_anchor " y" vars.settings.ySelection " cFFFF00", " " Lang_Trans("global_changes") " ", "settings_recentchanges screen-checks",, 1)
+
+	Gui_Label(GUI, (changes ? "ys" : "Section x" x_anchor " y" vars.settings.ySelection), " " Lang_Trans("global_web") " ",,, [1, 0, 1, 0])
+	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki ", "settings_website",, [0, 1, 0, 1],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Screen-checks"}
 
 	For key in (active_pixel := Settings_ScreenChecksValid("pixel").1)
 	{
@@ -5636,10 +5713,13 @@ Settings_searchstrings()
 		LLK_PanelDimensions([Lang_Trans("global_hotkey",,, 1) " ", Lang_Trans("global_save") " "], fSize, wHotkey, hHotkey,,, 0)
 	}
 
-	Gui_Label(GUI, "Section x" x_anchor " y" vars.settings.ySelection, " " Lang_Trans("global_web") " ",,, [1, 0, 1, 0])
-	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki page ", "settings_website",,,,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Search-strings"}
+	If (changes := vars.help.settings["recentchanges search-strings"].Count())
+		Gui_Label(GUI, "Section x" x_anchor " y" vars.settings.ySelection " cFFFF00", " " Lang_Trans("global_changes") " ", "settings_recentchanges search-strings",, 1)
+
+	Gui_Label(GUI, (changes ? "ys" : "Section x" x_anchor " y" vars.settings.ySelection), " " Lang_Trans("global_web") " ",,, [1, 0, 1, 0])
+	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki ", "settings_website",,,,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Search-strings"}
 	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " poe.re ", "settings_searchstrings poe-regex",,,,, cButtons), vars.URLs[hwnd.text] := "https://poe" StrReplace(vars.poe_version, " ") ".re"
-	hwnd_last := Gui_Label(GUI, "ys x+0 gURL cAqua", " ahk: key list ", "settings_website|",, [0, 1, 0, 1],,, cButtons), vars.URLs[hwnd_last.text] := "https://www.autohotkey.com/docs/v1/KeyList.htm"
+	hwnd_last := Gui_Label(GUI, "ys x+0 gURL cAqua", " ahk: keys ", "settings_website|",, [0, 1, 0, 1],,, cButtons), vars.URLs[hwnd_last.text] := "https://www.autohotkey.com/docs/v1/KeyList.htm"
 
 	For string, val in vars.searchstrings.list
 	{
@@ -5815,8 +5895,12 @@ Settings_stash()
 	GUI := "settings_menu" vars.settings.GUI_toggle, x_anchor := vars.settings.x_anchor, slop := settings.general.slop, cButtons := settings.general.cButtons, fWidth := settings.general.fWidth, fHeight := settings.general.fHeight
 
 	Gui_Label(GUI, "Section x" x_anchor " y" vars.settings.ySelection " gSettings_stash2", " " Lang_Trans("global_enable") " ", "settings_stash enable", "hwnd.settings.enable", slop,,, cButtons, settings.features.stash)
+
+	If settings.features.stash && vars.help.settings["recentchanges stash-ninja"].Count()
+		Gui_Label(GUI, "ys cFFFF00", " " Lang_Trans("global_changes") " ", "settings_recentchanges stash-ninja",, 1)
+
 	Gui_Label(GUI, "ys", " " Lang_Trans("global_web") " ",,, [1, 0, 1, 0])
-	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki page ", "settings_website",, [0, 1, 0, 1],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Stash‐Ninja"}
+	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki ", "settings_website",, [0, 1, 0, 1],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Stash‐Ninja"}
 
 	If !settings.features.stash
 		Return
@@ -6146,8 +6230,12 @@ Settings_statlas()
 	GUI := "settings_menu" vars.settings.GUI_toggle, x_anchor := vars.settings.x_anchor, slop := settings.general.slop, cButtons := settings.general.cButtons, fHeight := settings.general.fHeight, fWidth := settings.general.fWidth
 
 	Gui_Label(GUI, "Section x" x_anchor " y" vars.settings.ySelection " gSettings_statlas2", " " Lang_Trans("global_enable") " ", "settings_statlas enable", "hwnd.settings.enable", slop,,, cButtons, settings.features.statlas)
+
+	If settings.features.statlas && vars.help.settings["recentchanges statlas"].Count()
+		Gui_Label(GUI, "ys cFFFF00", " " Lang_Trans("global_changes") " ", "settings_recentchanges statlas",, 1)
+
 	Gui_Label(GUI, "ys", " " Lang_Trans("global_web") " ",,, [1, 0, 1, 0])
-	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki page ", "settings_website",, [0, 1, 0, 1],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Statlas"}
+	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki ", "settings_website",, [0, 1, 0, 1],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/Statlas"}
 
 	If !settings.features.statlas
 		Return
@@ -6219,8 +6307,12 @@ Settings_TLDR()
 	fHeight := settings.general.fHeight, radius := settings.general.radius, fWidth := settings.general.fWidth, enabled := settings.features.TLDR
 
 	Gui_Label(GUI, "Section x" x_anchor " y" vars.settings.ySelection . (vars.client.h <= 720 ? "" : " gSettings_TLDR2"), " " Lang_Trans("global_enable") " ", "settings_TLDR enable", "hwnd.settings.enable", slop,,, cButtons, enabled)
+
+	If settings.features.TLDR && vars.help.settings["recentchanges tldr-tooltips"].Count()
+		Gui_Label(GUI, "ys cFFFF00", " " Lang_Trans("global_changes") " ", "settings_recentchanges tldr-tooltips",, 1)
+
 	Gui_Label(GUI, "ys", " " Lang_Trans("global_web") " ",,, [1, 0, 1, 0])
-	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki page ", "settings_website",, [0, !enabled, 0, !enabled],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/TLDR‐Tooltips"}
+	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " wiki ", "settings_website",, [0, !enabled, 0, !enabled],,, cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/wiki/TLDR‐Tooltips"}
 
 	If (vars.client.h <= 720)
 	{
@@ -6230,7 +6322,7 @@ Settings_TLDR()
 	If !enabled
 		Return
 
-	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " ahk: key list ", "settings_website|",, [0, 1, 0, 1],,, cButtons), vars.URLs[hwnd.text] := "https://www.autohotkey.com/docs/v1/KeyList.htm"
+	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " ahk: keys ", "settings_website|",, [0, 1, 0, 1],,, cButtons), vars.URLs[hwnd.text] := "https://www.autohotkey.com/docs/v1/KeyList.htm"
 	If (settings.general.lang_client != "english") && !vars.client.stream
 	{
 		Settings_unsupported()
@@ -6505,44 +6597,10 @@ Settings_updater()
 		Gui, %GUI%: Add, Text, % "Section xs y+" vars.settings.spacing " BackgroundTrans", % Lang_Trans("m_updater_recent")
 		Gui, %GUI%: Font, % "norm s" settings.general.fSize - 2
 
-		features := {"0major changes": []}, remove := []
-		For iVersion, aVersion in vars.updater.changelog
-			For iLine, vLine in aVersion
-			{
-				If (iLine = 1)
-					version := vLine.1, date := ""
-				Else If (iLine = 2)
-					date := vLine
-				Else If (check := InStr(vLine, ":"))
-					feature := SubStr(vLine, 1, check - 1), change := SubStr(vLine, check + 2)
-				Else change := vLine, feature := ""
-
-				If InStr(vLine, "/highlight")
-					features["0major changes"].Push((feature ? feature ":" : "") . (date ? " " version " (" date ")" : "") "`n" change)
-				If date
-					change := version " (" date ")`n" change
-				If !feature || (iLine < 3)
-					Continue
-
-				If !IsObject(features[feature])
-					features[feature] := []
-				features[feature].Push(change)
-			}
-
-		For key in vars.help.settings
-			If InStr(key, "recentchanges")
-				remove.Push(key)
-		For iRemove, kRemove in remove
-			vars.help.settings.Delete(kRemove)
-
-		For key, array in features
-		{
-			vars.help.settings["recentchanges " (key := StrReplace(key, 0))] := array.Clone(), outer := A_Index
-			While !Blank(vars.help.settings["recentchanges " key].6)
-				vars.help.settings["recentchanges " key].RemoveAt(6)
+		For key, array in UpdateSort()
 			Loop 2
 			{
-				style := (A_Index = 2 ? "Section xs" : "ys x+" settings.general.fWidth/2) . (RegExMatch(key, "i)major.changes|new.feature") ? " cFFFF00" : "")
+				key := StrReplace(key, 0), style := (A_Index = 2 ? "Section xs" : "ys x+" settings.general.fWidth/2) . (RegExMatch(key, "i)major.changes|new.feature") ? " cFFFF00" : "")
 				hwnd := Gui_Label(GUI, style, " " StrReplace(key, "&", "&&") " ", "settings_recentchanges " key,, slop)
 				ControlGetPos, xControl, yControl, wControl, hControl,, % "ahk_id " hwnd.back
 				If (xControl + wControl <= vars.settings.x_anchor + settings.general.fHeight//2 * vars.settings.min_width * 1.33)
@@ -6553,7 +6611,6 @@ Settings_updater()
 					GuiControl, +Hidden, % hwnd.back
 				}
 			}
-		}
 
 		Gui, %GUI%: Font, % "underline bold s" settings.general.fSize
 		Gui, %GUI%: Add, Text, % "Section xs y+" vars.settings.spacing " BackgroundTrans", % Lang_Trans("m_updater_versions")

@@ -2,9 +2,9 @@
   [
 	["1.66.2", 16602],
 	"november 26, 2026",
-	"map-info:\n–> replaced scarab drop-multi with threads",
-	"vaal street:\n–> fixed incorrect overlay position",
-	"settings:\n–> full menu now uses the new design (also fixes poe2 exclusive sections)"
+	"map-info:\nreplaced scarab drop-multi with threads",
+	"vaal street:\nfixed incorrect overlay position",
+	"settings:\nfull menu now uses the new design (also fixes poe2 exclusive sections)(/highlight)"
   ],
   [
 	["1.66.1", 16601],
@@ -12,46 +12,46 @@
 	"map-info:\n–> replaced item quant with atlas drops\n–> summary part at the bottom wasn't displaying",
 	"map-tracker:\n–> added support for tracking mirages\n–> added support for tracking the umbra boss-fight",
 	"item-info:\n–> updated item bases and mods\n–> updated unique drop-tiers",
-	"betrayal-info:\n–> updated for 3.30"
+	"betrayal-info:\nupdated for 3.30"
   ],
   [
 	["1.66.0", 16600],
 	"november 14, 2026",
-	"--> in case you missed it <--\nread the latest announcement above about the ggg policy update",
-	"map-info:\n–> added support for the new explicit mods",
-	"stash-ninja:\n–> updated for 3.30"
+	"map-info:\nadded support for the new explicit mods",
+	"stash-ninja:\nupdated for 3.30"
   ],
   [
 	["1.65.4", 16504, 1],
 	"november 13, 2026",
-	"fixed an oversight that could lead to crashes(/highlight)",
-	"--> in case you missed it <--\nread the latest announcement above about the ggg policy update"
+	"fixed an oversight that could lead to crashes(/highlight)"
   ],
   [
 	["1.65.3", 16503, 1],
 	"november 12, 2026",
-	"important update\n–> ggg has updated their tool policies with regards to screen reading\n–> this update (temporarily) removes/disables affected (sub-)features\n  - betrayal-info scan while holding omni-key\n  - clone-frames auto-hide feature\n  - vaal street & sanctum/sekhema auto toggle(/highlight)\n–> older versions will now technically be <use at your own risk>",
-	"act-tracker:\n–> added support for 3.30 gems & trees",
-	"enchant finder:\n–> updated for 3.30",
-	"betrayal-info:\n–> partially updated for 3.30"
+	"–> ggg has updated their tool policies with regards to screen reading\n–> this update (temporarily) removes/disables affected (sub-)features\n–> older versions will now technically be <use at your own risk>(/highlight)",
+	"act-tracker:\nadded support for 3.30 gems & trees",
+	"betrayal-info:\n–> removed continuous scan while holding omni-key\n–> partially updated for 3.30",
+	"enchant finder:\nupdated for 3.30",
+	"clone-frames:\nremoved auto-hide feature",
+	"sanctum/sekhema:\nremoved auto-positioning functionality",
+	"vaal street:\nremoved auto-positioning functionality"
   ],
   [
 	["1.65.2", 16502, 1],
 	"november 11, 2026",
-	"if you only play poe2, skip this and the following releases(/highlight)",
 	"major ui rework (work in progress)\n–> guide overlay and half of the settings menu make use of it\n–> the rest of the tool will be updated step by step\n–> poe2-only sections may have visual issues(/highlight)",
 	"settings:\n–> re-arranged the sidebar and global options\n–> removed the <announcements> section and moved them to <updater>",
 	"act-tracker:\n–> reverted the fairgraves/allflame quest changes from 3.29\n–> added a note to the fairgraves kill, just in case 3.30 also moves him to the exit",
-	"map-events:\n–> moved from <minor qol tools> to a new <notifications> section in the settings"
+	"minor qol:\nmoved <map-event notifications> from <minor qol> to a new <notifications> section in the settings"
   ],
   [
 	["1.65.1", 16501],
 	"october 8, 2026",
 	"fixes\n–> instilled amulets + some abyss mods didn't work in item-info\n–> statlas didn't activate correctly\n–> relic mod for global defenses wasn't being tracked in sekhema planner",
 	"context-menu:\n–> trarthan cannons now use the correct poe.db link\n–> uniques now have a poe.db link for vaal modifiers",
-	"map-info:\n–> now correctly displays poe2 map rolls (item rarity, pack size, monster rarity, effectiveness)",
-	"stash-ninja:\n–> updated the soul core tab to 0.5.5",
-	"new feature:\n–> added <quick pob> to the minor qol tools (experimental / proof of concept)\n–> seamlessly creates one or more movable widgets with pob calculations for items under the cursor"
+	"map-info:\nnow correctly displays poe2 map rolls (item rarity, pack size, monster rarity, effectiveness)",
+	"stash-ninja:\nupdated the soul core tab to 0.5.5",
+	"new feature: minor qol:\n–> added <quick pob> (experimental / proof of concept)\n–> seamlessly creates one or more movable widgets with pob calculations for items under the cursor"
   ],
   [
 	["1.65.0", 16500, 1],
@@ -61,31 +61,31 @@
   [
 	["1.64.3", 16403],
 	"august 29, 2026",
-	"chat macros:\n–> the widget size wasn't saved correctly",
-	"context-menu:\n–> added a link to a calculator for large cluster jewels",
-	"map-events:\n–> added opacity options",
+	"chat macros:\nthe widget size wasn't saved correctly",
+	"context-menu:\nadded a link to a calculator for large cluster jewels",
+	"notifications:\nadded opacity options",
 	"map-tracker:\n–> the <export> button wasn't working\n–> added support for atlas anomalies",
 	"tldr-tooltips:\n–> no longer experimental\n–> removed manual compatibility check\n–> added new hotkey settings"
   ],
   [
 	["1.64.2", 16402],
 	"august 10, 2026",
-	"chat macros:\n–> added fast-travel to the sovereign",
+	"chat macros:\nadded fast-travel to the sovereign",
 	"filterspoon:\n–> fixed some edge cases\n–> added an optional sync reminder notification",
-	"item-info:\n–> updated unique drop-tiers",
+	"item-info:\nupdated unique drop-tiers",
 	"map-info:\n–> fixed inconsistencies with highlighting map, scarab, currency drop-multipliers\n–> can now be used for charts",
 	"map-tracker:\n–> added an option to refresh kills via the omni-key\n–> tracking map-info data now also logs originator influence",
-	"map-events:\n–> added notifications for claimable hideouts in maps\n–> these have a delay of 10 seconds to prevent abuse",
-	"vaal street:\n–> added support for tracking mercenary warrants"
+	"notifications:\n–> added notifications for claimable hideouts in maps\n–> these have a delay of 10 seconds to prevent abuse",
+	"vaal street:\nadded support for tracking mercenary warrants"
   ],
   [
 	["1.64.1", 16401],
 	"july 27, 2026",
-	"act-tracker:\n–> re-added 5-link optionals in a5 + a6",
-	"item-info:\n–> updated item bases and mods to 3.29",
-	"map-info:\n–> updated reflect mods",
-	"map-tracker:\n–> added missing allflame date/filter",
-	"stash-ninja:\n–> updated to 3.29"
+	"act-tracker:\nre-added 5-link optionals in a5 + a6",
+	"item-info:\nupdated item bases and mods to 3.29",
+	"map-info:\nupdated reflect mods",
+	"map-tracker:\nadded missing allflame date/filter",
+	"stash-ninja:\nupdated to 3.29"
   ],
   [
 	["1.64.0", 16400, 1],
@@ -93,10 +93,10 @@
 	"curse of the allflame update (important)(/highlight)",
 	"fixes\n–> certain builds broke the gem pickups\n–> elemental prolif quests were incorrect\n–> map-event notifications didn't work",
 	"act-tracker:\n–> general guide tweaks\n–> updated quest-reward info (important for faster attacks/casting)\n–> updated a1 ship graveyard routing for the allflame + fairgraves quest changes\n–> timer now flashes while paused (can be disabled)",
-	"betrayal-info: updated rewards to 3.29",
-	"enchant finder: updated anoints to 3.29",
-	"item-info: partial support for 3.29 bases",
-	"map-events:\n–> removed nameless seer + reflecting mist\n–> re-added infamous mercs"
+	"betrayal-info:\nupdated rewards to 3.29",
+	"enchant finder:\nupdated anoints to 3.29",
+	"item-info:\npartial support for 3.29 bases",
+	"notifications:\n–> removed nameless seer + reflecting mist\n–> re-added infamous mercs"
   ],
   [
 	["1.63.10", 16310, 1],
@@ -104,119 +104,119 @@
 	"this is not the (full) 3.29 update(/highlight)",
 	"fixes\n–> unintented pop-ups of certain interfaces after alt-tabbing\n–> non-functional (re)positioning of interfaces on specific multi-monitor setups\n–> stash-ninja <in folder> toggle",
 	"act-tracker:\n–> added support for 3.29 imports (once available)\n–> general guide tweaks\n–> moved a2 crypt quest to the end\n–> removed a6 abberath backtrack\n(will be applied on next guide slot reset)\n–> updated the gem pickups configuration and added toggles for skill sets",
-	"map-info:\n–> added an option to change the tooltip's position"
+	"map-info:\nadded an option to change the tooltip's position"
   ],
   [
 	["1.63.9", 16309],
 	"july 13, 2026",
 	"act-tracker:\n–> poe1: focused channelling support didn't import correctly\n–> poe2: some steps were not tagged as <optional> or <league-start>",
-	"chat macros:\n–> (re)binding hotkeys wasn't working",
-	"item-info:\n–> (temporarily) removed global rules",
-	"rune-ninja:\n–> several scanner improvements",
-	"settings:\n–> streamlined and re-arranged the individual sections",
-	"stash-ninja:\n–> when using <global profiles>, the active profile is now also global",
-	"vaal street:\n–> fixed conversion issues, (potentially) fixed repricing issues"
+	"chat macros:\n(re)binding hotkeys wasn't working",
+	"item-info:\n(temporarily) removed global rules",
+	"rune-ninja:\nseveral scanner improvements",
+	"settings:\nstreamlined and re-arranged the individual sections",
+	"stash-ninja:\nwhen using <global profiles>, the active profile is now also global",
+	"vaal street:\nfixed conversion issues, (potentially) fixed repricing issues"
   ],
   [
 	["1.63.8", 16308, 1],
 	"june 30, 2026",
 	"tool updates should now download and install significantly faster",
-	"stash-ninja:\n–> added support for controller ui (global toggle is in the <game-client> settings)",
-	"rune-ninja:\n–> kb/controller mode is now set by the global toggle in the <game-client> settings",
-	"act-decoder:\n–> note: poe2 still largely outdated\n–> layouts are now downloaded separately in the settings (to speed up general tool updates)(/highlight)",
-	"map-tracker:\n–> new maps added in 0.5 now use the correct area names (also applies retroactively to existing logs)"
+	"stash-ninja:\nadded support for controller ui (global toggle is in the <game-client> settings)",
+	"rune-ninja:\nkb/controller mode is now set by the global toggle in the <game-client> settings",
+	"act-decoder:\n–> note: poe2 still partially outdated\n–> layouts are now downloaded separately in the settings (to speed up general tool updates)(/highlight)",
+	"map-tracker:\nnew maps added in 0.5 now use the correct area names (also applies retroactively to existing logs)"
   ],
   [
 	["1.63.7", 16307],
 	"june 25, 2026",
 	"added support for the poe1 <RotA event>\n–> a few hours after launch, you'll be able to update the league-selection list in the <general> settings\n–> glhf",
 	"act-tracker:\n–> added support for 3.28 phrecia imports\n–> added some of the new 3.28 secrets as <optionals>",
-	"cheat-sheets:\n–> updated the poe2 <expedition rumors> sample sheet",
-	"rune-ninja:\n–> added an optional toggle to turn clicks into ctrl-clicks for faster reward selection"
+	"cheat-sheets:\nupdated the poe2 <expedition rumors> sample sheet",
+	"rune-ninja:\nadded an optional toggle to turn clicks into ctrl-clicks for faster reward selection"
   ],
   [
 	["1.63.6", 16306],
 	"june 22, 2026",
-	"item-info:\n–> profiles can now have names",
-	"added a new <taskbar> docking position for the game-client",
+	"item-info:\nprofiles can now have names",
+	"game-client:\nadded a new <taskbar> docking position for the game-client",
 	"rune-ninja:\n–> fixed scan results on non-english systems\n–> fixed price-checks for thaumaturgic fluxes\n–> added a controller mode",
 	"settings:\n–> restructured the side panel to make it shorter\n–> clickable buttons are now shaded to set them apart from simple text boxes"
   ],
   [
 	["1.63.5", 16305],
 	"june 15, 2026",
-	"filterspoon:\n–> updated economy-checks for socketables",
-	"map-tracker:\n–> updated content tracking so it parses <the raven> voice-lines",
-	"rune-ninja:\n–> tweaked the trouble-shooting window",
-	"stash-ninja:\n–> added support for the abyss, breach, and expedition stash tabs"
+	"filterspoon:\nupdated economy-checks for socketables",
+	"map-tracker:\nupdated content tracking so it parses <the raven> voice-lines",
+	"rune-ninja:\ntweaked the trouble-shooting window",
+	"stash-ninja:\nadded support for the abyss, breach, and expedition stash tabs"
   ],
   [
 	["1.63.4", 16304],
 	"june 12, 2026",
 	"cheat-sheets:\n–> added support for <sample> cheat-sheets (optional, pre-installed sheets for specific mechanics)\n–> added a sample sheet for expedition island rumors",
-	"item-info:\n–> fixed items with corruption implicits",
-	"map-tracker:\n–> added support for logbook content",
-	"new feature:\n–> added <rune-ninja> for scanning and price checking the rewards offered on runic remnants"
+	"item-info:\nfixed items with corruption implicits",
+	"map-tracker:\nadded support for logbook content",
+	"new feature: rune-ninja:\nfeature for scanning and price checking the rewards offered on runic remnants"
   ],
   [
 	["1.63.3", 16303],
 	"june 9, 2026",
-	"act-tracker:\n–> added aldur quests to the league-start route",
-	"filterspoon:\n–> fixed an issue with unidentified tiers",
-	"item-info:\n–> fixed dps calculations for items that only roll the minimum or maximum dmg value",
-	"map-tracker:\n–> moved expedition to screen-tracked content",
-	"stash-ninja:\n–> now supports fragments that were recently added to poe.ninja",
-	"statlas:\n–> added new maps, removed biome bonuses"
+	"act-tracker:\nadded aldur quests to the league-start route",
+	"filterspoon:\nfixed an issue with unidentified tiers",
+	"item-info:\nfixed dps calculations for items that only roll the minimum or maximum dmg value",
+	"map-tracker:\nmoved expedition to screen-tracked content",
+	"stash-ninja:\nnow supports fragments that were recently added to poe.ninja",
+	"statlas:\nadded new maps, removed biome bonuses"
   ],
   [
 	["1.63.2", 16302],
 	"june 3, 2026",
-	"stash-ninja:\n–> updated to 0.5",
-	"statlas:\n–> added a couple of 0.5 maps"
+	"stash-ninja:\nupdated to 0.5",
+	"statlas:\nadded a couple of 0.5 maps"
   ],
   [
 	["1.63.0", 16300, 1],
 	"may 28, 2026",
 	"act-tracker:\n–> added the campaign changes that have been teased so far\n–> added extra highlighting to gem optionals when a new tier is available\n–> updated a4 for the seasonal matiki shuffle",
 	"act-decoder:\n–> may be moderately to severely outdated for the foreseeable future (poe2)\n–> make sure to rebind it (or disable it) so hint images are accessible in the guide(/highlight)",
-	"item-info:\n–> fixed potentially inaccurate iron rune scaling on talismans"
+	"item-info:\nfixed potentially inaccurate iron rune scaling on talismans"
   ],
   [
 	["1.62.7", 16207, 1],
 	"may 21, 2026",
-	"act-tracker:\n–> added many optionals, A1 + A4 routing tweaks, major interlude re-routing (see full notes)(/highlight)",
+	"act-tracker:\nadded many optionals, A1 + A4 routing tweaks, major interlude re-routing (see full notes)(/highlight)",
 	"filterspoon:\n–> added economy checks for scarabs (poe1)\n–> added customization for beams, minimap icons, sound effects\n–> added stack-filtering to poe.ninja economy checks\n–> added global quick-settings for qual flasks and socketed gear (poe2 artificer salvaging)"
   ],
   [
 	["1.62.6", 16206],
 	"may 8, 2026",
-	"filterspoon:\n–> initial support for poe2",
+	"filterspoon:\ninitial support for poe2",
 	"map-tracker:\n–> well of souls is now treated as a town (kill-count won't reset)\n–> kill-count can now be updated retroactively in the next map"
   ],
   [
 	["1.62.5", 16205],
 	"may 5, 2026",
-	"act-tracker:\n–> <dynamic character tracking> didn't work if you had a guild-tag in your name",
-	"new feature:\n–> rebuilt and re-enabled FilterSpoon for PoE1 (lootfilter editor)"
+	"act-tracker:\n<dynamic character tracking> didn't work if you had a guild-tag in your name",
+	"new feature: filterspoon:\n–> rebuilt and re-enabled FilterSpoon for PoE1 (lootfilter editor)"
   ],
   [
 	["1.62.4", 16204, 1],
 	"april 7, 2026",
 	"fixed scaling inconsistencies for the menu-widget and chat-macros menus",
-	"covering the taskbar is now a separate toggle and should be more consistent",
+	"game-client:\ncovering the taskbar is now a separate toggle and should be more consistent",
 	"act-tracker:\n–> added a new option <dynamic character tracking> to make tracking and switching between characters easier\n–> fixed an oversight where deleting a guide-slot didn't reset its timer",
-	"stash-ninja:\n–> essence of insanity was positioned incorrectly",
-	"vaal street:\n–> fixed a lock-up when clicking on tracked listings (async trade)(/highlight)"
+	"stash-ninja:\nessence of insanity was positioned incorrectly",
+	"vaal street:\nfixed a lock-up when clicking on tracked listings (async trade)(/highlight)"
   ],
   [
 	["1.62.3", 16203],
 	"april 2, 2026",
-	"act-decoder:\n–> added extra highlighting to indicators past the first pair",
+	"act-decoder:\nadded extra highlighting to indicators past the first pair",
 	"act-tracker:\n–> implemented the new a1 dweller route\n–> added a prompt to invite helena to your hideout in a2",
 	"improved the <cover empty screen area> option to also cover the taskbar",
 	"map-tracker:\n–> changed idle text to <not mapping>\n–> added tracking support for hive colonies (hivebrain glands)",
-	"search-strings:\n–> added an optional usage method that skips calibration steps",
-	"stash-ninja:\n–> added a toggle to use a unified set of price profiles that applies to every tab",
+	"search-strings:\nadded an optional usage method that skips calibration steps",
+	"stash-ninja:\nadded a toggle to use a unified set of price profiles that applies to every tab",
 	"vaal street:\n–> tweaked price-history display in <quick repricing>\n–> added a log-viewer for async trading"
   ],
   [
@@ -224,22 +224,22 @@
 	"march 15, 2026",
 	"act-tracker:\n–> removed 5L optionals in A5 + A6\n–> updated 3.28 gem info",
 	"item-info:\n–> updated item bases and mods to 3.28\n–> added support for new in-game formatting (fractures, bench-crafts)\n–> added icons for abyss and infamous mods\n–> updated unique drop-tiers",
-	"map-tracker:\n–> fixed map-mod tracking via the map-info feature",
-	"stash-ninja:\n–> added support for astrolabes"
+	"map-tracker:\nfixed map-mod tracking via the map-info feature",
+	"stash-ninja:\nadded support for astrolabes"
   ],
   [
 	["1.62.1", 16201],
 	"march 7, 2026",
-	"map-info:\n–> added support for new nightmare and originator mods",
-	"stash-ninja:\n–> updated for 3.28 (some items are not listed on poe.ninja yet)",
+	"map-info:\nadded support for new nightmare and originator mods",
+	"stash-ninja:\nupdated for 3.28 (some items are not listed on poe.ninja yet)",
 	"fixed league-selection display in the general settings (visual bug)"
   ],
   [
 	["1.62.0", 16200],
 	"march 6, 2026",
 	"act-tracker:\n–> added support for new trees and reliquarian\n–> new gems are supported, but we didn't get full quest/vendor info",
-	"betrayal-info: updated rewards to 3.28",
-	"map-tracker:\n–> removed ritual reminder when opening portals (there's a new in-game notification)",
+	"betrayal-info:\nupdated rewards to 3.28",
+	"map-tracker:\nremoved ritual reminder when opening portals (there's a new in-game notification)",
 	"glhf"
   ]
 ]
