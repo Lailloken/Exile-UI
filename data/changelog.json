@@ -1,5 +1,13 @@
 [
   [
+	["1.66.3", 16603],
+	"december 1, 2026",
+	"act-tracker:\npoe2 level recommendations were cut off (bad font spacing)",
+	"map-info:\npoe2 version wasn't showing the summary part at the bottom",
+	"map-tracker:\noption to log the league wasn't working",
+	"settings:\nadded a <changes> panel to each section to view recent changes"
+  ],
+  [
 	["1.66.2", 16602],
 	"november 26, 2026",
 	"map-info:\nreplaced scarab drop-multi with threads",
