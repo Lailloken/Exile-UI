@@ -374,7 +374,7 @@ Log_Parse(content, ByRef areaID, ByRef areaname, ByRef areaseed, ByRef arealevel
 				areaID := SubStr(areaID, 1, -1)
 			date_time := SubStr(loopfield, 1, InStr(loopfield, " ",,, 2) - 1)
 			act := LLK_HasVal(db.leveltracker.areas, areaID,,,, 1)
-			If vars.poe_version && !act && IsNumber(SubStr(areaID, 2, 1))
+			If vars.poe_version && !act && RegexMatch(areaID, "i)^g\d_")
 				act := SubStr(areaID, 2, 1)
 			arealevel := parse := SubStr(loopfield, InStr(loopfield, "level ") + 6, InStr(loopfield, " area """) - InStr(loopfield, "level ") - 6)
 			If !vars.poe_version && (parse - 67 > 0)

@@ -3178,7 +3178,7 @@ Leveltracker_Progress(mode := 0) ;advances the guide and redraws the overlay
 	cButtons := settings.general.cButtons
 
 	If !vars.log.act || (vars.log.act = "c")
-		vars.log.act := LLK_HasVal(areas, vars.log.areaID,,,, 1), vars.log.act := (vars.poe_version && !vars.log.act && IsNumber(SubStr(vars.log.areaID, 2, 1)) ? SubStr(vars.log.areaID, 2, 1) : vars.log.act)
+		vars.log.act := LLK_HasVal(areas, vars.log.areaID,,,, 1), vars.log.act := (vars.poe_version && !vars.log.act && RegExMatch(vars.log.areaID, "i)^g\d_") ? SubStr(vars.log.areaID, 2, 1) : vars.log.act)
 
 	While !Leveltracker("condition", guide.progress + 1)
 		guide.progress += 1
