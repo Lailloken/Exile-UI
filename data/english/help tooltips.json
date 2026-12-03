@@ -677,6 +677,16 @@
       "(img:0), (img:2): these show cardinal directions, i.e. north, east, etc.",
       "(hint)__ direct pathing might sometimes be blocked (you'll have to walk around)"
     ],
+    "leveltracker guide format info levels": [
+      "(hint)__",
+      "if there's no exp penalty, the bottom-right panel will show (color:lime)x_|_y_|_z",
+      "(hint)__ (color:lime)x = lowest area without penalty, (color:lime)z = highest area without penalty",
+      "(hint)__ (color:lime)y = current area-level (outside towns), (color:lime)y = your current level (inside towns)",
+      "(hint)__",
+      "if there's an exp penalty, the bottom-right panel will show (color:FF8000)x%_(+-y)",
+      "(hint)__ (color:FF8000)x = current effective exp gained after penalties (formula: GuyThatDies)",
+      "(hint)__ (color:FF8000)y = how far the current zone is outside the safe zone"
+    ],
     "leveltracker leaguestart": [
       "show/hide quests and objectives that only need to be done once per league",
       [

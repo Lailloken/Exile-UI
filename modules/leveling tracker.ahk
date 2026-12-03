@@ -557,15 +557,15 @@ Leveltracker_Experience(arealevel := "", safe := 0, feature := "")
 
 	If !vars.log.level
 		Return
-	Else If vars.poe_version
+	Else If vars.poe_version && (feature != "act-tracker")
 		Return "???"
 
 	arealevel := !arealevel ? vars.log.arealevel : arealevel, exp_penalty := {95: 1.069518717, 96: 1.129943503, 97: 1.2300123, 98: 1.393728223, 99: 1.666666667}
-	If (vars.log.level > 94)
+	If !vars.poe_version && (vars.log.level > 94)
 		exp_penalty := (1/(1 + 0.1 * (vars.log.level - 94))) * (1/exp_penalty[vars.log.level])
 	Else exp_penalty := 1
 
-	If (arealevel > 70)
+	If !vars.poe_version && (arealevel > 70)
 		arealevel := (-0.03) * (arealevel**2) + (5.17 * arealevel) - 144.9
 	If (feature != "horizon") && (InStr(vars.log.areaID, "_town") || (SubStr(vars.log.areaID, 1, 7) = "hideout"))
 		arealevel := vars.log.level, hideout := 1
@@ -574,9 +574,9 @@ Leveltracker_Experience(arealevel := "", safe := 0, feature := "")
 	safezone_diff := LLK_IsBetween(arealevel, safezone_min, safezone_max) ? 0 : arealevel - (vars.log.level + safezone * (arealevel > vars.log.level ? 1 : -1))
 	;safe := (Abs(safezone_diff) > 9) ? 0 : safe
 	effective_difference := Max(Abs(vars.log.level - arealevel) - safezone, 0), effective_difference := effective_difference**2.5
-	exp_multi := (vars.log.level + 5) / (vars.log.level + 5 + effective_difference), exp_multi := exp_multi**1.5
+	exp_multi := (vars.log.level + 5) / (vars.log.level + 5 + effective_difference), exp_multi := exp_multi**(vars.poe_version ? 1.3 : 1.5)
 	exp_multi := Max(exp_multi * exp_penalty, 0.01)
-	text := (safe || exp_multi = 1 ? Round(exp_multi*100) : Format("{:0.1f}", exp_multi * 100)) "%", text := hideout ? "100%" : text
+	text := (safe || exp_multi = 1 ? Round(exp_multi*100) : Round(1, exp_multi * 100)) "%", text := hideout ? "100%" : text
 	If safe
 		text .= safezone_diff ? " (" (safezone_diff > 0 ? "+" : "") safezone_diff ")" : !safezone_diff ? Max(safezone_min, 1) " | " arealevel " | " safezone_max : ""
 	Return text
@@ -1976,6 +1976,9 @@ Leveltracker_PageDraw(name_main, preview, ByRef width, ByRef height, ByRef hwnd_
 	static fSize
 
 	guide := preview ? (preview = 1 ? vars.leveltracker_editor.dummy_guide : {"group1": vars.help.settings["leveltracker guide format info" vars.poe_version].Clone()}) : vars.leveltracker.guide
+	If (preview = 2 && vars.log.level)
+		For index, val in vars.help.settings["leveltracker guide format info levels"]
+			guide.group1.Push(val)
 	areas := db.leveltracker.areas, areaIDs := db.leveltracker.areaIDs, gems := db.leveltracker.gems, profile := settings.leveltracker.profile, bullets := 0
 
 	If (fSize != settings.leveltracker.fSize)
@@ -3208,16 +3211,16 @@ Leveltracker_Progress(mode := 0) ;advances the guide and redraws the overlay
 
 	While Mod(width, 2)
 		width += 1
-	exp := Leveltracker_Experience("", 1), exp := (InStr(exp, "100%") && InStr(exp, "|") ? StrReplace(exp, "100%") : exp), gear_rdy := (settings.leveltracker.geartracker && vars.leveltracker.gear_ready)
+	exp := Leveltracker_Experience("", 1, "act-tracker"), exp := (InStr(exp, "100%") && InStr(exp, "|") ? StrReplace(exp, "100%") : exp), gear_rdy := (settings.leveltracker.geartracker && vars.leveltracker.gear_ready)
 
-	If (prev_settings != settings.leveltracker.fSize "|" (vars.poe_version ? Lang_Trans("m_general_level") . Lang_Trans("global_colon") " +99" : exp) "|" gear_rdy "|" (vars.poe_version && settings.leveltracker.recommend) "|" settings.leveltracker.timer)
+	If (prev_settings != settings.leveltracker.fSize "|" exp "|" gear_rdy "|" (vars.poe_version && settings.leveltracker.recommend) "|" settings.leveltracker.timer)
 	{
-		dimensions := [(vars.poe_version ? " " Lang_Trans("m_general_level") . Lang_Trans("global_colon") " +99 " : " " (Blank(exp) ? "1" : exp) " "), (settings.leveltracker.timer ? " 99:59:59 " : "")]
-		dimensions.Push((gear_rdy ? Lang_Trans("lvltracker_gearready") : (vars.poe_version && settings.leveltracker.recommend ? "99.5 | 99 | 99.5" : "")))
-		LLK_PanelDimensions(dimensions, settings.leveltracker.fSize, wExp, hExp,,, 0)
+		dimensions := [(Blank(exp) ? "1" : exp), (settings.leveltracker.timer ? "99:59:59" : "1")]
+		LLK_PanelDimensions([(gear_rdy ? Lang_Trans("lvltracker_gearready") : (vars.poe_version && settings.leveltracker.recommend ? "99 | 99 | 99.5" : ""))], settings.leveltracker.fSize - 2, wExtra, h)
+		LLK_PanelDimensions(dimensions, settings.leveltracker.fSize, wExp, hExp), wExp := Max(wExp - 2, wExtra - 2)
 		While Mod(wExp, 2)
 			wExp += 1
-		prev_settings := settings.leveltracker.fSize "|" (vars.poe_version ? Lang_Trans("m_general_level") . Lang_Trans("global_colon") " +99" : exp) "|" gear_rdy "|" (vars.poe_version && settings.leveltracker.recommend) "|" settings.leveltracker.timer
+		prev_settings := settings.leveltracker.fSize "|" exp "|" gear_rdy "|" (vars.poe_version && settings.leveltracker.recommend) "|" settings.leveltracker.timer
 	}
 
 	wButtons := Round(settings.leveltracker.fWidth*2)
@@ -3249,13 +3252,8 @@ Leveltracker_Progress(mode := 0) ;advances the guide and redraws the overlay
 
 	If vars.log.level
 	{
-		level_diff := vars.log.level - vars.log.arealevel
-		exp_info := vars.poe_version ? (RegExMatch(vars.log.areaID, "i)^hideout|_town$") ? "" : Lang_Trans("m_general_level") . Lang_Trans("global_colon") " " (level_diff > 0 ? "+" : "") level_diff) : Leveltracker_Experience("", 1)
-		If !vars.poe_version
-			color := " c" (!InStr(exp_info, "100%") ? (InStr(exp_info, "+") && IsNumber(target_lvl := db.leveltracker.arealvls[vars.leveltracker.guide.target_area]) && target_lvl > vars.log.arealevel ? "Fuchsia" : "Red") : "Lime")
-		Else
-			threshold := 3 + vars.log.level//16, gap := threshold - Abs(level_diff)
-			, color := " c" (level_diff > 0 ? (level_diff = 1 ? "FF8000" : "Red") : (gap > 0 ? "Lime" : (gap = 0 ? "Yellow" : (gap = -1 ? "FF8000" : "Red"))))
+		exp_info := Leveltracker_Experience("", 1, "act-tracker")
+		color := " c" (!InStr(exp_info, "100%") ? (InStr(exp_info, "+") && IsNumber(target_lvl := db.leveltracker.arealvls[vars.leveltracker.guide.target_area]) && target_lvl > vars.log.arealevel ? "Fuchsia" : "FF8000") : "Lime")
 	}
 
 	If vars.poe_version && settings.leveltracker.recommend
