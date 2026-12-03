@@ -432,8 +432,6 @@ Leveltracker(cHWND := "", hotkey := "")
 				KeyWait, LButton
 				Return
 			}
-			Else If (loop = 1000)
-				Gui, % Gui_Name(vars.hwnd.leveltracker.controls) ": Color", Red
 
 			Loop, % loop
 			{
