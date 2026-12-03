@@ -419,6 +419,7 @@
     [
       "optional: (img:spirit2) (color:cc99ff)league",
       "find corner (img:arena) exits: kill ketzuli",
+      "(hint)__ check the cracks around center",
       "(img:quest_2) alva: areaidg3_town ;; ziggurat encampment",
       "(hint)__ opt. skip: (img:portal) when she says \"wait\""
     ],
