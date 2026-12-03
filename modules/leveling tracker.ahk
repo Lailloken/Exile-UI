@@ -3213,9 +3213,8 @@ Leveltracker_Progress(mode := 0) ;advances the guide and redraws the overlay
 
 	If (prev_settings != settings.leveltracker.fSize "|" exp "|" gear_rdy "|" (vars.poe_version && settings.leveltracker.recommend) "|" settings.leveltracker.timer)
 	{
-		dimensions := [(Blank(exp) ? "1" : exp), (settings.leveltracker.timer ? "99:59:59" : "1")]
-		LLK_PanelDimensions([(gear_rdy ? Lang_Trans("lvltracker_gearready") : (vars.poe_version && settings.leveltracker.recommend ? "99 | 99 | 99.5" : ""))], settings.leveltracker.fSize - 2, wExtra, h)
-		LLK_PanelDimensions(dimensions, settings.leveltracker.fSize, wExp, hExp), wExp := Max(wExp - 2, wExtra - 2)
+		LLK_PanelDimensions([(gear_rdy ? Lang_Trans("lvltracker_gearready") : (vars.poe_version && settings.leveltracker.recommend ? "99 | 99 | 99.5" : "")), (Blank(exp) ? "1" : exp)], settings.leveltracker.fSize - 2, wExtra, h)
+		LLK_PanelDimensions([(settings.leveltracker.timer ? "99:59:59" : "1")], settings.leveltracker.fSize, wExp, hExp), wExp := Max(wExp - 2, wExtra - 2)
 		While Mod(wExp, 2)
 			wExp += 1
 		prev_settings := settings.leveltracker.fSize "|" exp "|" gear_rdy "|" (vars.poe_version && settings.leveltracker.recommend) "|" settings.leveltracker.timer
@@ -3264,7 +3263,9 @@ Leveltracker_Progress(mode := 0) ;advances the guide and redraws the overlay
 	Gui, %GUI_name_main%: Add, Text, % "ys x+-1 hp BackgroundTrans Center w" wButtons, % "<"
 	Gui, %GUI_name_main%: Add, Text, % "ys x+-1 hp BackgroundTrans Center w" wButtons, % "?"
 	Gui, %GUI_name_main%: Add, Text, % "ys x+-1 hp BackgroundTrans Center w" wButtons, % ">"
-	Gui, %GUI_name_main%: Add, Text, % "ys x+-1 hp BackgroundTrans HWNDhwnd Center w" wExp2 . color, % StrReplace(exp_info, (exp_info = "100%" ? "" : "100%"))
+	Gui, %GUI_name_main%: Font, % "s" settings.leveltracker.fSize - 2
+	Gui, %GUI_name_main%: Add, Text, % "ys x+-1 hp BackgroundTrans HWNDhwnd Center w" wExp2 " h" fHeight " 0x200" . color, % StrReplace(exp_info, (exp_info = "100%" ? "" : "100%"))
+	Gui, %GUI_name_main%: Font, % "s" settings.leveltracker.fSize
 	vars.hwnd.leveltracker.experience := hwnd
 
 	Gui, %GUI_name_main%: Show, % "NA x10000 y10000 AutoSize"
