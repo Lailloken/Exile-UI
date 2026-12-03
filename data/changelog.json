@@ -1,5 +1,10 @@
 [
   [
+	["1.66.4", 16604],
+	"december 3, 2026",
+	"act-tracker:\n–> both games now use the same exp penalty format (poe2 formula by GuyThatDies)\n–> added penalty info to the ?-button\n–> initial preparations for 1.0 launch: tweaked some guide passages, updated and added hints\n–> guide updates will be applied the next time you reset your guide-slot or create a new one"
+  ],
+  [
 	["1.66.3", 16603],
 	"december 1, 2026",
 	"act-tracker:\npoe2 level recommendations were cut off (bad font spacing)",
