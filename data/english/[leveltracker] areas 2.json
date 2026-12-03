@@ -95,7 +95,7 @@
     {
       "id": "g2_2",
       "name": "traitor's passage",
-      "recommendation": "16.5 | 17.5"
+      "recommendation": "16 | 17"
     },
     {
       "id": "g2_3a",
@@ -104,42 +104,42 @@
     {
       "id": "g2_3",
       "name": "halani gates",
-      "recommendation": "17.5 | 18.5"
+      "recommendation": "17 | 18"
     },
     {
       "id": "g2_4_1",
       "name": "keth",
-      "recommendation": "18.5 | 19"
+      "recommendation": "19.5 | 20"
     },
     {
       "id": "g2_4_2",
       "name": "lost city",
-      "recommendation": "19 | 20"
+      "recommendation": "20 | 21"
     },
     {
       "id": "g2_4_3",
       "name": "buried shrines",
-      "recommendation": "20 | 21"
+      "recommendation": "21 | 22"
     },
     {
       "id": "g2_5_1",
       "name": "mastodon badlands",
-      "recommendation": "21 | 21.5"
+      "recommendation": "18 | 19"
     },
     {
       "id": "g2_5_2",
       "name": "bone pits",
-      "recommendation": "21.5 | 22.5"
+      "recommendation": "19 | 19.5"
     },
     {
       "id": "g2_6",
       "name": "valley of the titans",
-      "recommendation": "22.5 | 23.5"
+      "recommendation": "22 | 23"
     },
     {
       "id": "g2_7",
       "name": "titan grotto",
-      "recommendation": "23.5 | 24"
+      "recommendation": "23 | 24"
     },
     {
       "id": "g2_8",
@@ -149,12 +149,12 @@
     {
       "id": "g2_9_1",
       "name": "path of mourning",
-      "recommendation": "25 | 26"
+      "recommendation": "25 | 25"
     },
     {
       "id": "g2_9_2",
       "name": "spires of deshar",
-      "recommendation": "26 | 27"
+      "recommendation": "25 | 26"
     },
     {
       "id": "g2_10_1",
@@ -164,12 +164,12 @@
     {
       "id": "g2_10_2",
       "name": "mawdun mine",
-      "recommendation": "15.5 | 16.5"
+      "recommendation": "15.5 | 16"
     },
     {
       "id": "g2_12",
       "name": "the dreadnought",
-      "recommendation": "27 | 28.5"
+      "recommendation": "26 | 28.5"
     },
     {
       "id": "g2_13",
@@ -193,7 +193,7 @@
     {
       "id": "g3_2_1",
       "name": "infested barrens",
-      "recommendation": "31 | 32"
+      "recommendation": "30 | 31"
     },
     {
       "id": "g3_2_2",
@@ -203,7 +203,7 @@
     {
       "id": "g3_4",
       "name": "venom crypts",
-      "recommendation": "30 | 31"
+      "recommendation": "30 | 30"
     },
     {
       "id": "g3_3",
@@ -213,12 +213,12 @@
     {
       "id": "g3_5",
       "name": "chimeral wetlands",
-      "recommendation": "32 | 33"
+      "recommendation": "31 | 32"
     },
     {
       "id": "g3_6_1",
       "name": "jiquani's machinarium",
-      "recommendation": "33 | 33"
+      "recommendation": "32 | 33"
     },
     {
       "id": "g3_6_2",
