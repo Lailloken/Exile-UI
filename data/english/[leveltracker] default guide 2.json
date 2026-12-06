@@ -555,10 +555,8 @@
     [
       "twinkrun: (img:quest_2) hooded one",
       "leaguestart: (img:quest_2) dannig: (quest:map) || (img:quest_2) hooded one",
-      "twinkrun: optional: (img:quest_2) dannig || ship: areaidg4_13 ;; plunder's point",
+      "twinkrun: optional: (img:quest_2) dannig: (quest:map)",
       "leaguestart: optional: check vendors",
-      "leaguestart: makoru (ship): areaidg4_13 ;; plunder's point",
-      "(hint)__ clear expedition || enter (img:arena) post",
       "makoru (ship): areaidg4_4_1 ;; eye of hinekora"
     ],
     [
@@ -576,6 +574,9 @@
     ],
     [
       "(img:quest_2) navali: (quest:tattoo_of_hinekora)",
+      "twinkrun: optional: ship: areaidg4_13 ;; plunder's point",
+      "leaguestart: makoru (ship): areaidg4_13 ;; plunder's point",
+      "(hint)__ clear expedition || enter (img:arena) post",
       "makoru (ship): areaidg4_8b ;; arastas (hostile)"
     ],
     [
