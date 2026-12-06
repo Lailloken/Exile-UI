@@ -2,6 +2,7 @@
   [
     {
       "id": "g1_1",
+      "lvl": 1,
       "name": "the riverbank"
     },
     {
@@ -10,40 +11,48 @@
     },
     {
       "id": "g1_2",
+      "lvl": 2,
       "name": "clearfell",
       "recommendation": "2 | 2"
     },
     {
       "id": "g1_3",
+      "lvl": 3,
       "name": "mud burrow"
     },
     {
       "id": "g1_4",
+      "lvl": 4,
       "name": "grelwood",
       "recommendation": "2 | 2"
     },
     {
       "id": "g1_5",
+      "lvl": 5,
       "name": "red vale",
       "recommendation": "2 | 4"
     },
     {
       "id": "g1_6",
+      "lvl": 6,
       "name": "grim tangle",
       "recommendation": "4 | 5"
     },
     {
       "id": "g1_7",
+      "lvl": 7,
       "name": "cemetery of eternals",
       "recommendation": "5 | 6"
     },
     {
       "id": "g1_8",
+      "lvl": 9,
       "name": "mausoleum of praetor",
       "recommendation": "7 | 7"
     },
     {
       "id": "g1_9",
+      "lvl": 8,
       "name": "tomb of consort",
       "recommendation": "6 | 7"
     },
@@ -53,31 +62,37 @@
     },
     {
       "id": "g1_11",
+      "lvl": 10,
       "name": "hunting grounds",
       "recommendation": "7 | 8"
     },
     {
       "id": "g1_12",
+      "lvl": 11,
       "name": "freythorn",
       "recommendation": "9 | 10"
     },
     {
       "id": "g1_13_1",
+      "lvl": 12,
       "name": "ogham farmlands",
       "recommendation": "8 | 9"
     },
     {
       "id": "g1_13_2",
+      "lvl": 13,
       "name": "ogham village",
       "recommendation": "10 | 11"
     },
     {
       "id": "g1_14",
+      "lvl": 14,
       "name": "manor ramparts",
       "recommendation": "11 | 12"
     },
     {
       "id": "g1_15",
+      "lvl": 15,
       "name": "ogham manor",
       "recommendation": "12 | 13+"
     }
@@ -85,6 +100,7 @@
   [
     {
       "id": "g2_1",
+      "lvl": 16,
       "name": "vastiri outskirts",
       "recommendation": "13+ | 14"
     },
@@ -94,6 +110,7 @@
     },
     {
       "id": "g2_2",
+      "lvl": 19,
       "name": "traitor's passage",
       "recommendation": "16 | 17"
     },
@@ -103,71 +120,85 @@
     },
     {
       "id": "g2_3",
+      "lvl": 20,
       "name": "halani gates",
       "recommendation": "17 | 18"
     },
     {
       "id": "g2_4_1",
+      "lvl": 23,
       "name": "keth",
       "recommendation": "19.5 | 20"
     },
     {
       "id": "g2_4_2",
+      "lvl": 24,
       "name": "lost city",
       "recommendation": "20 | 21"
     },
     {
       "id": "g2_4_3",
+      "lvl": 25,
       "name": "buried shrines",
       "recommendation": "21 | 22"
     },
     {
       "id": "g2_5_1",
+      "lvl": 21,
       "name": "mastodon badlands",
       "recommendation": "18 | 19"
     },
     {
       "id": "g2_5_2",
+      "lvl": 22,
       "name": "bone pits",
       "recommendation": "19 | 19.5"
     },
     {
       "id": "g2_6",
+      "lvl": 26,
       "name": "valley of the titans",
       "recommendation": "22 | 23"
     },
     {
       "id": "g2_7",
+      "lvl": 27,
       "name": "titan grotto",
       "recommendation": "23 | 24"
     },
     {
       "id": "g2_8",
+      "lvl": 28,
       "name": "deshar",
       "recommendation": "24 | 25"
     },
     {
       "id": "g2_9_1",
+      "lvl": 29,
       "name": "path of mourning",
       "recommendation": "25 | 25"
     },
     {
       "id": "g2_9_2",
+      "lvl": 30,
       "name": "spires of deshar",
       "recommendation": "25 | 26"
     },
     {
       "id": "g2_10_1",
+      "lvl": 17,
       "name": "mawdun quarry",
       "recommendation": "14 | 15.5"
     },
     {
       "id": "g2_10_2",
+      "lvl": 18,
       "name": "mawdun mine",
       "recommendation": "15.5 | 16"
     },
     {
       "id": "g2_12",
+      "lvl": 31,
       "name": "the dreadnought",
       "recommendation": "26 | 28.5"
     },
@@ -183,6 +214,7 @@
   [
     {
       "id": "g3_1",
+      "lvl": 33,
       "name": "sandswept marsh",
       "recommendation": "28.5 | 29"
     },
@@ -192,51 +224,61 @@
     },
     {
       "id": "g3_2_1",
+      "lvl": 35,
       "name": "infested barrens",
       "recommendation": "30 | 31"
     },
     {
       "id": "g3_2_2",
+      "lvl": 39,
       "name": "matlan waterways",
-      "recommendation": "34 | 35"
+      "recommendation": "33 | 34"
     },
     {
       "id": "g3_4",
+      "lvl": 34,
       "name": "venom crypts",
-      "recommendation": "30 | 30"
+      "recommendation": "29+ | 30"
     },
     {
       "id": "g3_3",
+      "lvl": 34,
       "name": "jungle ruins",
-      "recommendation": "29 | 30"
+      "recommendation": "29 | 29+"
     },
     {
       "id": "g3_5",
+      "lvl": 36,
       "name": "chimeral wetlands",
       "recommendation": "31 | 32"
     },
     {
       "id": "g3_6_1",
+      "lvl": 37,
       "name": "jiquani's machinarium",
-      "recommendation": "32 | 33"
+      "recommendation": "32 | 32"
     },
     {
       "id": "g3_6_2",
+      "lvl": 38,
       "name": "jiquani's sanctum",
-      "recommendation": "33 | 34"
+      "recommendation": "32 | 33"
     },
     {
       "id": "g3_7",
+      "lvl": 40,
       "name": "azak bog",
-      "recommendation": "35 | 36"
+      "recommendation": "34 | 35+"
     },
     {
       "id": "g3_8",
+      "lvl": 40,
       "name": "drowned city",
-      "recommendation": "36 | 36"
+      "recommendation": "35+ | 36"
     },
     {
       "id": "g3_9",
+      "lvl": 41,
       "name": "molten vault",
       "recommendation": "37 | 37"
     },
@@ -246,28 +288,33 @@
     },
     {
       "id": "g3_11",
+      "lvl": 41,
       "name": "apex of filth",
       "recommendation": "36 | 37"
     },
     {
       "id": "g3_12",
+      "lvl": 42,
       "name": "temple of kopec",
-      "recommendation": "37 | 38"
+      "recommendation": "37 | 37+"
     },
     {
       "id": "g3_14",
+      "lvl": 43,
       "name": "utzaal",
-      "recommendation": "38 | 39"
+      "recommendation": "37+ | 38+"
     },
     {
       "id": "g3_16",
+      "lvl": 44,
       "name": "aggorat",
-      "recommendation": "39 | 40"
+      "recommendation": "38+ | 39+"
     },
     {
       "id": "g3_17",
+      "lvl": 45,
       "name": "black chambers",
-      "recommendation": "40 | 41"
+      "recommendation": "39+ | 40+"
     },
     {
       "id": "ExpeditionSubArea_Kalguur_Act3",
@@ -281,43 +328,51 @@
     },
     {
       "id": "g4_1_1",
+      "lvl": 46,
       "name": "isle of kin",
-      "recommendation": "41 | 41.5"
+      "recommendation": "40+ | 41"
     },
     {
       "id": "g4_1_2",
+      "lvl": 47,
       "name": "volcanic warrens",
-      "recommendation": "41.5 | 42"
+      "recommendation": "41 | 41"
     },
     {
       "id": "g4_2_1",
+      "lvl": 47,
       "name": "kedge bay",
-      "recommendation": "42 | 42.5"
+      "recommendation": "41 | 42"
     },
     {
       "id": "g4_2_2",
+      "lvl": 48,
       "name": "journey's end",
-      "recommendation": "42.5 | 43"
+      "recommendation": "42 | 42"
     },
     {
       "id": "g4_3_1",
+      "lvl": 48,
       "name": "whakapanu island",
-      "recommendation": "43 | 43"
+      "recommendation": "42 | 43"
     },
     {
       "id": "g4_3_2",
+      "lvl": 49,
       "name": "singing caverns",
       "recommendation": "43 | 43"
     },
     {
       "id": "g4_4_1",
+      "lvl": 51,
       "name": "eye of hinekora",
       "recommendation": "45 | 46"
     },
     {
       "id": "g4_4_2",
+      "lvl": 52,
       "name": "halls of the dead",
-      "recommendation": "46 | 47"
+      "recommendation": "46 | 46"
     },
     {
       "id": "g4_4_3",
@@ -325,16 +380,19 @@
     },
     {
       "id": "g4_5_1",
+      "lvl": 49,
       "name": "abandoned prison",
       "recommendation": "43 | 44"
     },
     {
       "id": "g4_5_2",
+      "lvl": 50,
       "name": "solitary confinement",
       "recommendation": "44 | 44"
     },
     {
       "id": "g4_7",
+      "lvl": 50,
       "name": "shrike island",
       "recommendation": "44 | 45"
     },
@@ -344,13 +402,15 @@
     },
     {
       "id": "g4_8b",
+      "lvl": 52,
       "name": "arastas (hostile)",
-      "recommendation": "47 | 47"
+      "recommendation": "46 | 47"
     },
     {
       "id": "g4_10",
+      "lvl": 52,
       "name": "the excavation",
-      "recommendation": "47 | 48"
+      "recommendation": "47 | 47"
     },
     {
       "id": "g4_11_1a",
@@ -358,13 +418,15 @@
     },
     {
       "id": "g4_11_1b",
+      "lvl": 53,
       "name": "ngakanu (hostile)",
-      "recommendation": "48 | 48"
+      "recommendation": "47 | 48"
     },
     {
       "id": "g4_11_2",
+      "lvl": 53,
       "name": "heart of the tribe",
-      "recommendation": "49 | 49"
+      "recommendation": "48 | 48+"
     },
     {
       "id": "g4_13",

@@ -604,8 +604,8 @@
       "reach areaidg4_11_2 ;; heart of the tribe"
     ],
     [
-      "find & defeat (img:checkpoint) arena:tavakai",
-      "(hint)__ (img:checkpoint) (color:cc99ff)checkpoints 2 to 4 mark",
+      "find & defeat arena:tavakai",
+      "(hint)__ (color:cc99ff)side-paths with (img:checkpoint) lead to",
       "(hint)__ optional areas (dead ends)",
       "(img:quest_2) tavakai || (img:portal) areaidg4_town ;; kingsmarch"
     ],

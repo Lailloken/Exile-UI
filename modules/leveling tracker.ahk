@@ -2111,7 +2111,7 @@ Leveltracker_PageDraw(name_main, preview, ByRef width, ByRef height, ByRef hwnd_
 			}
 			Else
 			{
-				text := LLK_StringRemove(StrReplace(StrReplace(part, "&&", "&"), "&", "&&"), "<,>,arena:,(hint)"), area := StrReplace(text, "areaid"), act := LLK_HasVal(areas, area,,,, 1)
+				text := LLK_StringRemove(StrReplace(StrReplace(part, "&&", "&"), "&", "&&"), (preview != 2 ? "<,>," : "") "arena:,(hint)"), area := StrReplace(text, "areaid"), act := LLK_HasVal(areas, area,,,, 1)
 				area := areaIDs[area][InStr(line, "img:waypoint") && areaIDs[area].mapname ? "mapname" : "name"], area := (vars.poe_version && InStr(area, "(") ? SubStr(area, 1, InStr(area, "(") - 2) : area)
 				If InStr(text, "areaid") ;translate ID to location-name (and add potential act-clarification)
 					text := (!preview && ((act != vars.log.act) && !InStr(text, "labyrinth") || InStr(vars.log.areaID, "hideout")) ? vars.leveltracker.acts[act] " | " : "") . area
@@ -2120,7 +2120,7 @@ Leveltracker_PageDraw(name_main, preview, ByRef width, ByRef height, ByRef hwnd_
 					replace := SubStr(text, InStr(text, "(quest:")), replace := SubStr(replace, 1, InStr(replace, ")")), item := StrReplace(SubStr(replace, InStr(replace, ":") + 1), ")"), text := StrReplace(text, replace, item)
 				If RegExMatch(text_parts[index - 1], "i)img\:(arena|in-out2)") && (part != ",")
 					color := "CC99FF"
-				Else color := InStr(part, "areaid") ? "FEC076" : kill && !InStr("everything, it", part) || InStr(part, "arena:") ? "FF8111" : InStr(part, "<") ? "FFDB1F" : InStr(part, "(quest:") ? "Lime" : !vars.poe_version && InStr(part, "trial") || InStr(part, "_lab") ? "569777" : "White"
+				Else color := InStr(part, "areaid") ? "FEC076" : kill && !InStr("everything, it", part) || InStr(part, "arena:") ? "FF8111" : InStr(part, "<") && InStr(part, ">") ? "FFDB1F" : InStr(part, "(quest:") ? "Lime" : !vars.poe_version && InStr(part, "trial") || InStr(part, "_lab") ? "569777" : "White"
 				If InStr(part, "(color:")
 					color := SubStr(part, InStr(part, "(color:") + 7), color := SubStr(color, 1, InStr(color, ")") - 1), text := StrReplace(text, "(color:"color ")")
 				If InStr(step, "(hint)_")
