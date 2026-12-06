@@ -55,6 +55,7 @@
     [
       "optional: (img:artificer) (color:cc99ff)league",
       "optional: (img:support) <knight> in (img:checkpoint) (color:cc99ff)treasure",
+      "(hint)__ can spawn near (img:arena) entrance",
       "kill (img:checkpoint) asinia (quest:(key_piece))",
       "enter areaidg1_7 ;; cemetery of the eternals"
     ],
@@ -65,6 +66,7 @@
     [
       "optional: (img:regal) (color:cc99ff)league || (img:support) in (color:cc99ff)forg._riches",
       "kill (img:checkpoint) draven (quest:(key_piece))",
+      "(hint)__ usually across the center-tile",
       "enter areaidg1_7 ;; cemetery of the eternals"
     ],
     [
@@ -186,7 +188,8 @@
     ],
     [
       "optional: (img:exa) (color:cc99ff)league",
-      "go (img:0) / (img:1): kill (img:checkpoint) rudja",
+      "find & kill (img:checkpoint) rudja",
+      "(hint)__ usually along (img:0) / (img:1) edge",
       "(img:quest_2) risu || (img:portal) areaidg2_town ;; the ardura caravan"
     ],
     [
@@ -196,7 +199,7 @@
     ],
     [
       "optional: (img:skill2) in (img:checkpoint) (color:cc99ff)bell_chest",
-      "reach (img:checkpoint) intersection",
+      "follow (color:cc99ff)stairs to (img:checkpoint) intersection",
       "(quest:ascend) (color:ff00ff)early? follow (color:aqua)parchment",
       "(hint)__ then kill (img:checkpoint) balbala (quest:(trial_key))",
       "follow blank walls: areaidg2_3 ;; the halani gates"
@@ -221,8 +224,9 @@
       "enter areaidg2_5_2 ;; the bone pits"
     ],
     [
-      "kill (color:cc99ff)hyenas (quest:(relic))",
-      "kill (img:checkpoint) ekbab (quest:(tusks))",
+      "follow (img:checkpoint) (color:cc99ff)-edge for (color:ff00ff)2_tasks:",
+      "(hint)_ - kill (color:cc99ff)hyenas (quest:(relic))",
+      "(hint)_ - kill (img:checkpoint) ekbab (quest:(tusks))",
       "(img:portal) to areaidg2_town ;; the ardura caravan"
     ],
     [
@@ -231,13 +235,13 @@
       "leaguestart: optional: check vendors"
     ],
     [
-      "optional: (color:66b2ff)amulet: check 2 (img:arena) stairs",
+      "optional: (color:66b2ff)amulet in (img:arena) stairs (to building)",
       "follow & kill (color:cc99ff)serpents (quest:(relic))",
       "(color:cc99ff)serpents lead to (img:checkpoint) arena:kabala (quest:(book))",
       "enter areaidg2_4_2 (far end of zone) ;; the lost city"
     ],
     [
-      "optional: (img:spirit2) in (img:checkpoint) (color:cc99ff)tomb || (color:66b2ff)jewel from <scarab>",
+      "optional: (img:spirit2) in (img:checkpoint) (color:cc99ff)tomb || (color:66b2ff)jewel: (img:checkpoint) (color:cc99ff)galleria",
       "reach (img:checkpoint) areaidg2_4_3 ;; buried shrines",
       "(hint)_ - 1st corridor shows gen. direction",
       "(hint)_ - find (img:checkpoint) (color:aqua)v-shaped_bridge along edge"
@@ -261,8 +265,8 @@
       "enter areaidg2_7 ;; the titan grotto"
     ],
     [
-      "optional: (img:support) (color:cc99ff)league || (img:rune) in (img:checkpoint) (color:cc99ff)sword",
-      "kill zalmarath (quest:(ruby))",
+      "optional: (img:support) (color:cc99ff)league || iron (img:rune) in (img:checkpoint) (color:cc99ff)sword",
+      "find & kill zalmarath (quest:(ruby))",
       "(img:portal) to areaidg2_town ;; the ardura caravan"
     ],
     [
@@ -275,7 +279,7 @@
     [
       "optional: (img:artificer) in (img:checkpoint) (color:cc99ff)side-path nearby",
       "(quest:ascend) (color:ff00ff)late?: find (img:checkpoint) (color:cc99ff)corpses",
-      "(hint)__ then kill (color:yellow)vultures (quest:(trial_key))",
+      "(hint)__ look for (color:aqua)muddy/wet_side-path",
       "find (img:quest_2) (quest:dekhara) near towers",
       "enter areaidg2_9_1 ;; path of mourning"
     ],
@@ -293,7 +297,7 @@
     ],
     [
       "(quest:book): give (quest:letter) to (color:cc99ff)shambrin",
-      "(quest:ascend) (color:ff00ff)late?: (img:quest_2) zarka || (img:quest_2) asala",
+      "(quest:ascend) (color:ff00ff)late?: (img:quest_2) zarka",
       "(hint)__ (color:cc99ff)desert_map: areaidg2_13 ;; trial of the sekhemas",
       "(color:cc99ff)desert_map: areaidg2_12 ;; the dreadnought",
       "leaguestart: optional: check vendors"
@@ -342,7 +346,8 @@
     [
       "optional: <boots>: (img:checkpoint) (color:cc99ff)camp chest",
       "reach areaidg3_5 ;; chimeral wetlands",
-      "(hint)__ (img:checkpoint) (color:cc99ff)camp npc  can reveal it"
+      "(hint)_ - (img:checkpoint) (color:cc99ff)camp npc  can reveal it",
+      "(hint)_ - or look for (color:cc99ff)jungle_terrain"
     ],
     [
       "activate the (img:waypoint)",
@@ -387,7 +392,8 @@
     ],
     [
       "kill (img:checkpoint) ignagduk (quest:(skull))",
-      "(hint)__ (img:arena) start & (img:waypoint) point to her",
+      "(hint)_ - (img:arena) (color:white)+ (img:waypoint) roughly point there",
+      "(hint)_ - (img:quest_2) (color:cc99ff)flame_ritual points there",
       "(img:portal) areaidg3_town ;; ziggurat encampment"
     ],
     [
@@ -471,11 +477,11 @@
       "reach areaidg4_1_2 ;; volcanic warrens"
     ],
     [
-      "optional: qual fire/light (img:ring) in (img:checkpoint) (color:cc99ff)nest",
-      "(hint)_ - element = (color:cc99ff)golem_killed_last",
-      "(hint)_ - can roll multiple ele-mods",
+      "optional: (color:red)f / (color:yellow)l (img:ring) in (img:checkpoint) (color:cc99ff)nest (edge)",
+      "(hint)_ - element = (color:cc99ff)golem_killed_2nd",
+      "(hint)_ - has guaranteed ele-mods",
       "follow (color:cc99ff)lava upstream:",
-      "(hint)__ kill (img:checkpoint) krutog & (color:red)free (img:quest_2) (color:red)matiki?",
+      "(hint)__ kill krutog & (color:red)free (img:quest_2) (color:red)matiki?",
       "makoru (ship): areaidg4_2_1 ;; kedge bay"
     ],
     [
@@ -506,11 +512,11 @@
     [
       "optional: (img:support) in (img:checkpoint) (color:cc99ff)crabshell_cavern",
       "twinkrun: optional: (img:quest_2) (quest:map-piece) on (img:checkpoint) (color:cc99ff)pirate",
-      "leaguestart: (color:ff00ff)find_2:",
-      "(hint)_ - (img:quest_2) (quest:map-piece): (img:checkpoint) (color:cc99ff)petr._pirate",
-      "(hint)_ - (img:quest_2) (quest:fin): (img:checkpoint) arena:great_white (edge)",
-      "twinkrun: kill (img:checkpoint) great_white (edge)",
-      "enter areaidg4_3_2 ;; singing caverns"
+      "leaguestart: (color:ff00ff)find_2: (img:quest_2) (quest:map) + (img:quest_2) (quest:fin)",
+      "(hint)_ - find (img:checkpoint) (color:cc99ff)petrified_pirate",
+      "(hint)_ - kill (img:checkpoint) shark: often (img:7) or (img:1)",
+      "twinkrun: kill (img:checkpoint) shark: often (img:7) / (img:1)",
+      "reach areaidg4_3_2 ;; singing caverns"
     ],
     [
       "optional: <all-res_amu>: (quest:pearl) in (img:checkpoint) (color:cc99ff)clam",
@@ -542,13 +548,14 @@
       "twinkrun: optional: (img:quest_2) (quest:map-piece) in (img:checkpoint) (color:cc99ff)nest",
       "leaguestart: find (img:quest_2) (quest:map-piece) in (img:checkpoint) (color:cc99ff)nest",
       "reach the end of the zone:",
-      "(hint)_- zone is a large circle",
+      "(hint)_- zone is a (color:cc99ff)large_spiral",
       "(hint)_- kill scourge & (color:red)free (img:quest_2) (color:red)matiki?",
       "(img:portal) to areaidg4_town ;; kingsmarch"
     ],
     [
-      "(img:quest_2) hooded one",
-      "twinkrun: optional: makoru (ship): areaidg4_13 ;; plunder's point",
+      "twinkrun: (img:quest_2) hooded one",
+      "leaguestart: (img:quest_2) dannig: (quest:map) || (img:quest_2) hooded one",
+      "twinkrun: optional: (img:quest_2) dannig || ship: areaidg4_13 ;; plunder's point",
       "leaguestart: optional: check vendors",
       "leaguestart: makoru (ship): areaidg4_13 ;; plunder's point",
       "(hint)__ clear expedition || enter (img:arena) post",
@@ -556,10 +563,9 @@
     ],
     [
       "optional: chaos orb: (color:cc99ff)league",
-      "(img:quest_2) matiki || (img:quest_2) well || survive 3 tests",
-      "(hint)__ (img:spirit2): (color:cc99ff)waterfall between tests 2 & 3",
+      "(img:quest_2) matiki || survive 3 tests",
+      "(hint)__ (img:spirit2): (color:cc99ff)waterfall between tests 2+3",
       "(img:quest_2) (color:lime)pay_respects in (img:checkpoint) (color:cc99ff)silent_hall",
-      "(hint)__ usually found along outer edge",
       "enter areaidg4_4_2 ;; halls of the dead"
     ],
     [
@@ -579,7 +585,8 @@
       "kill torvian: areaidg4_10 ;; the excavation"
     ],
     [
-      "kill (img:checkpoint) benedictus",
+      "find & kill (img:checkpoint) benedictus",
+      "(hint)__ (color:cc99ff)esc:_respawn (opt. intro skip)",
       "enter the site: (quest:cut-scene)",
       "(hint)__ (color:cc99ff)esc:_respawn when quest says",
       "(hint)__ \"speak to the...\" (opt. skip)",
@@ -590,201 +597,20 @@
       "(img:quest_2) rhodri (ship): areaidg4_11_1b ;; ngakanu"
     ],
     [
+      "optional: (color:cc99ff)abyss leads to abyss. depths",
       "greater (img:jeweller): (color:cc99ff)league",
+      "(hint)__ usually along the edge",
       "reach areaidg4_11_2 ;; heart of the tribe"
     ],
     [
-      "find & defeat arena:tavakai",
-      "(hint)__ (img:checkpoint) (color:cc99ff)checkpoints lead into",
+      "find & defeat (img:checkpoint) arena:tavakai",
+      "(hint)__ (img:checkpoint) (color:cc99ff)checkpoints 2 to 4 mark",
       "(hint)__ optional areas (dead ends)",
       "(img:quest_2) tavakai || (img:portal) areaidg4_town ;; kingsmarch"
     ],
     [
-      "(color:yellow)non-linear_interludes:_2-3-2-1",
-      "(hint)__ this order prioritizes (quest:buffs)",
-      "(color:red)using_the_timer?_extra_step:",
-      "(hint)__ (img:quest_2) hooded one: (color:cc99ff)ogham",
-      "(img:quest_2) hooded one: (color:cc99ff)vastiri_desert",
-      "enter areaidp2_town ;; the khari bazaar"
-    ]
-  ],
-  [
-    [
-      "leaguestart: optional: check vendors",
-      "go (img:1) to areaidp2_1 ;; the khari crossing"
-    ],
-    [
-      "go (img:0) + (img:7): enter (img:arena) (color:cc99ff)stairway",
-      "get (quest:molt._gift) || (color:cc99ff)esc:_respawn",
-      "follow (img:6) edge: areaidp2_5 ;; galai gates"
-    ],
-    [
-      "activate (img:waypoint)",
-      "go back to areaidp2_1 ;; the khari crossing"
-    ],
-    [
-      "optional: (img:checkpoint) vendor: <jewelry/caster>",
-      "(hint)__ in a wagon (img:2) / (img:1) from here",
-      "(img:checkpoint) -travel to (color:cc99ff)town_entrance",
-      "go (img:2), kill (img:checkpoint) anundr_&_akthi",
-      "(img:portal) to areaidp2_town ;; khari bazaar"
-    ],
-    [
-      "(img:quest_2) risu: (quest:book)",
-      "go (img:5) to areaidp2_1 ;; the khari crossing"
-    ],
-    [
-      "go (img:6) to areaidp2_2 ;; pools of khatal"
-    ],
-    [
-      "(img:waypoint) to areaidp2_town (img:town2) ;; khari bazaar"
-    ],
-    [
-      "(img:quest_2) hooded one: (color:cc99ff)mount_kriar",
-      "enter areaidp3_town ;; the glade"
-    ],
-    [
-      "enter areaidp3_1 ;; ashen forest"
-    ],
-    [
-      "optional: (img:skill) in (img:checkpoint) (color:cc99ff)monument",
-      "reach areaidp3_2 ;; kriar village"
-    ],
-    [
-      "kill (img:checkpoint) lythara (quest:(skull))",
-      "enter areaidp3_3 ;; glacial tarn"
-    ],
-    [
-      "activate (img:waypoint)",
-      "follow (img:2) edge: areaidp3_4 ;; howling caves"
-    ],
-    [
-      "find & kill (img:checkpoint) yeti (quest:(tusks))",
-      "(img:portal) to areaidp3_town ;; the glade"
-    ],
-    [
-      "(img:quest_2) hilda: (quest:book)",
-      "leaguestart: optional: check vendors",
-      "(img:waypoint) to areaidp3_3 ;; glacial tarn"
-    ],
-    [
-      "follow (img:7) edge, kill (img:checkpoint) rakkar",
-      "enter areaidp3_5 ;; kriar peaks"
-    ],
-    [
-      "optional: (color:ff8111)item from (img:quest_2) elder madox",
-      "(hint)__ passage marked by (color:cc99ff)owls (edge)",
-      "reach (img:checkpoint) areaidp3_6 ;; etched ravine"
-    ],
-    [
-      "reach areaidp3_7 ;; the cuachic vault"
-    ],
-    [
-      "kill (img:checkpoint) zolin_&_zelina",
-      "(img:quest_2) doryani",
-      "leaguestart: (img:portal) to areaidp3_town ;; the glade",
-      "twinkrun: (img:waypoint) to areaidp2_2 ;; pools of khatal"
-    ],
-    {
-      "condition": [
-        "league-start",
-        "yes"
-      ],
-      "lines": [
-        "leaguestart: optional: check vendors",
-        "(img:waypoint) to areaidp2_2 ;; pools of khatal"
-      ]
-    }
-  ],
-  [
-    [
-      "reach areaidp2_3 ;; sel khari sanctuary"
-    ],
-    [
-      "optional: <ring/amu/jewel>: loot 2 (quest:barya)",
-      "(hint)__ put into (img:checkpoint) (color:cc99ff)pedestals (edges)",
-      "find & kill (img:checkpoint) elzarah",
-      "(img:quest_2) asala || (img:portal) to areaidp2_town ;; the khari bazaar"
-    ],
-    [
-      "(img:waypoint) to areaidp2_5 ;; the galai gates",
-      "kill vornas || enter areaidp2_6 ;; qimah"
-    ],
-    [
-      "(quest:buff): find (img:checkpoint) (color:cc99ff)side_room",
-      "(hint)_ - (color:ff00ff)either: along the (img:0) edge",
-      "(hint)_ - (color:ff00ff)or: (img:3) of (img:arena) entrance/exit",
-      "(img:quest_2) jado: areaidp2_7 ;; qimah reservoir"
-    ],
-    [
-      "optional: currency: find 2 (quest:vials) + (img:checkpoint) (color:cc99ff)wells",
-      "(hint)__ (quest:1st): drop || (quest:2nd): (img:checkpoint) (color:cc99ff)side-room <chest>",
-      "kill (img:checkpoint) azmadi || (img:quest_2) grand barya",
-      "(img:quest_2) jado || (img:portal) to areaidp2_town ;; the khari bazaar"
-    ],
-    [
-      "(color:red)timer-users: (img:waypoint) to areaidp1_town (img:town2) ;; the refuge",
-      "(img:quest_2) hooded one: (color:cc99ff)ogham"
-    ]
-  ],
-  [
-    [
-      "leaguestart: optional: check vendors",
-      "enter areaidp1_1 ;; scorched farmlands"
-    ],
-    [
-      "optional: (img:skill) on (img:checkpoint) (color:cc99ff)corpse by the road",
-      "get (img:checkpoint) near (color:cc99ff)wall_of_darkness",
-      "kill duo, enter areaidp1_2 ;; stones of serle"
-    ],
-    [
-      "find 6 (img:checkpoint) (color:cc99ff)megaliths: kill siora",
-      "talk to (img:quest_2) una",
-      "go back: areaidp1_1 ;; scorched farmlands",
-      "(hint)__ (color:red)wait_for_quest: \"return to...\""
-    ],
-    [
-      "(img:checkpoint) -travel: (color:cc99ff)wall_of_darkness",
-      "enter areaidp1_3 ;; the blackwood"
-    ],
-    [
-      "optional: omens in (color:cc99ff)omen_altars",
-      "reach areaidp1_4 ;; holten"
-    ],
-    [
-      "optional: (img:checkpoint) vendor: greater (img:rune)",
-      "(hint)_ - follow (img:1) edge to (color:cc99ff)bridge",
-      "(hint)_ - cross (color:cc99ff)bridge & go (img:5)",
-      "follow (img:1) edge: areaidp1_5 ;; wolvenhold"
-    ],
-    [
-      "find & kill (img:checkpoint) oswin (quest:(book))",
-      "(hint)__ (img:1) or (img:7) end of the zone",
-      "(img:checkpoint) -travel back to areaidp1_4 ;; holten"
-    ],
-    [
-      "follow (img:0) edge: areaidp1_6 ;; holten estate"
-    ],
-    [
-      "kill (img:checkpoint) elswyth_&_wulfric",
-      "(img:portal) to areaidp1_town ;; the refuge"
-    ],
-    [
-      "(img:quest_2) renly",
-      "leaguestart: optional: check vendors",
-      "(img:waypoint) to areaidg4_town ;; kingsmarch"
-    ],
-    [
-      "(img:quest_2) hooded one: (quest:book)",
-      "(img:quest_2) hooded one: (color:cc99ff)travel_to_oriath",
-      "enter areaidg_endgame_town ;; the ziggurat refuge"
-    ],
-    [
-      "(img:quest_2) hooded one",
-      "leaguestart: (img:quest_2) farrow",
-      "(img:quest_2) doryani",
-      "leaguestart: use the (color:cc99ff)map_device",
-      "<the_act-tracker_ends_here>"
+      "<the_act-tracker_ends_here>",
+      "(hint)__ timer (color:cc99ff)should work in acts 5+6"
     ]
   ]
 ]

@@ -675,7 +675,11 @@
       "(hint)__ this means \"enter (color:CC99FF)zone to get x, then leave again\"",
       "(hint)__",
       "(img:0), (img:2): these show cardinal directions, i.e. north, east, etc.",
-      "(hint)__ direct pathing might sometimes be blocked (you'll have to walk around)"
+      "(hint)__ direct pathing might sometimes be blocked (you'll have to walk around)",
+      "(hint)__",
+      "long-click the < button to reset the guide and start over",
+      "long-click the > button to fast-forward the guide to the current zone",
+      "(hint)__ you may have to repeat this step if the zone is visited multiple times in the guide"
     ],
     "leveltracker guide format info levels": [
       "(hint)__",
