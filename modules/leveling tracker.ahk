@@ -568,10 +568,10 @@ Leveltracker_Experience(arealevel := "", safe := 0, feature := "")
 	If (feature != "horizon") && (InStr(vars.log.areaID, "_town") || (SubStr(vars.log.areaID, 1, 7) = "hideout"))
 		arealevel := vars.log.level, hideout := 1
 
-	safezone := Floor(3 + (vars.log.level/16)), safezone_min := vars.log.level - safezone, safezone_max := vars.log.level + safezone
-	safezone_diff := LLK_IsBetween(arealevel, safezone_min, safezone_max) ? 0 : arealevel - (vars.log.level + safezone * (arealevel > vars.log.level ? 1 : -1))
-	;safe := (Abs(safezone_diff) > 9) ? 0 : safe
-	effective_difference := Max(Abs(vars.log.level - arealevel) - safezone, 0), effective_difference := effective_difference**2.5
+	overleveled := (vars.poe_version && vars.log.level > arealevel)
+	safezone := Floor(3 + (vars.log.level/16)), safezone_min := vars.log.level - (vars.poe_version ? 0 : safezone), safezone_max := vars.log.level + safezone
+	safezone_diff := LLK_IsBetween(arealevel, safezone_min, safezone_max) ? 0 : arealevel - (vars.log.level + safezone * (arealevel > vars.log.level ? 1 : (overleveled ? 0 : -1)))
+	effective_difference := Max(Abs(vars.log.level - arealevel) - (overleveled ? 0 : safezone), 0), effective_difference := effective_difference**2.5
 	exp_multi := (vars.log.level + 5) / (vars.log.level + 5 + effective_difference), exp_multi := exp_multi**(vars.poe_version ? 1.3 : 1.5)
 	exp_multi := Max(exp_multi * exp_penalty, 0.01)
 	text := (safe || exp_multi = 1 ? Round(exp_multi*100) : Round(1, exp_multi * 100)) "%", text := hideout ? "100%" : text
