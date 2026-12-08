@@ -1,26 +1,18 @@
 {
   "sc": {
     "ssf": {
-      "standard": "Solo Self-Found",
-      "aldur": "SSF Runes of Aldur",
-      "rites": "SSF Forbidden Rites"
+      "standard": "Solo Self-Found"
     },
     "trade": {
-      "standard": "Standard",
-      "aldur": "Runes of Aldur",
-      "rites": "Forbidden Rites"
+      "standard": "Standard"
     }
   },
   "hc": {
     "ssf": {
-      "standard": "Hardcore SSF",
-      "aldur": "HC SSF Runes of Aldur",
-      "rites": "HC SSF Forbidden Rites"
+      "standard": "Hardcore SSF"
     },
     "trade": {
-      "standard": "Hardcore",
-      "aldur": "HC Runes of Aldur",
-      "rites": "HC Forbidden Rites"
+      "standard": "Hardcore"
     }
   }
 }
