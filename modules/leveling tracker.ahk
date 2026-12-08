@@ -864,7 +864,8 @@ Leveltracker_GuideEditor(cHWND)
 
 	If !icons
 		If vars.poe_version
-			icons := [0, 1, 2, 3, 4, 5, 6, 7, "checkpoint", "waypoint", "portal", "arena", "quest_2", "help", "in-out2", "ring", "rune", "artificer", "jeweller", "gcp", "exa", "regal", "skill", "spirit", "support"]
+			icons := [0, 1, 2, 3, 4, 5, 6, 7, "checkpoint", "waypoint", "portal", "arena", "quest_2", "help", "in-out2", "ring", "rune", "artificer", "jeweller", "gcp", "exa", "regal", "skill", "spirit", "support"
+			, "trans", "aug", "alch"]
 		Else icons := [0, 1, 2, 3, 4, 5, 6, 7, "waypoint", "portal", "arena", "quest", "help", "craft", "lab", "in-out2"]
 
 	If !vars.leveltracker_editor.act
@@ -1222,7 +1223,7 @@ Leveltracker_GuideEditor(cHWND)
 	{
 		If (icon != "help") && !vars.pics.leveltracker[icon]
 			vars.pics.leveltracker[icon] := LLK_ImageCache("img\GUI\leveling tracker\" icon ".png",, settings.leveltracker.fHeight - 2)
-		Gui, %GUI_name%: Add, Pic, % (index = 1 || index = 9 || vars.poe_version && index = 16 ? "Section xs y+" (index = 4 ? -1 : margin) : "ys") " Border hp" (index = 1 ? "" : "-2") " w-1 gLeveltracker_GuideEditor HWNDhwnd", % "HBitmap:*" (icon = "help" ? vars.pics.global.help : vars.pics.leveltracker[icon])
+		Gui, %GUI_name%: Add, Pic, % (index = 1 || index = 9 || vars.poe_version && (index = 16 || index = 26) ? "Section xs y+" (index = 4 ? -1 : margin) : "ys") " Border hp" (index = 1 ? "" : "-2") " w-1 gLeveltracker_GuideEditor HWNDhwnd", % "HBitmap:*" (icon = "help" ? vars.pics.global.help : vars.pics.leveltracker[icon])
 		vars.hwnd.leveltracker_editor["pasteicon_" icon] := hwnd
 	}
 
@@ -1423,7 +1424,7 @@ Leveltracker_Hints()
 	If pic && (settings.features.actdecoder && !Blank(settings.actdecoder.hotkey) || !settings.features.actdecoder || InStr(vars.log.areaid, "_town"))
 	{
 		pBitmap := Gdip_CreateBitmapFromFile("img\GUI\leveling tracker\hints" vars.poe_version "\" pic ".jpg")
-		pBitmap_resize := Gdip_ResizeBitmap(pBitmap, vars.leveltracker.coords.w - 2 + 2*settings.general.fHeight, 10000, 1,, 1), Gdip_DisposeBitmap(pBitmap)
+		pBitmap_resize := Gdip_ResizeBitmap(pBitmap, vars.leveltracker.coords.w - 2 + 4*settings.general.fHeight, 10000, 1,, 1), Gdip_DisposeBitmap(pBitmap)
 		hbmBitmap := Gdip_CreateHBITMAPFromBitmap(pBitmap_resize, 0), Gdip_DisposeBitmap(pBitmap_resize)
 		Gui, leveltracker_hints: Add, Pic, % "Section Border", % "HBitmap:" hbmBitmap
 	}
@@ -1432,14 +1433,14 @@ Leveltracker_Hints()
 		If !vars.pics.leveltracker.craft
 			vars.pics.leveltracker.craft := LLK_ImageCache("img\GUI\leveling tracker\craft.png")
 		Gui, leveltracker_hints: Add, Pic, % (pic ? "Section xs y+-1 " : "") "Border h" settings.general.fHeight - 2 " w-1", % "HBitmap:*" vars.pics.leveltracker.craft
-		Gui, leveltracker_hints: Add, Text, % "ys x+-1 Center Border w" vars.leveltracker.coords.w + 2, % craft
+		Gui, leveltracker_hints: Add, Text, % "ys x+-1 Center Border w" vars.leveltracker.coords.w + 2*settings.general.fHeight + 2, % craft
 		Gui, leveltracker_hints: Add, Pic, % "ys x+-1 Border h" settings.general.fHeight - 2 " w-1", % "HBitmap:*" vars.pics.leveltracker.craft
 	}
 
 	Gui, leveltracker_hints: Show, NA x10000 y10000
 	WinGetPos,,, w, h, ahk_id %leveltracker_hints%
 	yPos := (Blank(settings.leveltracker.yCoord) || settings.leveltracker.yCoord >= vars.monitor.h / 2) ? vars.leveltracker.coords.y1 - h + settings.leveltracker.fWidth/2 : vars.leveltracker.coords.y2 - 1
-	Gui, leveltracker_hints: Show, % "NA x" vars.monitor.x + vars.leveltracker.coords.x1 - settings.general.fHeight " y" yPos
+	Gui, leveltracker_hints: Show, % "NA x" vars.monitor.x + vars.leveltracker.coords.x1 - 2*settings.general.fHeight " y" yPos
 
 	KeyWait, % vars.hotkeys.tab
 	Gui, leveltracker_hints: Destroy

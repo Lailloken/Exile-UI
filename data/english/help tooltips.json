@@ -558,6 +558,10 @@
       [
         "",
         "it shows two numbers:\n1: recommended lvl when entering a zone\n2: recommended lvl when leaving a zone\n(if you're tracking your lvl, it'll show that in between)"
+      ],
+      [
+        "",
+        "(/highlight)these numbers revolve around maximizing speed and exp-penalties, so going any faster than that will be detrimental"
       ]
     ],
     "leveltracker geartracker": [
@@ -689,8 +693,8 @@
       "(hint)__",
       "if there's an exp penalty, the bottom-right panel will show (color:FF8000)x%_(+-y)",
       "(hint)__ (color:FF8000)x = current effective exp gained after penalties (formula: GuyThatDies)",
-      "(hint)__ (color:FF8000)y = how far the current zone is outside the safe zone",
-      "(hint)__ (color:FF00FF)the_text_turns_purple_if_you're_underlevel_and_the_next_zone_is_even_higher"
+      "(hint)__ (color:FF8000)y = shows whether the current zone is too low/high",
+      "(hint)__ (color:FF00FF)the_text_turns_purple_if_you're_underleveled_and_the_next_zone_is_even_higher"
     ],
     "leveltracker leaguestart": [
       "show/hide quests and objectives that only need to be done once per league",
