@@ -561,7 +561,7 @@
       ],
       [
         "",
-        "(/highlight)these numbers revolve around maximizing speed and exp-penalties, so going any faster than that will be detrimental"
+        "(/highlight)these numbers revolve around min/maxing exp-penalties and speed, so going any faster than that will be detrimental"
       ]
     ],
     "leveltracker geartracker": [

@@ -1,5 +1,10 @@
 [
   [
+	["1.66.5", 16605],
+	"december 8, 2026",
+	"act-tracker:\n–> added extra exp-penalty warning\n–> adjusted recommendations for <lvl tips> option (check help-tooltip in the settings for more info)\n–> league optionals now show both aldur and rites rewards because it's not clear which will be the new baseline (if any)\n–> general improvements, added some hints, moved a4 plunder's point back\n–> guide updates will be applied the next time you reset your guide-slot or create a new one"
+  ],
+  [
 	["1.66.4", 16604],
 	"december 3, 2026",
 	"act-tracker:\n–> both games now use the same exp penalty format (poe2 formula by GuyThatDies)\n–> added penalty info to the ?-button\n–> initial preparations for 1.0 launch: tweaked some guide passages, updated and added hints\n–> guide updates will be applied the next time you reset your guide-slot or create a new one"
