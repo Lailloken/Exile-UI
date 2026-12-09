@@ -21,11 +21,9 @@
 	{
 		IniWrite, % "", % "ini" vars.poe_version "\leveling tracker.ini", % "current run" profile, name
 		IniWrite, 0, % "ini" vars.poe_version "\leveling tracker.ini", % "current run" profile, time
-		Loop, % vars.poe_version ? 7 : 10
+		Loop, % vars.poe_version ? 6 : 10
 			IniWrite, % "", % "ini" vars.poe_version "\leveling tracker.ini", % "current run" profile, act %A_Index%
 	}
-	Else If vars.poe_version && !ini["current run" profile].HasKey("act 7")
-		IniWrite, % (ini["current run" profile]["act 7"] := ""), % "ini" vars.poe_version "\leveling tracker.ini", % "current run" profile, act 7
 
 	vars.leveltracker.characters := []
 	Loop, Files, % "ini" vars.poe_version "\leveling guide*.ini"
@@ -38,9 +36,9 @@
 	vars.leveltracker.acts := []
 	If vars.poe_version
 	{
-		For index, val in [1, 2, 3, 4, 1, 2, 3, 0]
-			vars.leveltracker.acts.Push(Lang_Trans("lvltracker_format_" (InStr("567", A_Index) ? "interlude" : "act")) . val)
-		vars.leveltracker.acts.8 := Lang_Trans("lvltracker_format_epilogue")
+		For index, val in [1, 2, 3, 4, 5, 6, 0]
+			vars.leveltracker.acts.Push(Lang_Trans("lvltracker_format_act") . val)
+		vars.leveltracker.acts.7 := Lang_Trans("lvltracker_format_epilogue")
 	}
 	Else
 	{
@@ -157,12 +155,12 @@
 
 	vars.leveltracker.timer := {"name": ini["current run" profile].name, "current_split": !Blank(check := ini["current run" profile].time) ? check : 0, "current_act": 1, "total_time": 0, "pause": -1}
 	vars.leveltracker.timer.current_split0 := vars.leveltracker.timer.current_split
-	Loop, % vars.poe_version ? 8 : 11
+	Loop, % vars.poe_version ? 7 : 11
 	{
 		vars.leveltracker.timer.current_act := A_Index
 		If Blank(check := ini["current run" profile]["act " A_Index])
 		{
-			If vars.poe_version && (A_Index = 8)
+			If vars.poe_version && (A_Index = 7)
 				vars.leveltracker.timer.current_act := 11
 			Break
 		}
@@ -382,6 +380,7 @@ Leveltracker(cHWND := "", hotkey := "")
 			Gui_CheckBounds(xPos, yPos, wPreview, hPreview)
 			Gui, guidepreview_main: Show, % "NA x" xPos " y" yPos
 			KeyWait, LButton
+			vars.leveltracker.wait := 0
 			Sleep, 100
 			Gui, guidepreview_main: destroy
 			Return
@@ -884,7 +883,7 @@ Leveltracker_GuideEditor(cHWND)
 		{
 			vars.leveltracker_editor.act := 1, page := vars.leveltracker_editor.page := [1], vars.leveltracker_editor.guide := [], vars.leveltracker_editor.guide_last := []
 			ini := IniBatchRead("ini" vars.poe_version "\leveling guide" new_profile ".ini")
-			Loop, % vars.poe_version ? 7 : 10
+			Loop, % vars.poe_version ? 4 : 10
 				vars.leveltracker_editor.guide.Push(json.Load(ini.guide["act" A_Index])), vars.leveltracker_editor.guide_last.Push(json.Load(ini.guide["act" A_Index]))
 			vars.leveltracker_editor.guide_last_json := json.dump(vars.leveltracker_editor.guide), profile := new_profile
 		}
@@ -984,7 +983,7 @@ Leveltracker_GuideEditor(cHWND)
 				Return
 
 			targetProfile := (InStr(cHWND, "#") ? (IsNumber(SubStr(cHWND, 0)) ? SubStr(cHWND, 0) : "") : profile)
-			Loop, % vars.poe_version ? 7 : 10
+			Loop, % vars.poe_version ? 4 : 10
 			{
 				Loop, % (count := guide[(outer := A_Index)].Count()) ;remove blank pages
 				{
@@ -1070,6 +1069,7 @@ Leveltracker_GuideEditor(cHWND)
 			Gui, guidepreview_main: Show, % "NA x" vars.general.xMouse - wPreview0 " y" vars.general.yMouse - hPreview0 " w" wPreview0 " h" hPreview0
 			KeyWait, LButton
 			KeyWait, RButton
+			vars.leveltracker.wait := 0
 			Gui, guidepreview_main: destroy
 			Return
 		}
@@ -1241,9 +1241,9 @@ Leveltracker_GuideEditor(cHWND)
 	vars.hwnd.leveltracker_editor["font_1minus"] := hwnd, vars.hwnd.leveltracker_editor["font_1reset"] := hwnd1, vars.hwnd.leveltracker_editor["font_1plus"] := hwnd2
 
 	Gui, %GUI_name%: Add, Text, % "ys x+" margin, % Lang_Trans("lvltracker_editor_acts") " "
-	For index, vAct in (vars.poe_version ? [1, 2, 3, 4, "i", "ii", "iii"] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+	For index, vAct in (vars.poe_version ? [1, 2, 3, 4] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
 	{
-		Gui, %GUI_name%: Add, Text, % "ys Border Center BackgroundTrans gLeveltracker_GuideEditor HWNDhwnd" (index = 1 ? " x+0" : "") " w" settings.leveltracker.fWidth_editor * 2.5 (vars.poe_version && A_Index > 4 ? " cFF8000" : ""), % vAct
+		Gui, %GUI_name%: Add, Text, % "ys Border Center BackgroundTrans gLeveltracker_GuideEditor HWNDhwnd" (index = 1 ? " x+0" : "") " w" settings.leveltracker.fWidth_editor * 2.5, % vAct
 		Gui, %GUI_name%: Add, Progress, % "Disabled xp yp wp hp Border BackgroundBlack c" (vars.leveltracker_editor.act = index ? "202060" : "Black"), 100
 		vars.hwnd.leveltracker_editor["act_" index] := hwnd
 	}
@@ -1532,7 +1532,7 @@ Leveltracker_Import(profile := "")
 		Return
 	}
 	Else
-		Loop, % vars.poe_version ? 7 : 10
+		Loop, % vars.poe_version ? 4 : 10
 			dump .= (!dump ? "" : "`n") "act" A_Index "=""" json.dump(object[A_Index]) """"
 
 	If FileExist("ini" vars.poe_version "\leveling guide" profile ".ini")
@@ -1568,7 +1568,7 @@ Leveltracker_Load(profile := "")
 	If !profile
 		vars.leveltracker.guide.progress := !Blank(check := ini.progress.pages) ? check : 0
 
-	Loop, % vars.poe_version ? 7 : 10
+	Loop, % vars.poe_version ? 4 : 10
 		For iPage, oPage in json.load(ini.guide["act" A_Index])
 			import.Push(oPage)
 	vars.leveltracker.guide.import := LLK_CloneObject(import)
@@ -3241,7 +3241,7 @@ Leveltracker_Progress(mode := 0) ;advances the guide and redraws the overlay
 	If (time := settings.leveltracker.timer)
 	{
 		Gui, %GUI_name_main%: Add, Text, % "Section xs x" (offset > 0 ? offset//2 : 0) " h" fHeight " BackgroundTrans HWNDhwnd Center w" wExp2 . (timer.current_act = 11 ? " cLime" : (timer.pause = -1) ? " cGray" : ""), % FormatSeconds(timer.total_time + (timer.current_act = 11 ? 0 : timer.current_split), 0)
-		vars.hwnd.leveltracker.timer_total := hwnd, act := (timer.current_act = 11 ? (vars.poe_version ? 7 : 10) : timer.current_act), act := vars.leveltracker.acts[act]
+		vars.hwnd.leveltracker.timer_total := hwnd, act := (timer.current_act = 11 ? (vars.poe_version ? 6 : 10) : timer.current_act), act := vars.leveltracker.acts[act]
 		Gui, %GUI_name_main%: Add, Text, % "ys x+-1 hp BackgroundTrans HWNDhwnd Center w" wButtons * 3 - 2, % act
 		vars.hwnd.leveltracker.timer_button := hwnd
 		Gui, %GUI_name_main%: Add, Text, % "ys x+-1 hp BackgroundTrans HWNDhwnd Center w" wExp2 . (timer.current_act = 11 ? " cLime" : (timer.pause = -1) ? " cGray" : ""), % FormatSeconds(timer.current_split, 0)
@@ -3613,7 +3613,7 @@ Leveltracker_Timer(mode := "")
 				Leveltracker_ProgressReset(settings.leveltracker.profile)
 				IniWrite, % "", % "ini" vars.poe_version "\leveling tracker.ini", % "current run" settings.leveltracker.profile, name
 				IniWrite, 0, % "ini" vars.poe_version "\leveling tracker.ini", % "current run" settings.leveltracker.profile, time
-				Loop, % vars.poe_version ? 7 : 10
+				Loop, % vars.poe_version ? 6 : 10
 					IniWrite, % "", % "ini" vars.poe_version "\leveling tracker.ini", % "current run" settings.leveltracker.profile, act %A_Index%
 				vars.leveltracker.Delete("timer")
 				Init_leveltracker(), Leveltracker_Progress(1)
@@ -3665,9 +3665,9 @@ Leveltracker_Timer(mode := "")
 			}
 			If InStr(timer.name, ",")
 				Leveltracker_TimerCSV()
-			timer.total_time += timer.current_split, timer.current_act += 1, timer.current_act := (vars.poe_version && timer.current_act = 8) ? 11 : timer.current_act
+			timer.total_time += timer.current_split, timer.current_act += 1, timer.current_act := (vars.poe_version && timer.current_act = 7) ? 11 : timer.current_act
 			timer.current_split := (timer.current_act = 11) ? timer.current_split : 0
-			act := (timer.current_act = 11 ? (vars.poe_version ? 7 : 10) : timer.current_act), act := vars.leveltracker.acts[act]
+			act := (timer.current_act = 11 ? (vars.poe_version ? 6 : 10) : timer.current_act), act := vars.leveltracker.acts[act]
 			GuiControl, Text, % vars.hwnd.leveltracker.timer_button, % act
 			IniWrite, % timer.current_split, % "ini" vars.poe_version "\leveling tracker.ini", % "current run" settings.leveltracker.profile, time
 			If (timer.current_act = 11)
@@ -3691,7 +3691,7 @@ Leveltracker_TimerCSV()
 
 	timer := vars.leveltracker.timer
 	If !FileExist("exports\campaign runs" (vars.poe_version ? " (PoE 2)" : "") ".csv")
-		FileAppend, % """date, time"",act 1,act 2,act 3,act 4,act 5,act 6,act 7" (!vars.poe_version ? ",act 8,act 9,act 10" : ""), % "exports\campaign runs" (vars.poe_version ? " (PoE 2)" : "") ".csv"
+		FileAppend, % """date, time"",act 1,act 2,act 3,act 4,act 5,act 6" (!vars.poe_version ? ",act 7,act 8,act 9,act 10" : ""), % "exports\campaign runs" (vars.poe_version ? " (PoE 2)" : "") ".csv"
 
 	If !csv
 		FileRead, csv, % "exports\campaign runs" (vars.poe_version ? " (PoE 2)" : "") ".csv"
