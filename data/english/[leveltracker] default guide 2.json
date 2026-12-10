@@ -1,6 +1,8 @@
 [
   [
     [
+      "<guide_is_ready_for_1.0_>",
+      "(hint)_ (color:red)0.5_diff:_una_+_interludes",
       "kill the_bloated_miller",
       "enter areaidg1_town ;; clearfell encampment"
     ],
@@ -21,7 +23,7 @@
       "optional: (color:cc99ff)league: (img:rune) / (img:trans) || (img:skill) arena:bramble",
       "optional: flasks + (img:support) <witch> in (img:checkpoint) (color:cc99ff)hut",
       "(color:ff00ff)follow_2: glow-roots to get (img:waypoint) ,",
-      "(hint)_ (color:aqua)mushrooms to (img:in-out2) areaidg1_6: (img:waypoint) ;; the grim tangle",
+      "(hint)_ (color:aqua)mushrooms: get (img:checkpoint) to areaidg1_6 ;; the grim tangle",
       "follow (color:cc99ff)river upstream: areaidg1_5 ;; the red vale"
     ],
     [
@@ -37,11 +39,7 @@
     ],
     [
       "break the (color:cc99ff)3_runic_seals",
-      "(img:portal) / (img:waypoint) to areaidg1_town ;; clearfell encampment"
-    ],
-    [
-      "(img:quest_2) una",
-      "(img:waypoint) to areaidg1_6 ;; the grim tangle"
+      "(img:checkpoint) -travel to areaidg1_6 ;; grim tangle"
     ],
     [
       "(img:quest_2) una || touch (img:checkpoint) to (color:cc99ff)skip_roots",
@@ -136,7 +134,7 @@
       ]
     },
     [
-      "leaguestart: follow road to (img:checkpoint) (color:cc99ff)workshop",
+      "leaguestart: follow road: (img:checkpoint) (color:cc99ff)workshop",
       "(hint)__ get (quest:tools) + <chest>: (img:artificer) + (img:b-rune)",
       "twinkrun: optional: (img:b-rune) (img:artificer): follow road to  (img:checkpoint) (color:cc99ff)shop",
       "optional: (color:cc99ff)league: alloy / (img:artificer)",
@@ -151,7 +149,7 @@
       ],
       "lines": [
         "(img:quest_2) leitis: (img:skill)",
-        "(img:quest_2) renly: (img:rune) + (quest:bench)",
+        "(img:quest_2) renly: (img:rune) + (quest:salvage_bench)",
         "optional: check vendors",
         "(img:waypoint) to areaidg1_14 ;; manor ramparts"
       ]
@@ -252,8 +250,8 @@
       "optional: (color:cc99ff)league: ?? / (img:alch)",
       "optional: (img:spirit2) in (img:checkpoint) (color:cc99ff)tomb || (color:66b2ff)jewel: (img:checkpoint) (color:cc99ff)galleria",
       "reach (img:checkpoint) areaidg2_4_3 ;; buried shrines",
-      "(hint)_ - 1st corridor shows gen. direction",
-      "(hint)_ - find (img:checkpoint) (color:aqua)v-shaped_bridge along edge"
+      "(hint)_ - 1st corridor shows direction",
+      "(hint)_ - find (img:checkpoint) (color:aqua)v-shaped_bridge (edge)"
     ],
     [
       "optional: (color:cc99ff)league: ?? / (img:jeweller) || (img:support) in (img:checkpoint) (color:cc99ff)sarcopha...",
@@ -277,7 +275,7 @@
     [
       "optional: (color:cc99ff)league: (img:support) / chance shard",
       "optional: iron (img:rune) in (img:checkpoint) (color:cc99ff)titan_sword",
-      "kill zalmarath (quest:(ruby))",
+      "kill (img:checkpoint) zalmarath (quest:(ruby))",
       "(img:portal) to areaidg2_town ;; the ardura caravan"
     ],
     [
@@ -432,7 +430,7 @@
     [
       "leaguestart: optional: check vendors",
       "leaguestart: (img:waypoint) areaidg3_9: kill mektul ;; the molten vault",
-      "(hint)_ - (img:quest_2) oswald: (img:skill2), (img:artificer), (quest:reforge_bench)",
+      "(hint)_ - (img:quest_2) oswald: (img:skill2), (img:artificer), (quest:forge_bench)",
       "(hint)_ - (color:ff8000)skippable_for_later if preferred",
       "go (img:3) to (color:cc99ff)door: areaidg3_12 ;; temple of kopec"
     ],
@@ -536,7 +534,7 @@
       "reach areaidg4_3_2 ;; singing caverns"
     ],
     [
-      "optional: <all-res_amu>: (quest:pearl) in (img:checkpoint) (color:cc99ff)clam",
+      "optional: <all-res_amu>: (img:checkpoint) (color:cc99ff)clam (quest:(pearl))",
       "(hint)__ give to (img:quest_2) rog in areaidg4_town ;; kingsmarch",
       "follow the (color:cc99ff)singing_voice:",
       "(hint)__ kill diamora & (color:red)free (img:quest_2) (color:red)matiki?",
