@@ -54,17 +54,22 @@
 			vars.leveltracker.hints[StrReplace(StrReplace(A_LoopFileName, "_", " "), ".jpg")] := 1
 	}
 
-	ini2 := IniBatchRead("ini" vars.poe_version "\leveling guide" profile ".ini"), vars.leveltracker["PoB" profile] := {}
-	For index, category in ["class", "ascendancies", (!vars.poe_version ? "bandit" : ""), "gems", "trees", "active tree", (!vars.poe_version ? "vendors" : ""), (!vars.poe_version ? "active skillsets" : "")]
+	ini2 := IniBatchRead("ini" vars.poe_version "\leveling guide" profile ".ini")
+	If !vars.poe_version
 	{
-		If !category
-			Continue
-		string := ini2.PoB[category]
-		If StrLen(string)
-			vars.leveltracker["pob" profile][category] := (InStr("{}[]", SubStr(string, 1, 1) . SubStr(string, 0)) ? json.Load(string) : string)
-		Else If (category = "active tree") && vars.leveltracker["pob" profile].Count() && !StrLen(string)
-			vars.leveltracker["pob" profile][category] := 1
+		vars.leveltracker["PoB" profile] := {}
+		For index, category in ["class", "ascendancies", (!vars.poe_version ? "bandit" : ""), "gems", "trees", "active tree", (!vars.poe_version ? "vendors" : ""), (!vars.poe_version ? "active skillsets" : "")]
+		{
+			If !category
+				Continue
+			string := ini2.PoB[category]
+			If StrLen(string)
+				vars.leveltracker["pob" profile][category] := (InStr("{}[]", SubStr(string, 1, 1) . SubStr(string, 0)) ? json.Load(string) : string)
+			Else If (category = "active tree") && vars.leveltracker["pob" profile].Count() && !StrLen(string)
+				vars.leveltracker["pob" profile][category] := 1
+		}
 	}
+
 	If IsObject(ini2.info)
 		settings.leveltracker["guide" profile] := {"info": ini2.info.Clone()}
 	Else settings.leveltracker["guide" profile] := {"info": {"custom": 0}}
@@ -88,11 +93,11 @@
 		vars.leveltracker.gear.Push(key)
 	vars.leveltracker.gear := LLK_ArraySort(vars.leveltracker.gear)
 
-	If !FileExist("img\GUI\skill-tree" profile)
+	If !vars.poe_version && !FileExist("img\GUI\skill-tree" profile)
 		FileCreateDir, % "img\GUI\skill-tree" profile
 
-	If vars.poe_version && !FileExist("img\GUI\skill-tree" profile "\PoE 2\")
-		FileCreateDir, % "img\GUI\skill-tree" profile "\PoE 2\"
+	;If vars.poe_version && !FileExist("img\GUI\skill-tree" profile "\PoE 2\")
+	;	FileCreateDir, % "img\GUI\skill-tree" profile "\PoE 2\"
 
 	settings.leveltracker.timer := vars.client.stream ? 0 : !Blank(check := ini.settings["enable timer"]) ? check : 0
 	settings.leveltracker.timer_flash := vars.client.stream ? 0 : !Blank(check := ini.settings["enable timer flashing"]) ? check : 1
@@ -126,8 +131,8 @@
 	settings.leveltracker.fSize_editor2 := settings.leveltracker.fSize_editor - 2
 	LLK_FontDimensions(settings.leveltracker.fSize_editor2, font_height, font_width), settings.leveltracker.fHeight_editor2 := font_height, settings.leveltracker.fWidth_editor2 := font_width
 
-	settings.leveltracker.pobmanual := !Blank(check := ini.settings["manual pob-screencap"]) ? check : 0
-	settings.leveltracker.pob := !Blank(check := ini.settings["enable pob-screencap"]) ? check : 0
+	settings.leveltracker.pobmanual := (vars.poe_version ? 0 : (!Blank(check := ini.settings["manual pob-screencap"]) ? check : 0))
+	settings.leveltracker.pob := (vars.poe_version ? 0 : (!Blank(check := ini.settings["enable pob-screencap"]) ? check : 0))
 	settings.leveltracker.trans := !Blank(check := ini.settings["transparency"]) ? check : 5
 	settings.leveltracker.trans := (settings.leveltracker.trans > 5) ? 5 : settings.leveltracker.trans
 	settings.leveltracker.xCoord := !Blank(check := ini.settings["x-coordinate"]) ? check : ""
@@ -1499,7 +1504,9 @@ Leveltracker_Import(profile := "")
 	If !IsObject(db.leveltracker)
 		DB_Load("leveltracker")
 
-	If !InStr(Clipboard, " areaid")
+	If InStr(Clipboard, " areaid")
+		Try object := json.load(Clipboard)
+	Else If !vars.poe_version
 	{
 		If InStr(Clipboard, "pobb.in")
 			Try pobbin := HTTPtoVar(Clipboard "/raw")
@@ -1524,7 +1531,6 @@ Leveltracker_Import(profile := "")
 			Return 1
 		}
 	}
-	Else Try object := json.load(Clipboard)
 
 	If !IsObject(object)
 	{

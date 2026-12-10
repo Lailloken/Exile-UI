@@ -86,9 +86,6 @@
 				Omni_Release()
 				If !settings.leveltracker.gemlinksToggle
 					LLK_Overlay(vars.hwnd.leveltracker_gemlinks.main, "destroy"), vars.hwnd.leveltracker_gemlinks.main := ""
-			Case "gemregex":
-				Leveltracker_PobGemCutting()
-				SendInput, {RButton}
 			Case "geartracker":
 				Geartracker_Add()
 			Case "legion":
@@ -155,7 +152,7 @@ Omnikey2()
 	Screenchecks_ImageSearch()
 	If settings.features.betrayal && vars.imagesearch.betrayal.check
 		Betrayal(), active := 1
-	Else If settings.features.leveltracker && vars.imagesearch.skilltree.check
+	Else If !vars.poe_version && settings.features.leveltracker && vars.imagesearch.skilltree.check
 	{
 		If settings.leveltracker.pobmanual
 			Leveltracker_Skilltree()
@@ -298,11 +295,9 @@ Omni_Context(mode := 0)
 	If WinExist("ahk_id " vars.hwnd.notepad.main) && (vars.notepad.selected_entry = "gems") && (item.rarity = Lang_Trans("items_gem"))
 		Return "gemnotepad"
 
-	While settings.features.leveltracker && (GetKeyState(vars.omnikey.hotkey, "P") || !Blank(vars.omnikey.hotkey2) && GetKeyState(vars.omnikey.hotkey2, "P")) && (item.rarity = Lang_Trans("items_gem") || LLK_PatternMatch(item.name, "", [Lang_Trans("items_uncut_gem", 1), Lang_Trans("items_uncut_gem", 2), Lang_Trans("items_uncut_gem", 3)],,, 0))
+	While !vars.poe_version && settings.features.leveltracker && (GetKeyState(vars.omnikey.hotkey, "P") || !Blank(vars.omnikey.hotkey2) && GetKeyState(vars.omnikey.hotkey2, "P")) && (item.rarity = Lang_Trans("items_gem"))
 		If (A_TickCount >= vars.omnikey.start + 200)
 			Return "gemnotes"
-	If settings.features.leveltracker && LLK_PatternMatch(item.name, "", [Lang_Trans("items_uncut_gem", 1), Lang_Trans("items_uncut_gem", 2), Lang_Trans("items_uncut_gem", 3)],,, 0)
-		Return "gemregex"
 
 	If settings.features.sanctum && settings.sanctum.relics && (item.class = Lang_Trans("items_relics")) && RegExMatch(vars.log.areaID, "i)sanctumfoyer_fellshrine|g2_13")
 		While GetKeyState(vars.omnikey.hotkey, "P") || !Blank(vars.omnikey.hotkey2) && GetKeyState(vars.omnikey.hotkey2, "P")

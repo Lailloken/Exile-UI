@@ -617,9 +617,14 @@
       "long-right-click to delete this guide slot"
     ],
     "leveltracker import": [
-      "imports pobb.in-links, pob-codes or custom guides from clipboard into this guide slot",
+      [
+        "imports pobb.in-links, pob-codes or custom guides from clipboard into this guide slot",
+        "imports custom guides from clipboard into this guide slot"
+      ],
       "(/highlight)importing will reset your progress:\nyou can long-click the > button in the guide-overlay to re-sync it to the current zone",
-      "(/highlight)it will also reset gem-pickup customizations"
+      [
+        "(/highlight)it will also reset gem-pickup customizations"
+      ]
     ],
     "leveltracker editor": [
       "open the editor to edit the guide in this slot",

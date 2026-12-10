@@ -2732,26 +2732,26 @@ Settings_leveltracker()
 	If max_index
 	{
 		custom := settings.leveltracker["guide" profile].info.custom, pob := vars.leveltracker["pob" profile].Count()
-		Gui_Label(GUI, "Section xs gSettings_leveltracker2", " " Lang_Trans("global_import") " ", "settings_leveltracker import", "hwnd.settings.import", slop,,, cButtons)
+		If !vars.poe_version
+			Gui_Label(GUI, "Section xs gSettings_leveltracker2", " " Lang_Trans("global_import") " ", "settings_leveltracker import", "hwnd.settings.import", slop,,, cButtons)
 
-		Gui_Label(GUI, "ys", " " Lang_Trans("m_lvltracker_guide", 2) " ",,, [slop, 0, slop, 0])
+		Gui_Label(GUI, (vars.poe_version ? "Section xs" : "ys"), " " Lang_Trans("m_lvltracker_guide", 2) " ",,, [slop, 0, slop, 0])
+		If vars.poe_version
+			Gui_Label(GUI, "ys x+0 gSettings_leveltracker2", " " Lang_Trans("global_import") " ", "settings_leveltracker import", "hwnd.settings.import",,,, cButtons)
 		Gui_Label(GUI, "ys x+0 gSettings_leveltracker2", " " Lang_Trans("global_edit") " ", "settings_leveltracker editor", "hwnd.settings.editprofile",,,, cButtons)
 
 		Gui_Label(GUI, "ys x+0 gSettings_leveltracker2", " " Lang_Trans("global_reset") " ", "settings_leveltracker reset" (custom ? " custom" : ""), "hwnd.settings.reset", [0, slop, 0, slop],, (custom ? "push FFFF00" : ""), cButtons)
 
-		Gui_Label(GUI, "ys", " pob ", "settings_leveltracker pob info",, [slop, 0, slop, 0])
-		Gui_Label(GUI, "ys x+0 " (pob ? "gSettings_leveltracker2" : "cYellow"), " " Lang_Trans("global_" (pob ? "show" : "none")) " ", "settings_leveltracker pob " (pob ? "preview" : "info|"), "hwnd.settings.pobpreview", [0, slop, 0, slop],,, (pob ? cButtons : cButtons2))
-
 		If !vars.poe_version
 		{
+			Gui_Label(GUI, "ys", " pob ", "settings_leveltracker pob info",, [slop, 0, slop, 0])
+			Gui_Label(GUI, "ys x+0 " (pob ? "gSettings_leveltracker2" : "cYellow"), " " Lang_Trans("global_" (pob ? "show" : "none")) " ", "settings_leveltracker pob " (pob ? "preview" : "info|"), "hwnd.settings.pobpreview", [0, slop, 0, slop],,, (pob ? cButtons : cButtons2))
+
 			current_bandit := LLK_HasVal(bandits, settings.leveltracker["guide" profile].info.bandit), current_bandit := Lang_Trans((current_bandit = 1 ? "global_none" : "m_lvltracker_bandits"), Max(1, current_bandit - 1))
 			Gui_Label(GUI, "Section xs", " " Lang_Trans("m_lvltracker_bandit") " ",,, [slop, 0, slop, 0])
 			Gui_Label(GUI, "ys x+0 w" wDDL " Center gSettings_leveltracker2 cLime", current_bandit, "settings_leveltracker bandit", "hwnd.settings.bandit", [0, slop, 0, slop],,, cButtons)
 			vars.ddl.bandit := {"cHWND": vars.hwnd.settings.bandit, "current": current_bandit, "list": DDL.Clone(), "fSize": settings.general.fSize, "color": cButtons}
-		}
 
-		If !vars.poe_version
-		{
 			Gui_Label(GUI, "ys", " " Lang_Trans("m_lvltracker_gemquests") " ",,, [slop, 0, slop, 0])
 			If vars.leveltracker["pob" profile].gems.Count()
 				custom_gems := (settings.leveltracker["guide" profile].info.gems && vars.leveltracker["PoB" profile].vendors.Count()), hidden := (settings.leveltracker["guide" profile].info.gems ? "" : " Hidden")
@@ -2783,6 +2783,8 @@ Settings_leveltracker()
 		Loop 5
 			Gui_Label(GUI, "ys x+0 w" fHeight " Center gSettings_leveltracker2", A_Index,, "hwnd.settings.opac_" A_Index, (A_Index = 5 ? [0, slop, 0, slop] : ""),,, cButtons, [(A_Index = settings.leveltracker.trans), "White"])
 
+		If vars.poe_version
+			Return
 		Gui, %GUI%: Font, bold underline
 		Gui, %GUI%: Add, Text, % "xs Section x" x_anchor " y+" vars.settings.spacing " BackgroundTrans", % Lang_Trans("m_lvltracker_poboverlays")
 		Gui, %GUI%: Font, norm
@@ -5688,7 +5690,7 @@ Settings_ScreenChecksValid(type := "")
 		Return [active_pixel, valid]
 
 	For key, val in vars.imagesearch.list
-		If (key = "skilltree" && !settings.features.leveltracker) || (key = "stash" && !(settings.features.maptracker * settings.maptracker.loot))
+		If (key = "skilltree" && (vars.poe_version || !settings.features.leveltracker)) || (key = "stash" && !(settings.features.maptracker * settings.maptracker.loot))
 		|| (key = "atlas") && !settings.features.statlas || RegexMatch(key, "i)betrayal|exchange|sanctum") && !settings.features[key] || InStr(key, "async") && !settings.features.async
 		|| InStr(key, "runeshaping") && (!settings.features.runeshaping || InStr(key, "2") && (settings.general.input_method = 1) || !InStr(key, "2") && (settings.general.input_method = 2))
 		|| (key = "tradesearch") && !settings.qol.quickpob
