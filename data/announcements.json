@@ -1,16 +1,18 @@
 {
-  "timestamp": "2026-11-12 19:15:00",
+  "timestamp": "2026-12-10 20:05:00",
   "messages": [
     [
       {
-        "priority": 3,
-        "stamp": "2026-11-12 19:15:00",
-        "topic": "updated ggg policies"
+        "priority": 1,
+        "stamp": "2026-12-10 20:05:00",
+        "topic": "path of exile 2 launch"
       },
-      "ggg has updated their tool policies with regards to screen reading",
-      "v1.65.3 is now available and it disables affected (sub-)features: check the release notes for more information",
-      "older versions are now technically <use at your own risk>, so you should update as soon as possible",
-      "this update should also be more or less league-launch ready for tomorrow, but there might be another one (so keep an eye out)"
+      "v1.67.0 is now available for 1.0",
+      "the guide has been updated with a route change involving una in act 1, and several other tweaks",
+      "it ends with the a4 tavakai fight, so it can no longer be used to practice full runs",
+      "i'm releasing it early so people can add custom edits if they want to",
+      "there might be another update if data-mining reveals anything critical",
+      "good luck, have fun!"
     ]
   ]
 }
