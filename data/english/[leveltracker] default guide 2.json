@@ -628,8 +628,7 @@
       "(img:quest_2) tavakai || (img:portal) areaidg4_town ;; kingsmarch"
     ],
     [
-      "<the_act-tracker_ends_here>",
-      "(hint)__ timer (color:cc99ff)should work in acts 5+6"
+      "<the_act-tracker_ends_here>"
     ]
   ]
 ]
