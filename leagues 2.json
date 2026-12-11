@@ -1,18 +1,22 @@
 {
   "sc": {
     "ssf": {
-      "standard": "Solo Self-Found"
+      "standard": "Solo Self-Found",
+      "conquerors": "SSF Conquerors of Wraeclast"
     },
     "trade": {
-      "standard": "Standard"
+      "standard": "Standard",
+      "conquerors": "Conquerors of Wraeclast"
     }
   },
   "hc": {
     "ssf": {
-      "standard": "Hardcore SSF"
+      "standard": "Hardcore SSF",
+      "conquerors": "HC SSF Conquerors of Wraeclast"
     },
     "trade": {
-      "standard": "Hardcore"
+      "standard": "Hardcore",
+      "conquerors": "HC Conquerors of Wraeclast"
     }
   }
 }
