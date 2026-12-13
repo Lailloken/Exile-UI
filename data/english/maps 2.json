@@ -9,13 +9,29 @@
       "boss": "tor gul",
       "name": "abyss"
     },
+    "academy": {
+      "name": "academy"
+    },
     "alpineridge": {
       "boss": "beira + ignagduk",
       "name": "alpine ridge"
     },
+    "amphitheatre": {
+      "name": "amphitheatre"
+    },
+    "archives": {
+      "name": "archives"
+    },
     "aridplains": {
       "boss": "anundr + akthi",
       "name": "arid plains"
+    },
+    "ashlands": {
+      "boss": "queen of filth",
+      "name": "ashlands"
+    },
+    "asylum": {
+      "name": "asylum"
     },
     "augury": {
       "boss": "uxmal",
@@ -36,6 +52,9 @@
     "bazaar": {
       "boss": "viper",
       "name": "bazaar"
+    },
+    "birdcolony": {
+      "name": "colony"
     },
     "bloodwood": {
       "boss": "devourer",
@@ -65,6 +84,9 @@
       "boss": "vornas",
       "name": "canyon"
     },
+    "catacombs": {
+      "name": "catacombs"
+    },
     "caverncity": {
       "boss": "azmadi",
       "name": "sacred reservoir"
@@ -79,6 +101,9 @@
     "chasm": {
       "boss": "diamora",
       "name": "chasm"
+    },
+    "circuit": {
+      "name": "circuit"
     },
     "cliffside": {
       "boss": "torvian",
@@ -111,6 +136,15 @@
     "deserted": {
       "boss": "lord of the pit",
       "name": "deserted"
+    },
+    "divineheights": {
+      "name": "divine heights"
+    },
+    "docks": {
+      "name": "docks"
+    },
+    "domes": {
+      "name": "domes"
     },
     "endgamedoodad_meteorcrater": {
       "name": "the fallen star"
@@ -215,6 +249,9 @@
     "inferno": {
       "name": "inferno"
     },
+    "kingdomsedge": {
+      "name": "kingdom's edge"
+    },
     "loftysummit": {
       "boss": "blackjaw",
       "name": "lofty summit"
@@ -238,6 +275,9 @@
     "mire": {
       "boss": "beira",
       "name": "mire"
+    },
+    "marooned": {
+      "name": "marooned"
     },
     "monument": {
       "name": "the monument"
@@ -283,6 +323,9 @@
     "overgrown": {
       "boss": "zicoatl",
       "name": "overgrown"
+    },
+    "overlook": {
+      "name": "overlook"
     },
     "penitentiary": {
       "boss": "executioner",
@@ -404,6 +447,9 @@
       "boss": "the prisoner",
       "name": "stronghold"
     },
+    "suburb": {
+      "name": "suburb"
+    },
     "sulphuriccaverns": {
       "boss": "lord of the pit + bone colossus",
       "name": "sulphuric caverns"
@@ -423,6 +469,10 @@
     "swarm": {
       "boss": "rattlecage",
       "name": "swarm"
+    },
+    "trail": {
+      "boss": "yama",
+      "name": "trail"
     },
     "trenches": {
       "boss": "devourer",
@@ -509,6 +559,9 @@
     },
     "uniquewildwood": {
       "name": "the viridian wildwood"
+    },
+    "urbanpark": {
+      "name": "urban park"
     },
     "vaalcity": {
       "boss": "viper",
