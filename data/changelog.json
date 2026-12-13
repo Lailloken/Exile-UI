@@ -1,5 +1,11 @@
 [
   [
+	["1.67.1", 16701],
+	"december 13, 2026",
+	"act-tracker:\n–> initial 1.0 update for acts 5+6: includes semi-optimized routing and significant <optionals>\n–> league rewards are not included yet\n–> acts 1 to 4 have not been updated yet\n–> guide updates will be applied the next time you reset or create a guide-slot",
+	"statlas:\nadded support for the new 1.0 maps"
+  ],
+  [
 	["1.67.0", 16700, 1],
 	"december 10, 2026",
 	"act-tracker:\n–> guide is ready for 1.0: removed una backtrack, and interludes\n–> tweaked several passages, added/clarified some hints\n–> timer should detect a5+6 and correctly split the times\n–> final page is small so you can leave it open for exp-info/timer\n–> guide updates will be applied the next time you reset or create a guide-slot\n–> removed pob imports for poe2 because the in-game planner makes them redundant(/highlight)"
