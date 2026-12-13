@@ -426,7 +426,7 @@
       "id": "g4_11_2",
       "lvl": 53,
       "name": "heart of the tribe",
-      "recommendation": "48 | 48+"
+      "recommendation": "48 | 48"
     },
     {
       "id": "g4_13",
@@ -435,96 +435,134 @@
   ],
   [
     {
-      "id": "p1_town",
-      "name": "the refuge"
+      "id": "g5_1",
+      "lvl": 54,
+      "name": "oriath harbor"
     },
     {
-      "id": "p1_1",
-      "name": "scorched farmlands"
+      "id": "g5_town",
+      "name": "the hideaway"
     },
     {
-      "id": "p1_2",
-      "name": "stones of serle"
+      "id": "g5_2",
+      "lvl": 54,
+      "name": "slums of theopolis"
     },
     {
-      "id": "p1_3",
-      "name": "the blackwood"
+      "id": "g5_3_1",
+      "lvl": 55,
+      "name": "the cisterns"
     },
     {
-      "id": "p1_4",
-      "name": "holten"
+      "id": "g5_4",
+      "lvl": 59,
+      "name": "den of pleasure"
     },
     {
-      "id": "p1_5",
-      "name": "wolvenhold"
+      "id": "g5_5",
+      "lvl": 55,
+      "name": "plaza of patrons"
     },
     {
-      "id": "p1_6",
-      "name": "holten estate"
+      "id": "g5_6",
+      "lvl": 56,
+      "name": "grand arena"
+    },
+    {
+      "id": "g5_7",
+      "lvl": 56,
+      "name": "eternal pantheon"
+    },
+    {
+      "id": "g5_8_1",
+      "lvl": 56,
+      "name": "hallowed tombs"
+    },
+    {
+      "id": "g5_8_2",
+      "lvl": 58,
+      "name": "blighted crypt"
+    },
+    {
+      "id": "g5_9",
+      "lvl": 57,
+      "name": "gardens of cecilia"
+    },
+    {
+      "id": "g5_10",
+      "lvl": 57,
+      "name": "fallen estates"
+    },
+    {
+      "id": "g5_11",
+      "lvl": 58,
+      "name": "estate of the high..."
+    },
+    {
+      "id": "g5_12",
+      "lvl": 58,
+      "name": "the undercroft"
+    },
+    {
+      "id": "g5_13",
+      "lvl": 59,
+      "name": "cradle of the nine"
+    },
+    {
+      "id": "g5_14",
+      "lvl": 59,
+      "name": "procession hall"
+    },
+    {
+      "id": "g5_15",
+      "lvl": 60,
+      "name": "noble terraces"
+    },
+    {
+      "id": "g5_16",
+      "lvl": 60,
+      "name": "square of the savior"
     }
   ],
   [
     {
-      "id": "p2_town",
-      "name": "khari bazaar"
+      "id": "g6_town",
+      "name": "all that remains"
     },
     {
-      "id": "p2_1",
-      "name": "khari crossing"
+      "id": "g6_1",
+      "lvl": 61,
+      "name": "corrupted expanse"
     },
     {
-      "id": "p2_2",
-      "name": "pools of khatal"
+      "id": "g6_2",
+      "lvl": 61,
+      "name": "asala's dream"
     },
     {
-      "id": "p2_3",
-      "name": "sel khari sanctuary"
+      "id": "g6_3",
+      "lvl": 61,
+      "name": "doryani's dream"
     },
     {
-      "id": "p2_5",
-      "name": "galai gates"
+      "id": "g6_4",
+      "lvl": 61,
+      "name": "tavakai's dream"
     },
     {
-      "id": "p2_6",
-      "name": "qimah"
+      "id": "g6_5",
+      "lvl": 63,
+      "name": "oriana's dream"
     },
     {
-      "id": "p2_7",
-      "name": "qimah reservoir"
-    }
-  ],
-  [
-    {
-      "id": "p3_town",
-      "name": "the glade"
+      "id": "g6_6_1",
+      "lvl": 64,
+      "name": "domain of the beast"
     },
     {
-      "id": "p3_1",
-      "name": "ashen forest"
-    },
-    {
-      "id": "p3_2",
-      "name": "kriar village"
-    },
-    {
-      "id": "p3_3",
-      "name": "glacial tarn"
-    },
-    {
-      "id": "p3_4",
-      "name": "howling caves"
-    },
-    {
-      "id": "p3_5",
-      "name": "kriar peaks"
-    },
-    {
-      "id": "p3_6",
-      "name": "etched ravine"
-    },
-    {
-      "id": "p3_7",
-      "name": "cuachic vault"
+      "id": "g6_6_2",
+      "lvl": 64,
+      "name": "nexus of nightmare"
     }
   ],
   [

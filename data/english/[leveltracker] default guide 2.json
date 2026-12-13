@@ -2,7 +2,8 @@
   [
     [
       "<guide_is_ready_for_1.0_>",
-      "(hint)_ (color:red)0.5_diff:_una_+_interludes",
+      "(hint)_ - semi-optimized route for a5+6",
+      "(hint)_ - (quest:optionals) need confirmation",
       "kill the_bloated_miller",
       "enter areaidg1_town ;; clearfell encampment"
     ],
@@ -628,6 +629,188 @@
       "(img:quest_2) tavakai || (img:portal) areaidg4_town ;; kingsmarch"
     ],
     [
+      "(img:quest_2) hooded one",
+      "(img:quest_2) makoru: areaidg5_1 ;; oriath harbor"
+    ]
+  ],
+  [
+    [
+      "free (img:quest_2) (color:cc99ff)stranded_man",
+      "optional: <jewels>: get (quest:key) in (img:checkpoint) (color:cc99ff)boatshed",
+      "(hint)__ then unlock (quest:trunk) on (img:checkpoint) (color:cc99ff)ship",
+      "follow (color:cc99ff)water_edge: kill odyg",
+      "enter areaidg5_town ;; the hideaway"
+    ],
+    [
+      "leaguestart: optional: check vendors",
+      "enter areaidg5_2 ;; slums of theopolis"
+    ],
+    [
+      "leaguestart: find (img:checkpoint) (color:cc99ff)orphanage (edge)",
+      "(hint)__ then kill ursea: greater (img:jeweller)",
+      "leaguestart: enter areaidg5_3_1 nearby ;; the cisterns",
+      "twinkrun: reach areaidg5_3_1 (edge) ;; the cisterns",
+      "twinkrun: optional: greater (img:jeweller): kill ursea",
+      "(hint)__ in (color:cc99ff)orphanage on the way"
+    ],
+    [
+      "(color:cc00ff)2_tasks: find + wipe/kill",
+      "(hint)_ - nests on (img:checkpoint) (color:cc99ff)wheel (center)",
+      "(hint)_ - arena:vermin_lord (far end, exit)",
+      "enter areaidg5_5 ;; plaza of patrons"
+    ],
+    {
+      "condition": [
+        "league-start",
+        "yes"
+      ],
+      "lines": [
+        "(img:waypoint) to areaidg5_town (img:town2) ;; the hideaway"
+      ]
+    },
+    {
+      "condition": [
+        "league-start",
+        "yes"
+      ],
+      "lines": [
+        "(img:quest_2) elwynian: (quest:vial_(+max_hp))",
+        "leaguestart: optional: check vendors",
+        "(img:waypoint) to areaidg5_5 ;; plaza of patrons"
+      ]
+    },
+    [
+      "reach (img:checkpoint) plaza with statues",
+      "(hint)_ - follow the statues",
+      "(hint)_ - (img:in-out2) areaidg5_6 for (img:waypoint) ;; grand arena",
+      "reach areaidg5_7 ;; eternal pantheon"
+    ],
+    [
+      "optional: (color:dd8000)jewelry in (color:cc99ff)statue_puzzle",
+      "find (img:quest_2) (color:cc99ff)temple_gate (edge)",
+      "free (img:quest_2) innocence",
+      "enter areaidg5_8_1 ;; hallowed tombs"
+    ],
+    [
+      "(color:ff00ff)find_2 (img:arena) side-areas",
+      "(hint)_ - (img:in-out2) side-area_1 for (img:waypoint)",
+      "(hint)_ - enter (img:arena) side-area_2",
+      "(img:waypoint) to areaidg5_6 ;; grand arena"
+    ],
+    [
+      "optional: (img:skill2) in (img:checkpoint) (color:cc99ff)caged_beasts",
+      "optional: 1 full gear-set: (img:checkpoint) (color:cc99ff)cassius",
+      "kill thrax for (quest:veronica)",
+      "(img:portal) to areaidg5_town ;; the hideaway"
+    ],
+    [
+      "twinkrun: (img:quest_2) elwynian: (quest:vial_(+max_hp))",
+      "(img:quest_2) cedrus: (quest:book)",
+      "leaguestart: optional: check vendors",
+      "(img:waypoint) to areaidg5_9 ;; gardens of cecilia"
+    ],
+    [
+      "optional: 2 (img:rune) in (img:checkpoint) (color:cc99ff)chess_board",
+      "(hint)__ greater body + mind",
+      "optional: <rare> (img:ring) from (img:checkpoint) (color:cc99ff)paintress",
+      "reach areaidg5_10 (edge) ;; fallen estates"
+    ],
+    [
+      "reach (img:checkpoint) (color:cc99ff)gate: (img:quest_2) cedrus",
+      "(hint)__ skip (img:arena) areaidg5_4 if ;; den of pleasure",
+      "(hint)__ you find it along the way",
+      "reach areaidg5_11 ;; estate of the high templar"
+    ],
+    [
+      "(img:waypoint) to areaidg5_8_2 ;; blighted crypt"
+    ],
+    [
+      "optional: (img:support2) in (img:checkpoint) (color:cc99ff)luminous_nest",
+      "find (img:checkpoint) (color:cc99ff)plagued_core (edge)",
+      "(hint)__ then kill (color:ffffff)blight_swarms",
+      "get (quest:skull) || (img:portal) areaidg5_town ;; the hideaway"
+    ],
+    [
+      "(img:quest_2) elwynian: (img:skill)",
+      "leaguestart: optional: check vendors",
+      "(img:waypoint) to areaidg5_11 ;; estate of the high templar"
+    ],
+    [
+      "find (quest:2_busts) on each floor",
+      "optional: 1st floor: (img:gcp) in (img:checkpoint) (color:cc99ff)gemcut...",
+      "(hint)__ (img:regal) (img:exa) (img:alch) in (img:checkpoint) (color:cc99ff)flaunt._wealth",
+      "use (quest:busts) in (img:checkpoint) (color:cc99ff)dining_hall",
+      "kill siro: areaidg5_12 ;; the undercroft"
+    ],
+    [
+      "find + open nearby (img:checkpoint) (color:cc99ff)panel",
+      "enter areaidg5_4 ;; den of pleasure"
+    ],
+    [
+      "(quest:book): kill armando (edge)",
+      "return to areaidg5_12 ;; the undercroft"
+    ],
+    [
+      "optional: (img:support) in (img:checkpoint) shuddering pit",
+      "optional: (img:spirit2) in (img:checkpoint) (color:cc99ff)makeshift_prison",
+      "(hint)__ (color:cc99ff)npc reveals the gem's",
+      "(hint)__ location in areaidg5_3_1 ;; the cisterns",
+      "reach areaidg5_13 ;; cradle of the nine"
+    ],
+    [
+      "follow voice: (img:checkpoint) (color:cc99ff)ceremony",
+      "find (img:arena) arena: kill paulius",
+      "(img:quest_2) sarcoph... || (img:quest_2) innocence",
+      "enter areaidg5_14 ;; procession hall"
+    ],
+    [
+      "optional: currency: (img:checkpoint) (color:cc99ff)orn._reserves",
+      "kill nero",
+      "reach areaidg5_15 ;; noble terraces"
+    ],
+    [
+      "optional: 3 (img:checkpoint) (color:cc99ff)bells with currencies",
+      "(hint)__ chance, (img:alch), greater (img:regal)",
+      "kill magnus || use (color:cc99ff)lever",
+      "enter areaidg5_16 ;; square of the savior"
+    ],
+    [
+      "optional: 3 (img:arena) doors with loot",
+      "reach end: kill lumerius",
+      "enter areaidg6_town ;; all that remains"
+    ]
+  ],
+  [
+    [
+      "(img:quest_2) lumerius's loot",
+      "enter areaidg6_1 ;; corrupted expanse"
+    ],
+    [
+      "enter & clear 3 (img:arena) dreams",
+      "(hint)__ save (img:quest_2) asala, (img:quest_2) doryani, (img:quest_2) tavakai",
+      "optional: (color:dd8000)item vendor in areaidg6_2 ;; asala's dream",
+      "(img:quest_2) hooded one: areaidg6_5 ;; oriana's dream"
+    ],
+    [
+      "(quest:book): kill oriana (end)",
+      "enter areaidg6_6_1 ;; domain of the beast"
+    ],
+    [
+      "optional: 2 (img:checkpoint) (color:cc99ff)essences",
+      "reach areaidg6_6_2 ;; nexus of nightmare"
+    ],
+    [
+      "optional: 2 (img:checkpoint) (color:cc99ff)strongboxes",
+      "(hint)__ in (color:cc99ff)parts_2+3 of the zone",
+      "reach end: kill the_beast",
+      "(img:quest_2) the beast's loot || (img:quest_2) doryani",
+      "areaidg_endgame_town ;; ziggurat refuge"
+    ],
+    [
+      "(img:quest_2) doryani",
+      "(img:quest_2) doryani: (quest:book)",
+      "(hint)__ check (color:cc99ff)quest-log for",
+      "(hint)__ additional (img:quest_2) interactions",
       "<the_act-tracker_ends_here>"
     ]
   ]
