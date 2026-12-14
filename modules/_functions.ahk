@@ -276,7 +276,7 @@ LLK_CloneObject(object)
 
 LLK_Error(ErrorMessage, restart := 0)
 {
-	Gui_MsgBox("error",, ErrorMessage)
+	Gui_MsgBox("error",, ErrorMessage, "nodrag")
 	If restart
 		Reload
 	ExitApp
