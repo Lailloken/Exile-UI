@@ -131,97 +131,127 @@
     "double belt": {
       "tags": [
         "belt",
-        "default"
+        "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion"
       ]
     },
     "fine belt": {
       "tags": [
         "belt",
-        "default"
+        "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion"
       ]
     },
     "forking belt": {
       "tags": [
         "belt",
-        "default"
+        "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion"
       ]
     },
     "heavy belt": {
       "tags": [
         "belt",
-        "default"
+        "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion"
       ]
     },
     "invoking belt": {
       "tags": [
         "belt",
-        "default"
+        "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion"
       ]
     },
     "linen belt": {
       "tags": [
         "belt",
-        "default"
+        "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion"
       ]
     },
     "long belt": {
       "tags": [
         "belt",
-        "default"
+        "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion"
       ]
     },
     "mail belt": {
       "tags": [
         "belt",
-        "default"
+        "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion"
       ]
     },
     "ornate belt": {
       "tags": [
         "belt",
-        "default"
+        "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion"
       ]
     },
     "plate belt": {
       "tags": [
         "belt",
-        "default"
+        "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion"
       ]
     },
     "rawhide belt": {
       "tags": [
         "belt",
-        "default"
+        "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion"
       ]
     },
     "sinew belt": {
       "tags": [
         "belt",
-        "default"
+        "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion"
       ]
     },
     "stalking belt": {
       "tags": [
         "belt",
-        "default"
+        "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion"
       ]
     },
     "utility belt": {
       "tags": [
         "belt",
-        "default"
+        "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion"
       ]
     },
     "wide belt": {
       "tags": [
         "belt",
-        "default"
+        "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion"
       ]
     }
   },
   "body armours": {
     "abyssal cuirass": {
-      "AR": 87,
+      "AR": 100,
       "tags": [
         "armour",
         "body_armour",
@@ -236,6 +266,15 @@
         "body_armour",
         "default",
         "int_armour"
+      ]
+    },
+    "adorned coat": {
+      "EV": 86,
+      "tags": [
+        "armour",
+        "body_armour",
+        "default",
+        "dex_armour"
       ]
     },
     "altar robe": {
@@ -281,15 +320,6 @@
         "int_armour"
       ]
     },
-    "armoured vest": {
-      "EV": 86,
-      "tags": [
-        "armour",
-        "body_armour",
-        "default",
-        "dex_armour"
-      ]
-    },
     "ascetic garb": {
       "ES": 33,
       "EV": 33,
@@ -302,9 +332,9 @@
       ]
     },
     "assassin garb": {
-      "ES": 44,
-      "EV": 47,
-      "HY": 87,
+      "ES": 50,
+      "EV": 54,
+      "HY": 100,
       "tags": [
         "armour",
         "body_armour",
@@ -351,6 +381,15 @@
         "body_armour",
         "default",
         "str_int_armour"
+      ]
+    },
+    "belted coat": {
+      "EV": 86,
+      "tags": [
+        "armour",
+        "body_armour",
+        "default",
+        "dex_armour"
       ]
     },
     "bone raiment": {
@@ -401,6 +440,7 @@
         "armour",
         "body_armour",
         "default",
+        "oriath_basetype",
         "str_armour"
       ]
     },
@@ -415,14 +455,15 @@
       ]
     },
     "clandestine jacket": {
-      "ES": 36,
-      "EV": 38,
-      "HY": 70,
+      "ES": 38,
+      "EV": 40,
+      "HY": 73,
       "tags": [
         "armour",
         "body_armour",
         "default",
-        "dex_int_armour"
+        "dex_int_armour",
+        "oriath_basetype"
       ]
     },
     "cleric vestments": {
@@ -450,11 +491,12 @@
       ]
     },
     "colosseum plate": {
-      "AR": 70,
+      "AR": 73,
       "tags": [
         "armour",
         "body_armour",
         "default",
+        "oriath_basetype",
         "str_armour"
       ]
     },
@@ -551,17 +593,6 @@
         "str_int_armour"
       ]
     },
-    "devout garb": {
-      "ES": 44,
-      "EV": 47,
-      "HY": 87,
-      "tags": [
-        "armour",
-        "body_armour",
-        "default",
-        "dex_int_armour"
-      ]
-    },
     "elegant plate": {
       "AR": 73,
       "tags": [
@@ -614,12 +645,13 @@
       ]
     },
     "exquisite vest": {
-      "EV": 86,
+      "EV": 81,
       "tags": [
         "armour",
         "body_armour",
         "default",
-        "dex_armour"
+        "dex_armour",
+        "thebeast_basetype"
       ]
     },
     "falconer's jacket": {
@@ -691,13 +723,14 @@
       ]
     },
     "gilded vestments": {
-      "AR": 38,
-      "ES": 36,
-      "HY": 71,
+      "AR": 40,
+      "ES": 38,
+      "HY": 73,
       "tags": [
         "armour",
         "body_armour",
         "default",
+        "oriath_basetype",
         "str_int_armour"
       ]
     },
@@ -709,16 +742,18 @@
         "armour",
         "body_armour",
         "default",
+        "oriath_basetype",
         "str_dex_armour"
       ]
     },
     "glorious plate": {
-      "AR": 87,
+      "AR": 81,
       "tags": [
         "armour",
         "body_armour",
         "default",
-        "str_armour"
+        "str_armour",
+        "thebeast_basetype"
       ]
     },
     "golden mail": {
@@ -753,16 +788,20 @@
         "armour",
         "body_armour",
         "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion",
+        "ring",
         "str_dex_int_armour"
       ]
     },
     "hardleather coat": {
-      "EV": 75,
+      "EV": 78,
       "tags": [
         "armour",
         "body_armour",
         "default",
-        "dex_armour"
+        "dex_armour",
+        "oriath_basetype"
       ]
     },
     "hatungo garb": {
@@ -777,12 +816,13 @@
       ]
     },
     "havoc raiment": {
-      "ES": 80,
+      "ES": 76,
       "tags": [
         "armour",
         "body_armour",
         "default",
-        "int_armour"
+        "int_armour",
+        "thebeast_basetype"
       ]
     },
     "hawker's jacket": {
@@ -829,14 +869,15 @@
       ]
     },
     "heroic armour": {
-      "AR": 47,
-      "EV": 47,
-      "HY": 87,
+      "AR": 45,
+      "EV": 45,
+      "HY": 82,
       "tags": [
         "armour",
         "body_armour",
         "default",
-        "str_dex_armour"
+        "str_dex_armour",
+        "thebeast_basetype"
       ]
     },
     "hexer's robe": {
@@ -859,12 +900,13 @@
       ]
     },
     "imperial robe": {
-      "ES": 67,
+      "ES": 69,
       "tags": [
         "armour",
         "body_armour",
         "default",
-        "int_armour"
+        "int_armour",
+        "oriath_basetype"
       ]
     },
     "iron cuirass": {
@@ -933,13 +975,14 @@
       ]
     },
     "lamellar mail": {
-      "AR": 38,
-      "EV": 38,
-      "HY": 70,
+      "AR": 40,
+      "EV": 40,
+      "HY": 73,
       "tags": [
         "armour",
         "body_armour",
         "default",
+        "oriath_basetype",
         "str_dex_armour"
       ]
     },
@@ -978,15 +1021,6 @@
         "body_armour",
         "default",
         "int_armour"
-      ]
-    },
-    "mail coat": {
-      "EV": 86,
-      "tags": [
-        "armour",
-        "body_armour",
-        "default",
-        "dex_armour"
       ]
     },
     "mail vestments": {
@@ -1035,14 +1069,15 @@
       ]
     },
     "monastic garb": {
-      "ES": 39,
-      "EV": 41,
-      "HY": 76,
+      "ES": 40,
+      "EV": 42,
+      "HY": 78,
       "tags": [
         "armour",
         "body_armour",
         "default",
-        "dex_int_armour"
+        "dex_int_armour",
+        "oriath_basetype"
       ]
     },
     "mystic raiment": {
@@ -1084,6 +1119,17 @@
         "body_armour",
         "default",
         "str_armour"
+      ]
+    },
+    "overclad armour": {
+      "AR": 47,
+      "EV": 47,
+      "HY": 87,
+      "tags": [
+        "armour",
+        "body_armour",
+        "default",
+        "str_dex_armour"
       ]
     },
     "patchwork vest": {
@@ -1129,15 +1175,6 @@
         "str_int_armour"
       ]
     },
-    "plated raiment": {
-      "ES": 73,
-      "tags": [
-        "armour",
-        "body_armour",
-        "default",
-        "int_armour"
-      ]
-    },
     "plated vestments": {
       "AR": 43,
       "ES": 40,
@@ -1180,15 +1217,28 @@
         "dex_int_armour"
       ]
     },
-    "revered vestments": {
-      "AR": 47,
-      "ES": 44,
-      "HY": 87,
+    "reckoner jacket": {
+      "ES": 42,
+      "EV": 45,
+      "HY": 82,
       "tags": [
         "armour",
         "body_armour",
         "default",
-        "str_int_armour"
+        "dex_int_armour",
+        "thebeast_basetype"
+      ]
+    },
+    "revered vestments": {
+      "AR": 45,
+      "ES": 42,
+      "HY": 82,
+      "tags": [
+        "armour",
+        "body_armour",
+        "default",
+        "str_int_armour",
+        "thebeast_basetype"
       ]
     },
     "rhoahide coat": {
@@ -1257,6 +1307,9 @@
         "armour",
         "body_armour",
         "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion",
+        "ring",
         "runeforged",
         "str_dex_int_armour"
       ]
@@ -1344,6 +1397,16 @@
         "default",
         "dex_int_armour",
         "vaal_basetype"
+      ]
+    },
+    "scholar's raiment": {
+      "ES": 73,
+      "tags": [
+        "armour",
+        "body_armour",
+        "default",
+        "int_armour",
+        "oriath_basetype"
       ]
     },
     "scoundrel armour": {
@@ -1444,21 +1507,10 @@
         "maraketh_basetype"
       ]
     },
-    "slayer armour": {
-      "AR": 47,
+    "sleek jacket": {
+      "ES": 44,
       "EV": 47,
       "HY": 87,
-      "tags": [
-        "armour",
-        "body_armour",
-        "default",
-        "str_dex_armour"
-      ]
-    },
-    "sleek jacket": {
-      "ES": 50,
-      "EV": 54,
-      "HY": 100,
       "tags": [
         "armour",
         "body_armour",
@@ -1486,7 +1538,7 @@
       ]
     },
     "soldier cuirass": {
-      "AR": 100,
+      "AR": 87,
       "tags": [
         "armour",
         "body_armour",
@@ -1514,12 +1566,13 @@
       ]
     },
     "strider vest": {
-      "EV": 70,
+      "EV": 73,
       "tags": [
         "armour",
         "body_armour",
         "default",
-        "dex_armour"
+        "dex_armour",
+        "oriath_basetype"
       ]
     },
     "studded vest": {
@@ -1586,17 +1639,6 @@
         "str_int_armour"
       ]
     },
-    "torment jacket": {
-      "ES": 44,
-      "EV": 47,
-      "HY": 87,
-      "tags": [
-        "armour",
-        "body_armour",
-        "default",
-        "dex_int_armour"
-      ]
-    },
     "tournament mail": {
       "AR": 47,
       "EV": 47,
@@ -1617,6 +1659,17 @@
         "body_armour",
         "default",
         "str_dex_armour"
+      ]
+    },
+    "umbral garb": {
+      "ES": 44,
+      "EV": 47,
+      "HY": 87,
+      "tags": [
+        "armour",
+        "body_armour",
+        "default",
+        "dex_int_armour"
       ]
     },
     "utzaal cuirass": {
@@ -1651,13 +1704,14 @@
       ]
     },
     "venerated mantle": {
-      "AR": 40,
-      "ES": 38,
-      "HY": 73,
+      "AR": 42,
+      "ES": 39,
+      "HY": 77,
       "tags": [
         "armour",
         "body_armour",
         "default",
+        "oriath_basetype",
         "str_int_armour"
       ]
     },
@@ -1726,9 +1780,9 @@
       ]
     },
     "wolfskin mantle": {
-      "AR": 54,
-      "ES": 50,
-      "HY": 100,
+      "AR": 47,
+      "ES": 44,
+      "HY": 87,
       "tags": [
         "armour",
         "body_armour",
@@ -1746,9 +1800,9 @@
       ]
     },
     "zenith vestments": {
-      "AR": 47,
-      "ES": 44,
-      "HY": 87,
+      "AR": 54,
+      "ES": 50,
+      "HY": 100,
       "tags": [
         "armour",
         "body_armour",
@@ -1813,25 +1867,27 @@
       ]
     },
     "bladed shoes": {
-      "ES": 44,
-      "EV": 47,
-      "HY": 86,
+      "ES": 42,
+      "EV": 45,
+      "HY": 81,
       "tags": [
         "armour",
         "boots",
         "default",
-        "dex_int_armour"
+        "dex_int_armour",
+        "thebeast_basetype"
       ]
     },
     "bold sabatons": {
-      "AR": 47,
-      "EV": 47,
-      "HY": 87,
+      "AR": 45,
+      "EV": 45,
+      "HY": 81,
       "tags": [
         "armour",
         "boots",
         "default",
-        "str_dex_armour"
+        "str_dex_armour",
+        "thebeast_basetype"
       ]
     },
     "bound boots": {
@@ -1997,12 +2053,13 @@
       ]
     },
     "elaborate sandals": {
-      "ES": 81,
+      "ES": 77,
       "tags": [
         "armour",
         "boots",
         "default",
-        "int_armour"
+        "int_armour",
+        "thebeast_basetype"
       ]
     },
     "elegant greaves": {
@@ -2034,12 +2091,13 @@
       ]
     },
     "embroidered boots": {
-      "EV": 87,
+      "EV": 81,
       "tags": [
         "armour",
         "boots",
         "default",
-        "dex_armour"
+        "dex_armour",
+        "thebeast_basetype"
       ]
     },
     "faithful leggings": {
@@ -2084,13 +2142,14 @@
       ]
     },
     "flexile sabatons": {
-      "AR": 38,
-      "EV": 38,
-      "HY": 70,
+      "AR": 40,
+      "EV": 40,
+      "HY": 73,
       "tags": [
         "armour",
         "boots",
         "default",
+        "oriath_basetype",
         "str_dex_armour"
       ]
     },
@@ -2118,13 +2177,14 @@
       ]
     },
     "gilt leggings": {
-      "AR": 38,
-      "ES": 37,
-      "HY": 81,
+      "AR": 40,
+      "ES": 38,
+      "HY": 84,
       "tags": [
         "armour",
         "boots",
         "default",
+        "oriath_basetype",
         "str_int_armour"
       ]
     },
@@ -2203,12 +2263,13 @@
       ]
     },
     "leatherplate boots": {
-      "EV": 70,
+      "EV": 72,
       "tags": [
         "armour",
         "boots",
         "default",
-        "dex_armour"
+        "dex_armour",
+        "oriath_basetype"
       ]
     },
     "lionheart greaves": {
@@ -2252,11 +2313,12 @@
       ]
     },
     "monument greaves": {
-      "AR": 71,
+      "AR": 73,
       "tags": [
         "armour",
         "boots",
         "default",
+        "oriath_basetype",
         "str_armour"
       ]
     },
@@ -2305,14 +2367,15 @@
       ]
     },
     "pious leggings": {
-      "AR": 47,
-      "ES": 44,
-      "HY": 100,
+      "AR": 45,
+      "ES": 42,
+      "HY": 94,
       "tags": [
         "armour",
         "boots",
         "default",
-        "str_int_armour"
+        "str_int_armour",
+        "thebeast_basetype"
       ]
     },
     "plated greaves": {
@@ -2481,16 +2544,6 @@
         "karui_basetype"
       ]
     },
-    "steeltoe boots": {
-      "EV": 40,
-      "tags": [
-        "armour",
-        "boots",
-        "default",
-        "dex_armour",
-        "maraketh_basetype"
-      ]
-    },
     "stone greaves": {
       "AR": 47,
       "tags": [
@@ -2521,12 +2574,13 @@
       ]
     },
     "studded sandals": {
-      "ES": 68,
+      "ES": 69,
       "tags": [
         "armour",
         "boots",
         "default",
-        "int_armour"
+        "int_armour",
+        "oriath_basetype"
       ]
     },
     "tasalian greaves": {
@@ -2552,12 +2606,13 @@
       ]
     },
     "totemic greaves": {
-      "AR": 87,
+      "AR": 82,
       "tags": [
         "armour",
         "boots",
         "default",
-        "str_armour"
+        "str_armour",
+        "thebeast_basetype"
       ]
     },
     "treerunner shoes": {
@@ -2591,14 +2646,15 @@
       ]
     },
     "velour shoes": {
-      "ES": 37,
-      "EV": 38,
-      "HY": 71,
+      "ES": 38,
+      "EV": 40,
+      "HY": 73,
       "tags": [
         "armour",
         "boots",
         "default",
-        "dex_int_armour"
+        "dex_int_armour",
+        "oriath_basetype"
       ]
     },
     "veteran sabatons": {
@@ -2671,8 +2727,8 @@
   "bows": {
     "adherent bow": {
       "crit": 76,
-      "dps": 64,
-      "phys": 53,
+      "dps": 66,
+      "phys": 66,
       "speed": 96,
       "tags": [
         "bow",
@@ -2685,9 +2741,9 @@
     },
     "artillery bow": {
       "crit": 76,
-      "dps": 46,
+      "dps": 39,
       "phys": 62,
-      "speed": 88,
+      "speed": 92,
       "tags": [
         "bow",
         "default",
@@ -2700,8 +2756,8 @@
     },
     "cavalry bow": {
       "crit": 76,
-      "dps": 60,
-      "phys": 74,
+      "dps": 61,
+      "phys": 92,
       "speed": 96,
       "tags": [
         "bow",
@@ -2712,10 +2768,25 @@
         "weapon"
       ]
     },
+    "chieftain bow": {
+      "crit": 76,
+      "dps": 52,
+      "phys": 82,
+      "speed": 92,
+      "tags": [
+        "bow",
+        "default",
+        "karui_basetype",
+        "ranged",
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
+      ]
+    },
     "composite bow": {
       "crit": 76,
-      "dps": 22,
-      "phys": 28,
+      "dps": 23,
+      "phys": 35,
       "speed": 96,
       "tags": [
         "bow",
@@ -2729,8 +2800,8 @@
     },
     "crude bow": {
       "crit": 76,
-      "dps": 6,
-      "phys": 8,
+      "dps": 7,
+      "phys": 10,
       "speed": 96,
       "tags": [
         "bow",
@@ -2743,9 +2814,9 @@
       ]
     },
     "cultist bow": {
-      "crit": 76,
-      "dps": 38,
-      "phys": 32,
+      "crit": 100,
+      "dps": 40,
+      "phys": 41,
       "speed": 96,
       "tags": [
         "bow",
@@ -2759,12 +2830,13 @@
     },
     "double limb bow": {
       "crit": 76,
-      "dps": 48,
-      "phys": 59,
-      "speed": 96,
+      "dps": 41,
+      "phys": 65,
+      "speed": 92,
       "tags": [
         "bow",
         "default",
+        "oriath_basetype",
         "ranged",
         "two_hand_weapon",
         "twohand",
@@ -2773,8 +2845,8 @@
     },
     "dualstring bow": {
       "crit": 76,
-      "dps": 23,
-      "phys": 30,
+      "dps": 24,
+      "phys": 38,
       "speed": 92,
       "tags": [
         "bow",
@@ -2787,9 +2859,9 @@
       ]
     },
     "fanatic bow": {
-      "crit": 76,
+      "crit": 100,
       "dps": 100,
-      "phys": 71,
+      "phys": 85,
       "speed": 96,
       "tags": [
         "bow",
@@ -2802,8 +2874,8 @@
     },
     "gemini bow": {
       "crit": 76,
-      "dps": 48,
-      "phys": 62,
+      "dps": 50,
+      "phys": 78,
       "speed": 92,
       "tags": [
         "bow",
@@ -2816,12 +2888,13 @@
     },
     "greatbow": {
       "crit": 100,
-      "dps": 53,
-      "phys": 68,
-      "speed": 92,
+      "dps": 43,
+      "phys": 71,
+      "speed": 88,
       "tags": [
         "bow",
         "default",
+        "oriath_basetype",
         "ranged",
         "two_hand_weapon",
         "twohand",
@@ -2830,8 +2903,8 @@
     },
     "guardian bow": {
       "crit": 76,
-      "dps": 61,
-      "phys": 79,
+      "dps": 63,
+      "phys": 100,
       "speed": 92,
       "tags": [
         "bow",
@@ -2844,9 +2917,9 @@
     },
     "heavy bow": {
       "crit": 76,
-      "dps": 55,
-      "phys": 67,
-      "speed": 96,
+      "dps": 54,
+      "phys": 85,
+      "speed": 92,
       "tags": [
         "bow",
         "default",
@@ -2858,8 +2931,8 @@
     },
     "ironwood shortbow": {
       "crit": 76,
-      "dps": 55,
-      "phys": 66,
+      "dps": 57,
+      "phys": 82,
       "speed": 100,
       "tags": [
         "bow",
@@ -2872,8 +2945,8 @@
     },
     "militant bow": {
       "crit": 76,
-      "dps": 52,
-      "phys": 64,
+      "dps": 54,
+      "phys": 81,
       "speed": 96,
       "tags": [
         "bow",
@@ -2886,9 +2959,9 @@
     },
     "obliterator bow": {
       "crit": 76,
-      "dps": 74,
-      "phys": 100,
-      "speed": 88,
+      "dps": 63,
+      "phys": 99,
+      "speed": 92,
       "tags": [
         "bow",
         "default",
@@ -2901,8 +2974,8 @@
     },
     "protector bow": {
       "crit": 76,
-      "dps": 38,
-      "phys": 49,
+      "dps": 39,
+      "phys": 62,
       "speed": 92,
       "tags": [
         "bow",
@@ -2916,7 +2989,7 @@
     "recurve bow": {
       "crit": 76,
       "dps": 19,
-      "phys": 25,
+      "phys": 32,
       "speed": 88,
       "tags": [
         "bow",
@@ -2930,8 +3003,8 @@
     },
     "rider bow": {
       "crit": 76,
-      "dps": 44,
-      "phys": 54,
+      "dps": 45,
+      "phys": 68,
       "speed": 96,
       "tags": [
         "bow",
@@ -2945,7 +3018,7 @@
     "shortbow": {
       "crit": 76,
       "dps": 10,
-      "phys": 11,
+      "phys": 14,
       "speed": 100,
       "tags": [
         "bow",
@@ -2959,8 +3032,8 @@
     },
     "snakewood shortbow": {
       "crit": 76,
-      "dps": 39,
-      "phys": 46,
+      "dps": 40,
+      "phys": 58,
       "speed": 100,
       "tags": [
         "bow",
@@ -2973,9 +3046,9 @@
     },
     "tribal bow": {
       "crit": 76,
-      "dps": 43,
-      "phys": 53,
-      "speed": 96,
+      "dps": 41,
+      "phys": 65,
+      "speed": 92,
       "tags": [
         "bow",
         "default",
@@ -2988,8 +3061,8 @@
     },
     "twin bow": {
       "crit": 76,
-      "dps": 40,
-      "phys": 51,
+      "dps": 41,
+      "phys": 65,
       "speed": 92,
       "tags": [
         "bow",
@@ -3000,10 +3073,25 @@
         "weapon"
       ]
     },
+    "warbow": {
+      "crit": 76,
+      "dps": 53,
+      "phys": 87,
+      "speed": 88,
+      "tags": [
+        "bow",
+        "default",
+        "oriath_basetype",
+        "ranged",
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
+      ]
+    },
     "warden bow": {
       "crit": 76,
       "dps": 14,
-      "phys": 18,
+      "phys": 22,
       "speed": 92,
       "tags": [
         "bow",
@@ -3017,8 +3105,8 @@
     },
     "warmonger bow": {
       "crit": 76,
-      "dps": 64,
-      "phys": 79,
+      "dps": 66,
+      "phys": 99,
       "speed": 96,
       "tags": [
         "bow",
@@ -3031,8 +3119,8 @@
     },
     "zealot bow": {
       "crit": 76,
-      "dps": 35,
-      "phys": 44,
+      "dps": 36,
+      "phys": 55,
       "speed": 96,
       "tags": [
         "bow",
@@ -3047,14 +3135,15 @@
   },
   "bucklers": {
     "aegis buckler": {
-      "EV": 77,
+      "EV": 72,
       "tags": [
         "armour",
         "buckler",
         "default",
         "dex_armour",
         "dex_shield",
-        "shield"
+        "shield",
+        "thebeast_basetype"
       ]
     },
     "ancient buckler": {
@@ -3069,13 +3158,14 @@
       ]
     },
     "array buckler": {
-      "EV": 65,
+      "EV": 70,
       "tags": [
         "armour",
         "buckler",
         "default",
         "dex_armour",
         "dex_shield",
+        "oriath_basetype",
         "shield"
       ]
     },
@@ -3574,8 +3664,8 @@
   },
   "crossbows": {
     "alloy crossbow": {
-      "crit": 71,
-      "dps": 39,
+      "crit": 58,
+      "dps": 33,
       "phys": 32,
       "speed": 100,
       "tags": [
@@ -3589,10 +3679,10 @@
       ]
     },
     "blackfire crossbow": {
-      "crit": 100,
-      "dps": 59,
-      "phys": 52,
-      "speed": 94,
+      "crit": 58,
+      "dps": 62,
+      "phys": 43,
+      "speed": 90,
       "tags": [
         "crossbow",
         "default",
@@ -3604,10 +3694,10 @@
       ]
     },
     "bleak crossbow": {
-      "crit": 71,
-      "dps": 80,
-      "phys": 70,
-      "speed": 94,
+      "crit": 58,
+      "dps": 64,
+      "phys": 67,
+      "speed": 93,
       "tags": [
         "crossbow",
         "default",
@@ -3618,10 +3708,10 @@
       ]
     },
     "bombard crossbow": {
-      "crit": 71,
-      "dps": 42,
-      "phys": 36,
-      "speed": 97,
+      "crit": 58,
+      "dps": 36,
+      "phys": 38,
+      "speed": 93,
       "tags": [
         "crossbow",
         "default",
@@ -3633,10 +3723,10 @@
       ]
     },
     "cannonade crossbow": {
-      "crit": 71,
-      "dps": 69,
-      "phys": 58,
-      "speed": 97,
+      "crit": 58,
+      "dps": 58,
+      "phys": 61,
+      "speed": 93,
       "tags": [
         "crossbow",
         "default",
@@ -3647,10 +3737,10 @@
       ]
     },
     "construct crossbow": {
-      "crit": 71,
-      "dps": 53,
-      "phys": 46,
-      "speed": 94,
+      "crit": 58,
+      "dps": 42,
+      "phys": 44,
+      "speed": 93,
       "tags": [
         "crossbow",
         "default",
@@ -3662,13 +3752,14 @@
       ]
     },
     "cumbrous crossbow": {
-      "crit": 71,
-      "dps": 56,
-      "phys": 49,
-      "speed": 94,
+      "crit": 58,
+      "dps": 59,
+      "phys": 64,
+      "speed": 90,
       "tags": [
         "crossbow",
         "default",
+        "oriath_basetype",
         "ranged",
         "two_hand_weapon",
         "twohand",
@@ -3676,13 +3767,14 @@
       ]
     },
     "dedalian crossbow": {
-      "crit": 100,
-      "dps": 71,
-      "phys": 64,
-      "speed": 91,
+      "crit": 82,
+      "dps": 52,
+      "phys": 65,
+      "speed": 78,
       "tags": [
         "crossbow",
         "default",
+        "oriath_basetype",
         "ranged",
         "two_hand_weapon",
         "twohand",
@@ -3690,10 +3782,10 @@
       ]
     },
     "desolate crossbow": {
-      "crit": 71,
-      "dps": 98,
-      "phys": 85,
-      "speed": 94,
+      "crit": 58,
+      "dps": 76,
+      "phys": 80,
+      "speed": 93,
       "tags": [
         "crossbow",
         "default",
@@ -3704,10 +3796,10 @@
       ]
     },
     "dyad crossbow": {
-      "crit": 71,
-      "dps": 27,
-      "phys": 23,
-      "speed": 94,
+      "crit": 58,
+      "dps": 26,
+      "phys": 27,
+      "speed": 93,
       "tags": [
         "crossbow",
         "default",
@@ -3719,10 +3811,10 @@
       ]
     },
     "elegant crossbow": {
-      "crit": 71,
-      "dps": 94,
-      "phys": 80,
-      "speed": 97,
+      "crit": 100,
+      "dps": 73,
+      "phys": 76,
+      "speed": 93,
       "tags": [
         "crossbow",
         "default",
@@ -3734,10 +3826,10 @@
       ]
     },
     "engraved crossbow": {
-      "crit": 71,
-      "dps": 92,
-      "phys": 80,
-      "speed": 94,
+      "crit": 58,
+      "dps": 67,
+      "phys": 68,
+      "speed": 96,
       "tags": [
         "crossbow",
         "default",
@@ -3748,24 +3840,40 @@
       ]
     },
     "esoteric crossbow": {
-      "crit": 71,
-      "dps": 83,
-      "phys": 73,
-      "speed": 94,
+      "crit": 58,
+      "dps": 58,
+      "phys": 65,
+      "speed": 87,
       "tags": [
         "crossbow",
         "default",
         "ranged",
+        "thebeast_basetype",
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
+      ]
+    },
+    "extravagant crossbow": {
+      "crit": 58,
+      "dps": 72,
+      "phys": 84,
+      "speed": 84,
+      "tags": [
+        "crossbow",
+        "default",
+        "ranged",
+        "thebeast_basetype",
         "two_hand_weapon",
         "twohand",
         "weapon"
       ]
     },
     "flexed crossbow": {
-      "crit": 71,
-      "dps": 94,
-      "phys": 82,
-      "speed": 94,
+      "crit": 58,
+      "dps": 75,
+      "phys": 76,
+      "speed": 96,
       "tags": [
         "crossbow",
         "default",
@@ -3776,10 +3884,10 @@
       ]
     },
     "gemini crossbow": {
-      "crit": 71,
-      "dps": 83,
-      "phys": 72,
-      "speed": 94,
+      "crit": 58,
+      "dps": 79,
+      "phys": 83,
+      "speed": 93,
       "tags": [
         "crossbow",
         "default",
@@ -3789,11 +3897,41 @@
         "weapon"
       ]
     },
+    "infernal crossbow": {
+      "crit": 58,
+      "dps": 100,
+      "phys": 70,
+      "speed": 90,
+      "tags": [
+        "crossbow",
+        "default",
+        "karui_basetype",
+        "ranged",
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
+      ]
+    },
+    "intricate crossbow": {
+      "crit": 58,
+      "dps": 74,
+      "phys": 73,
+      "speed": 100,
+      "tags": [
+        "crossbow",
+        "default",
+        "maraketh_basetype",
+        "ranged",
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
+      ]
+    },
     "makeshift crossbow": {
-      "crit": 71,
-      "dps": 11,
+      "crit": 58,
+      "dps": 9,
       "phys": 9,
-      "speed": 94,
+      "speed": 96,
       "tags": [
         "crossbow",
         "default",
@@ -3805,10 +3943,10 @@
       ]
     },
     "painted crossbow": {
-      "crit": 71,
-      "dps": 68,
-      "phys": 59,
-      "speed": 94,
+      "crit": 58,
+      "dps": 56,
+      "phys": 57,
+      "speed": 96,
       "tags": [
         "crossbow",
         "default",
@@ -3819,10 +3957,10 @@
       ]
     },
     "piercing crossbow": {
-      "crit": 71,
-      "dps": 64,
-      "phys": 54,
-      "speed": 97,
+      "crit": 100,
+      "dps": 51,
+      "phys": 53,
+      "speed": 93,
       "tags": [
         "crossbow",
         "default",
@@ -3834,10 +3972,10 @@
       ]
     },
     "robust crossbow": {
-      "crit": 71,
-      "dps": 64,
-      "phys": 57,
-      "speed": 91,
+      "crit": 58,
+      "dps": 54,
+      "phys": 61,
+      "speed": 87,
       "tags": [
         "crossbow",
         "default",
@@ -3848,10 +3986,10 @@
       ]
     },
     "siege crossbow": {
-      "crit": 71,
-      "dps": 88,
-      "phys": 75,
-      "speed": 97,
+      "crit": 58,
+      "dps": 74,
+      "phys": 78,
+      "speed": 93,
       "tags": [
         "crossbow",
         "default",
@@ -3862,10 +4000,10 @@
       ]
     },
     "stout crossbow": {
-      "crit": 71,
-      "dps": 85,
-      "phys": 77,
-      "speed": 91,
+      "crit": 58,
+      "dps": 76,
+      "phys": 85,
+      "speed": 87,
       "tags": [
         "crossbow",
         "default",
@@ -3876,10 +4014,10 @@
       ]
     },
     "sturdy crossbow": {
-      "crit": 71,
-      "dps": 21,
-      "phys": 19,
-      "speed": 91,
+      "crit": 58,
+      "dps": 18,
+      "phys": 20,
+      "speed": 87,
       "tags": [
         "crossbow",
         "default",
@@ -3891,10 +4029,10 @@
       ]
     },
     "taut crossbow": {
-      "crit": 71,
-      "dps": 58,
+      "crit": 58,
+      "dps": 50,
       "phys": 51,
-      "speed": 94,
+      "speed": 96,
       "tags": [
         "crossbow",
         "default",
@@ -3905,10 +4043,10 @@
       ]
     },
     "tense crossbow": {
-      "crit": 71,
+      "crit": 58,
       "dps": 13,
-      "phys": 11,
-      "speed": 94,
+      "phys": 14,
+      "speed": 96,
       "tags": [
         "crossbow",
         "default",
@@ -3920,10 +4058,10 @@
       ]
     },
     "trarthan cannon": {
-      "crit": 71,
-      "dps": 100,
+      "crit": 58,
+      "dps": 86,
       "phys": 100,
-      "speed": 82,
+      "speed": 84,
       "tags": [
         "cannon",
         "crossbow",
@@ -3935,10 +4073,10 @@
       ]
     },
     "twin crossbow": {
-      "crit": 71,
-      "dps": 60,
-      "phys": 53,
-      "speed": 94,
+      "crit": 58,
+      "dps": 58,
+      "phys": 61,
+      "speed": 93,
       "tags": [
         "crossbow",
         "default",
@@ -3949,10 +4087,10 @@
       ]
     },
     "varnished crossbow": {
-      "crit": 71,
-      "dps": 28,
-      "phys": 25,
-      "speed": 94,
+      "crit": 58,
+      "dps": 20,
+      "phys": 21,
+      "speed": 96,
       "tags": [
         "crossbow",
         "default",
@@ -3965,24 +4103,11 @@
     }
   },
   "daggers": {
-    "arcane dirk": {
-      "crit": 100,
-      "dps": 89,
-      "phys": 89,
-      "speed": 93,
-      "tags": [
-        "dagger",
-        "default",
-        "one_hand_weapon",
-        "onehand",
-        "weapon"
-      ]
-    },
     "bloodletting dagger": {
-      "crit": 100,
-      "dps": 69,
-      "phys": 72,
-      "speed": 90,
+      "crit": 85,
+      "dps": 47,
+      "phys": 55,
+      "speed": 89,
       "tags": [
         "dagger",
         "default",
@@ -3992,24 +4117,53 @@
         "weapon"
       ]
     },
-    "cinquedea": {
-      "crit": 100,
-      "dps": 100,
-      "phys": 100,
-      "speed": 93,
+    "charged dirk": {
+      "crit": 85,
+      "dps": 82,
+      "phys": 68,
+      "speed": 89,
       "tags": [
         "dagger",
         "default",
+        "one_hand_weapon",
+        "onehand",
+        "oriath_basetype",
+        "weapon"
+      ]
+    },
+    "cinquedea": {
+      "crit": 85,
+      "dps": 62,
+      "phys": 70,
+      "speed": 92,
+      "tags": [
+        "dagger",
+        "default",
+        "one_hand_weapon",
+        "onehand",
+        "thebeast_basetype",
+        "weapon"
+      ]
+    },
+    "crescent dagger": {
+      "crit": 85,
+      "dps": 77,
+      "phys": 84,
+      "speed": 94,
+      "tags": [
+        "dagger",
+        "default",
+        "maraketh_basetype",
         "one_hand_weapon",
         "onehand",
         "weapon"
       ]
     },
     "crone knife": {
-      "crit": 100,
-      "dps": 22,
-      "phys": 22,
-      "speed": 93,
+      "crit": 97,
+      "dps": 18,
+      "phys": 15,
+      "speed": 94,
       "tags": [
         "dagger",
         "default",
@@ -4020,10 +4174,10 @@
       ]
     },
     "engraved knife": {
-      "crit": 90,
-      "dps": 54,
-      "phys": 54,
-      "speed": 93,
+      "crit": 85,
+      "dps": 38,
+      "phys": 48,
+      "speed": 84,
       "tags": [
         "dagger",
         "default",
@@ -4034,10 +4188,10 @@
       ]
     },
     "ethereal blade": {
-      "crit": 40,
-      "dps": 17,
-      "phys": 18,
-      "speed": 90,
+      "crit": 34,
+      "dps": 13,
+      "phys": 17,
+      "speed": 78,
       "tags": [
         "dagger",
         "default",
@@ -4048,10 +4202,10 @@
       ]
     },
     "glass shank": {
-      "crit": 100,
-      "dps": 15,
-      "phys": 15,
-      "speed": 93,
+      "crit": 85,
+      "dps": 12,
+      "phys": 12,
+      "speed": 97,
       "tags": [
         "dagger",
         "default",
@@ -4061,37 +4215,67 @@
         "weapon"
       ]
     },
-    "kris knife": {
+    "hexed blade": {
       "crit": 100,
+      "dps": 87,
+      "phys": 72,
+      "speed": 94,
+      "tags": [
+        "dagger",
+        "default",
+        "ezomyte_basetype",
+        "one_hand_weapon",
+        "onehand",
+        "weapon"
+      ]
+    },
+    "honed dagger": {
+      "crit": 85,
       "dps": 82,
-      "phys": 77,
+      "phys": 85,
       "speed": 100,
       "tags": [
         "dagger",
         "default",
+        "ezomyte_basetype",
         "one_hand_weapon",
         "onehand",
         "weapon"
       ]
     },
     "mail breaker": {
-      "crit": 100,
-      "dps": 73,
-      "phys": 75,
-      "speed": 90,
+      "crit": 85,
+      "dps": 55,
+      "phys": 61,
+      "speed": 94,
       "tags": [
         "dagger",
         "default",
+        "karui_basetype",
         "one_hand_weapon",
         "onehand",
         "weapon"
       ]
     },
+    "midnight dirk": {
+      "crit": 97,
+      "dps": 69,
+      "phys": 76,
+      "speed": 94,
+      "tags": [
+        "dagger",
+        "default",
+        "one_hand_weapon",
+        "onehand",
+        "vaal_basetype",
+        "weapon"
+      ]
+    },
     "moon dagger": {
-      "crit": 100,
-      "dps": 44,
-      "phys": 0,
-      "speed": 93,
+      "crit": 85,
+      "dps": 31,
+      "phys": 34,
+      "speed": 94,
       "tags": [
         "dagger",
         "default",
@@ -4102,10 +4286,10 @@
       ]
     },
     "obsidian dagger": {
-      "crit": 100,
-      "dps": 62,
-      "phys": 62,
-      "speed": 93,
+      "crit": 91,
+      "dps": 41,
+      "phys": 45,
+      "speed": 94,
       "tags": [
         "dagger",
         "default",
@@ -4115,24 +4299,81 @@
         "weapon"
       ]
     },
-    "parrying dagger": {
-      "crit": 100,
-      "dps": 85,
-      "phys": 85,
-      "speed": 93,
+    "ornate knife": {
+      "crit": 85,
+      "dps": 80,
+      "phys": 100,
+      "speed": 84,
       "tags": [
         "dagger",
         "default",
+        "maraketh_basetype",
         "one_hand_weapon",
         "onehand",
         "weapon"
       ]
     },
+    "parrying dagger": {
+      "crit": 85,
+      "dps": 67,
+      "phys": 74,
+      "speed": 94,
+      "tags": [
+        "dagger",
+        "default",
+        "one_hand_weapon",
+        "onehand",
+        "oriath_basetype",
+        "weapon"
+      ]
+    },
+    "phantom kris": {
+      "crit": 85,
+      "dps": 59,
+      "phys": 67,
+      "speed": 92,
+      "tags": [
+        "dagger",
+        "default",
+        "karui_basetype",
+        "one_hand_weapon",
+        "onehand",
+        "weapon"
+      ]
+    },
+    "plate piercer": {
+      "crit": 85,
+      "dps": 79,
+      "phys": 87,
+      "speed": 94,
+      "tags": [
+        "dagger",
+        "default",
+        "karui_basetype",
+        "one_hand_weapon",
+        "onehand",
+        "weapon"
+      ]
+    },
+    "ritual dagger": {
+      "crit": 91,
+      "dps": 73,
+      "phys": 85,
+      "speed": 89,
+      "tags": [
+        "dagger",
+        "default",
+        "one_hand_weapon",
+        "onehand",
+        "vaal_basetype",
+        "weapon"
+      ]
+    },
     "simple dagger": {
-      "crit": 100,
-      "dps": 32,
-      "phys": 32,
-      "speed": 93,
+      "crit": 85,
+      "dps": 22,
+      "phys": 23,
+      "speed": 100,
       "tags": [
         "dagger",
         "default",
@@ -4143,16 +4384,44 @@
       ]
     },
     "skinning knife": {
-      "crit": 90,
-      "dps": 38,
-      "phys": 36,
-      "speed": 100,
+      "crit": 80,
+      "dps": 29,
+      "phys": 34,
+      "speed": 89,
       "tags": [
         "dagger",
         "default",
         "maraketh_basetype",
         "one_hand_weapon",
         "onehand",
+        "weapon"
+      ]
+    },
+    "spectral kris": {
+      "crit": 85,
+      "dps": 75,
+      "phys": 85,
+      "speed": 92,
+      "tags": [
+        "dagger",
+        "default",
+        "karui_basetype",
+        "one_hand_weapon",
+        "onehand",
+        "weapon"
+      ]
+    },
+    "storm dagger": {
+      "crit": 85,
+      "dps": 100,
+      "phys": 82,
+      "speed": 89,
+      "tags": [
+        "dagger",
+        "default",
+        "one_hand_weapon",
+        "onehand",
+        "oriath_basetype",
         "weapon"
       ]
     }
@@ -4168,13 +4437,14 @@
         "flail",
         "one_hand_weapon",
         "onehand",
+        "thebeast_basetype",
         "weapon"
       ]
     },
     "chain flail": {
       "crit": 80,
-      "dps": 21,
-      "phys": 21,
+      "dps": 22,
+      "phys": 22,
       "speed": 96,
       "tags": [
         "default",
@@ -4187,25 +4457,27 @@
     },
     "great flail": {
       "crit": 80,
-      "dps": 91,
-      "phys": 91,
+      "dps": 95,
+      "phys": 95,
       "speed": 96,
       "tags": [
         "default",
         "flail",
         "one_hand_weapon",
         "onehand",
+        "oriath_basetype",
         "weapon"
       ]
     },
     "guarded flail": {
       "crit": 80,
-      "dps": 83,
-      "phys": 86,
+      "dps": 87,
+      "phys": 90,
       "speed": 93,
       "tags": [
         "default",
         "flail",
+        "karui_basetype",
         "one_hand_weapon",
         "onehand",
         "weapon"
@@ -4213,8 +4485,8 @@
     },
     "holy flail": {
       "crit": 80,
-      "dps": 26,
-      "phys": 26,
+      "dps": 27,
+      "phys": 27,
       "speed": 96,
       "tags": [
         "default",
@@ -4227,12 +4499,13 @@
     },
     "icicle flail": {
       "crit": 80,
-      "dps": 77,
+      "dps": 81,
       "phys": 0,
       "speed": 96,
       "tags": [
         "default",
         "flail",
+        "karui_basetype",
         "one_hand_weapon",
         "onehand",
         "weapon"
@@ -4240,8 +4513,8 @@
     },
     "iron flail": {
       "crit": 80,
-      "dps": 36,
-      "phys": 36,
+      "dps": 38,
+      "phys": 38,
       "speed": 96,
       "tags": [
         "default",
@@ -4254,8 +4527,8 @@
     },
     "ring flail": {
       "crit": 80,
-      "dps": 65,
-      "phys": 65,
+      "dps": 69,
+      "phys": 69,
       "speed": 96,
       "tags": [
         "default",
@@ -4268,8 +4541,8 @@
     },
     "slender flail": {
       "crit": 64,
-      "dps": 51,
-      "phys": 50,
+      "dps": 54,
+      "phys": 52,
       "speed": 100,
       "tags": [
         "default",
@@ -4282,8 +4555,8 @@
     },
     "splintered flail": {
       "crit": 80,
-      "dps": 14,
-      "phys": 14,
+      "dps": 15,
+      "phys": 15,
       "speed": 96,
       "tags": [
         "default",
@@ -4296,8 +4569,8 @@
     },
     "stone flail": {
       "crit": 80,
-      "dps": 59,
-      "phys": 59,
+      "dps": 62,
+      "phys": 62,
       "speed": 96,
       "tags": [
         "default",
@@ -4310,21 +4583,22 @@
     },
     "tearing flail": {
       "crit": 100,
-      "dps": 78,
-      "phys": 81,
+      "dps": 85,
+      "phys": 88,
       "speed": 93,
       "tags": [
         "default",
         "flail",
         "one_hand_weapon",
         "onehand",
+        "oriath_basetype",
         "weapon"
       ]
     },
     "twin flail": {
       "crit": 80,
-      "dps": 24,
-      "phys": 25,
+      "dps": 25,
+      "phys": 26,
       "speed": 93,
       "tags": [
         "default",
@@ -4485,12 +4759,13 @@
       ]
     },
     "attuned focus": {
-      "ES": 56,
+      "ES": 53,
       "tags": [
         "armour",
         "default",
         "focus",
-        "int_armour"
+        "int_armour",
+        "oriath_basetype"
       ]
     },
     "crystal focus": {
@@ -4514,15 +4789,6 @@
     },
     "druidic focus": {
       "ES": 68,
-      "tags": [
-        "armour",
-        "default",
-        "focus",
-        "int_armour"
-      ]
-    },
-    "elegant focus": {
-      "ES": 51,
       "tags": [
         "armour",
         "default",
@@ -4567,13 +4833,14 @@
         "int_armour"
       ]
     },
-    "magus focus": {
-      "ES": 61,
+    "oracular focus": {
+      "ES": 59,
       "tags": [
         "armour",
         "default",
         "focus",
-        "int_armour"
+        "int_armour",
+        "thebeast_basetype"
       ]
     },
     "plumed focus": {
@@ -4584,6 +4851,16 @@
         "focus",
         "int_armour",
         "vaal_basetype"
+      ]
+    },
+    "radiant focus": {
+      "ES": 56,
+      "tags": [
+        "armour",
+        "default",
+        "focus",
+        "int_armour",
+        "oriath_basetype"
       ]
     },
     "runed focus": {
@@ -4698,12 +4975,13 @@
       ]
     },
     "adorned gloves": {
-      "ES": 83,
+      "ES": 79,
       "tags": [
         "armour",
         "default",
         "gloves",
-        "int_armour"
+        "int_armour",
+        "thebeast_basetype"
       ]
     },
     "adorned wraps": {
@@ -4845,13 +5123,14 @@
       ]
     },
     "burnished gauntlets": {
-      "AR": 39,
-      "EV": 38,
-      "HY": 70,
+      "AR": 40,
+      "EV": 40,
+      "HY": 72,
       "tags": [
         "armour",
         "default",
         "gloves",
+        "oriath_basetype",
         "str_dex_armour"
       ]
     },
@@ -4897,6 +5176,16 @@
         "default",
         "gloves",
         "str_dex_armour"
+      ]
+    },
+    "destroyer mitts": {
+      "AR": 81,
+      "tags": [
+        "armour",
+        "default",
+        "gloves",
+        "str_armour",
+        "thebeast_basetype"
       ]
     },
     "detailed mitts": {
@@ -4951,21 +5240,23 @@
       ]
     },
     "embroidered gloves": {
-      "ES": 70,
+      "ES": 72,
       "tags": [
         "armour",
         "default",
         "gloves",
-        "int_armour"
+        "int_armour",
+        "oriath_basetype"
       ]
     },
     "engraved bracers": {
-      "EV": 87,
+      "EV": 81,
       "tags": [
         "armour",
         "default",
         "dex_armour",
-        "gloves"
+        "gloves",
+        "thebeast_basetype"
       ]
     },
     "feathered mitts": {
@@ -4999,13 +5290,14 @@
     },
     "furtive wraps": {
       "ES": 38,
-      "EV": 38,
-      "HY": 70,
+      "EV": 40,
+      "HY": 72,
       "tags": [
         "armour",
         "default",
         "dex_int_armour",
-        "gloves"
+        "gloves",
+        "oriath_basetype"
       ]
     },
     "gauze wraps": {
@@ -5073,15 +5365,6 @@
         "str_dex_int_armour"
       ]
     },
-    "grand mitts": {
-      "AR": 86,
-      "tags": [
-        "armour",
-        "default",
-        "gloves",
-        "str_armour"
-      ]
-    },
     "grim gloves": {
       "ES": 83,
       "tags": [
@@ -5092,12 +5375,13 @@
       ]
     },
     "hardened bracers": {
-      "EV": 70,
+      "EV": 72,
       "tags": [
         "armour",
         "default",
         "dex_armour",
-        "gloves"
+        "gloves",
+        "oriath_basetype"
       ]
     },
     "heirloom cuffs": {
@@ -5246,14 +5530,15 @@
       ]
     },
     "ornate gauntlets": {
-      "AR": 47,
-      "EV": 47,
-      "HY": 86,
+      "AR": 44,
+      "EV": 45,
+      "HY": 81,
       "tags": [
         "armour",
         "default",
         "gloves",
-        "str_dex_armour"
+        "str_dex_armour",
+        "thebeast_basetype"
       ]
     },
     "ornate mitts": {
@@ -5316,13 +5601,14 @@
       ]
     },
     "righteous cuffs": {
-      "AR": 39,
+      "AR": 40,
       "ES": 38,
-      "HY": 75,
+      "HY": 76,
       "tags": [
         "armour",
         "default",
         "gloves",
+        "oriath_basetype",
         "str_int_armour"
       ]
     },
@@ -5383,14 +5669,15 @@
       ]
     },
     "signet cuffs": {
-      "AR": 47,
-      "ES": 46,
-      "HY": 91,
+      "AR": 44,
+      "ES": 44,
+      "HY": 86,
       "tags": [
         "armour",
         "default",
         "gloves",
-        "str_int_armour"
+        "str_int_armour",
+        "thebeast_basetype"
       ]
     },
     "sirenscale gloves": {
@@ -5514,11 +5801,12 @@
       ]
     },
     "titan mitts": {
-      "AR": 70,
+      "AR": 73,
       "tags": [
         "armour",
         "default",
         "gloves",
+        "oriath_basetype",
         "str_armour"
       ]
     },
@@ -5533,14 +5821,15 @@
       ]
     },
     "utility wraps": {
-      "ES": 46,
-      "EV": 47,
-      "HY": 86,
+      "ES": 44,
+      "EV": 45,
+      "HY": 82,
       "tags": [
         "armour",
         "default",
         "dex_int_armour",
-        "gloves"
+        "gloves",
+        "thebeast_basetype"
       ]
     },
     "vaal gloves": {
@@ -5607,23 +5896,15 @@
       ]
     },
     "archon crown": {
-      "AR": 47,
-      "ES": 45,
-      "HY": 87,
+      "AR": 45,
+      "ES": 43,
+      "HY": 82,
       "tags": [
         "armour",
         "default",
         "helmet",
-        "str_int_armour"
-      ]
-    },
-    "armoured cap": {
-      "EV": 87,
-      "tags": [
-        "armour",
-        "default",
-        "dex_armour",
-        "helmet"
+        "str_int_armour",
+        "thebeast_basetype"
       ]
     },
     "avian mask": {
@@ -5775,12 +6056,13 @@
       ]
     },
     "covert hood": {
-      "EV": 75,
+      "EV": 76,
       "tags": [
         "armour",
         "default",
         "dex_armour",
-        "helmet"
+        "helmet",
+        "thebeast_basetype"
       ]
     },
     "cowled helm": {
@@ -5831,24 +6113,26 @@
       ]
     },
     "death mask": {
-      "ES": 45,
-      "EV": 47,
-      "HY": 87,
+      "ES": 43,
+      "EV": 45,
+      "HY": 81,
       "tags": [
         "armour",
         "default",
         "dex_int_armour",
-        "helmet"
+        "helmet",
+        "thebeast_basetype"
       ]
     },
     "decorated helm": {
-      "AR": 39,
-      "EV": 38,
-      "HY": 70,
+      "AR": 40,
+      "EV": 40,
+      "HY": 73,
       "tags": [
         "armour",
         "default",
         "helmet",
+        "oriath_basetype",
         "str_dex_armour"
       ]
     },
@@ -6026,14 +6310,15 @@
       ]
     },
     "gallant helm": {
-      "AR": 47,
-      "EV": 47,
-      "HY": 87,
+      "AR": 45,
+      "EV": 45,
+      "HY": 81,
       "tags": [
         "armour",
         "default",
         "helmet",
-        "str_dex_armour"
+        "str_dex_armour",
+        "thebeast_basetype"
       ]
     },
     "gladiatorial helm": {
@@ -6059,11 +6344,12 @@
       ]
     },
     "goliath greathelm": {
-      "AR": 77,
+      "AR": 78,
       "tags": [
         "armour",
         "default",
         "helmet",
+        "oriath_basetype",
         "str_armour"
       ]
     },
@@ -6104,12 +6390,13 @@
       ]
     },
     "guardian greathelm": {
-      "AR": 86,
+      "AR": 81,
       "tags": [
         "armour",
         "default",
         "helmet",
-        "str_armour"
+        "str_armour",
+        "thebeast_basetype"
       ]
     },
     "hallowed crown": {
@@ -6262,13 +6549,14 @@
       ]
     },
     "lavish crown": {
-      "AR": 39,
-      "ES": 38,
-      "HY": 71,
+      "AR": 40,
+      "ES": 39,
+      "HY": 73,
       "tags": [
         "armour",
         "default",
         "helmet",
+        "oriath_basetype",
         "str_int_armour"
       ]
     },
@@ -6283,12 +6571,13 @@
       ]
     },
     "magus tiara": {
-      "ES": 82,
+      "ES": 78,
       "tags": [
         "armour",
         "default",
         "helmet",
-        "int_armour"
+        "int_armour",
+        "thebeast_basetype"
       ]
     },
     "mailed crown": {
@@ -6342,12 +6631,13 @@
       ]
     },
     "noble circlet": {
-      "ES": 69,
+      "ES": 71,
       "tags": [
         "armour",
         "default",
         "helmet",
-        "int_armour"
+        "int_armour",
+        "oriath_basetype"
       ]
     },
     "noble greathelm": {
@@ -6390,6 +6680,16 @@
         "helmet"
       ]
     },
+    "plumed cap": {
+      "EV": 82,
+      "tags": [
+        "armour",
+        "default",
+        "dex_armour",
+        "helmet",
+        "thebeast_basetype"
+      ]
+    },
     "rotted hood": {
       "EV": 61,
       "tags": [
@@ -6430,11 +6730,12 @@
       ]
     },
     "sentinel greathelm": {
-      "AR": 70,
+      "AR": 73,
       "tags": [
         "armour",
         "default",
         "helmet",
+        "oriath_basetype",
         "str_armour"
       ]
     },
@@ -6449,14 +6750,15 @@
       ]
     },
     "shaded mask": {
-      "ES": 38,
-      "EV": 38,
-      "HY": 71,
+      "ES": 39,
+      "EV": 40,
+      "HY": 73,
       "tags": [
         "armour",
         "default",
         "dex_int_armour",
-        "helmet"
+        "helmet",
+        "oriath_basetype"
       ]
     },
     "shielded helm": {
@@ -6608,12 +6910,13 @@
       ]
     },
     "twilight tiara": {
-      "ES": 75,
+      "ES": 77,
       "tags": [
         "armour",
         "default",
         "helmet",
-        "int_armour"
+        "int_armour",
+        "oriath_basetype"
       ]
     },
     "veiled mask": {
@@ -6629,12 +6932,13 @@
       ]
     },
     "velvet cap": {
-      "EV": 70,
+      "EV": 72,
       "tags": [
         "armour",
         "default",
         "dex_armour",
-        "helmet"
+        "helmet",
+        "thebeast_basetype"
       ]
     },
     "vermeil circlet": {
@@ -6832,8 +7136,8 @@
   "one hand axes": {
     "bandit hatchet": {
       "crit": 76,
-      "dps": 38,
-      "phys": 38,
+      "dps": 41,
+      "phys": 41,
       "speed": 96,
       "tags": [
         "axe",
@@ -6846,21 +7150,22 @@
     },
     "battle axe": {
       "crit": 76,
-      "dps": 82,
-      "phys": 82,
+      "dps": 90,
+      "phys": 90,
       "speed": 96,
       "tags": [
         "axe",
         "default",
         "one_hand_weapon",
         "onehand",
+        "oriath_basetype",
         "weapon"
       ]
     },
     "bearded axe": {
       "crit": 76,
-      "dps": 24,
-      "phys": 25,
+      "dps": 26,
+      "phys": 27,
       "speed": 93,
       "tags": [
         "axe",
@@ -6873,12 +7178,13 @@
     },
     "boarding hatchet": {
       "crit": 76,
-      "dps": 72,
-      "phys": 69,
+      "dps": 77,
+      "phys": 74,
       "speed": 100,
       "tags": [
         "axe",
         "default",
+        "karui_basetype",
         "one_hand_weapon",
         "onehand",
         "weapon"
@@ -6886,8 +7192,8 @@
     },
     "carving hatchet": {
       "crit": 76,
-      "dps": 55,
-      "phys": 55,
+      "dps": 59,
+      "phys": 59,
       "speed": 96,
       "tags": [
         "axe",
@@ -6900,8 +7206,8 @@
     },
     "crescent axe": {
       "crit": 100,
-      "dps": 45,
-      "phys": 48,
+      "dps": 48,
+      "phys": 51,
       "speed": 90,
       "tags": [
         "axe",
@@ -6922,13 +7228,14 @@
         "default",
         "one_hand_weapon",
         "onehand",
+        "thebeast_basetype",
         "weapon"
       ]
     },
     "dull hatchet": {
       "crit": 76,
-      "dps": 12,
-      "phys": 12,
+      "dps": 13,
+      "phys": 13,
       "speed": 96,
       "tags": [
         "axe",
@@ -6941,8 +7248,8 @@
     },
     "extended cleaver": {
       "crit": 76,
-      "dps": 29,
-      "phys": 29,
+      "dps": 31,
+      "phys": 31,
       "speed": 96,
       "tags": [
         "axe",
@@ -6955,12 +7262,13 @@
     },
     "fury cleaver": {
       "crit": 76,
-      "dps": 84,
-      "phys": 81,
+      "dps": 89,
+      "phys": 86,
       "speed": 100,
       "tags": [
         "axe",
         "default",
+        "karui_basetype",
         "one_hand_weapon",
         "onehand",
         "weapon"
@@ -6968,8 +7276,8 @@
     },
     "hook axe": {
       "crit": 76,
-      "dps": 16,
-      "phys": 16,
+      "dps": 17,
+      "phys": 17,
       "speed": 93,
       "tags": [
         "axe",
@@ -6982,21 +7290,22 @@
     },
     "profane cleaver": {
       "crit": 76,
-      "dps": 84,
-      "phys": 84,
+      "dps": 95,
+      "phys": 95,
       "speed": 96,
       "tags": [
         "axe",
         "default",
         "one_hand_weapon",
         "onehand",
+        "oriath_basetype",
         "weapon"
       ]
     },
     "sacrificial axe": {
       "crit": 76,
-      "dps": 54,
-      "phys": 54,
+      "dps": 58,
+      "phys": 58,
       "speed": 96,
       "tags": [
         "axe",
@@ -7011,9 +7320,9 @@
   "one hand maces": {
     "akoyan club": {
       "crit": 71,
-      "dps": 64,
-      "phys": 90,
-      "speed": 93,
+      "dps": 67,
+      "phys": 85,
+      "speed": 96,
       "tags": [
         "default",
         "karui_basetype",
@@ -7026,8 +7335,8 @@
     "bandit mace": {
       "crit": 71,
       "dps": 56,
-      "phys": 78,
-      "speed": 93,
+      "phys": 71,
+      "speed": 96,
       "tags": [
         "default",
         "mace",
@@ -7038,9 +7347,9 @@
     },
     "battle pick": {
       "crit": 100,
-      "dps": 43,
-      "phys": 60,
-      "speed": 93,
+      "dps": 42,
+      "phys": 53,
+      "speed": 96,
       "tags": [
         "default",
         "mace",
@@ -7051,9 +7360,9 @@
     },
     "brigand mace": {
       "crit": 71,
-      "dps": 35,
-      "phys": 48,
-      "speed": 93,
+      "dps": 31,
+      "phys": 39,
+      "speed": 96,
       "tags": [
         "default",
         "mace",
@@ -7066,8 +7375,8 @@
     "calescent hammer": {
       "crit": 71,
       "dps": 62,
-      "phys": 43,
-      "speed": 93,
+      "phys": 39,
+      "speed": 96,
       "tags": [
         "default",
         "mace",
@@ -7078,9 +7387,9 @@
     },
     "construct hammer": {
       "crit": 71,
-      "dps": 35,
-      "phys": 51,
-      "speed": 90,
+      "dps": 38,
+      "phys": 52,
+      "speed": 89,
       "tags": [
         "default",
         "mace",
@@ -7092,9 +7401,9 @@
     },
     "crown mace": {
       "crit": 71,
-      "dps": 67,
-      "phys": 97,
-      "speed": 90,
+      "dps": 61,
+      "phys": 80,
+      "speed": 93,
       "tags": [
         "default",
         "mace",
@@ -7105,21 +7414,22 @@
     },
     "execratus hammer": {
       "crit": 71,
-      "dps": 53,
-      "phys": 74,
-      "speed": 93,
+      "dps": 54,
+      "phys": 66,
+      "speed": 100,
       "tags": [
         "default",
         "mace",
         "one_hand_weapon",
         "onehand",
+        "oriath_basetype",
         "weapon"
       ]
     },
     "flanged mace": {
       "crit": 71,
       "dps": 63,
-      "phys": 82,
+      "phys": 76,
       "speed": 100,
       "tags": [
         "default",
@@ -7132,7 +7442,7 @@
     "flared mace": {
       "crit": 71,
       "dps": 47,
-      "phys": 61,
+      "phys": 57,
       "speed": 100,
       "tags": [
         "default",
@@ -7144,9 +7454,9 @@
     },
     "fortified hammer": {
       "crit": 71,
-      "dps": 68,
-      "phys": 98,
-      "speed": 90,
+      "dps": 73,
+      "phys": 100,
+      "speed": 89,
       "tags": [
         "default",
         "mace",
@@ -7157,9 +7467,9 @@
     },
     "jade club": {
       "crit": 71,
-      "dps": 43,
-      "phys": 60,
-      "speed": 93,
+      "dps": 45,
+      "phys": 57,
+      "speed": 96,
       "tags": [
         "default",
         "karui_basetype",
@@ -7172,8 +7482,8 @@
     "kalguuran forgehammer": {
       "crit": 71,
       "dps": 46,
-      "phys": 65,
-      "speed": 93,
+      "phys": 56,
+      "speed": 100,
       "tags": [
         "default",
         "mace",
@@ -7184,22 +7494,23 @@
     },
     "lumen mace": {
       "crit": 71,
-      "dps": 51,
-      "phys": 71,
-      "speed": 93,
+      "dps": 52,
+      "phys": 63,
+      "speed": 100,
       "tags": [
         "default",
         "mace",
         "one_hand_weapon",
         "onehand",
+        "oriath_basetype",
         "weapon"
       ]
     },
     "marauding mace": {
       "crit": 71,
-      "dps": 71,
-      "phys": 100,
-      "speed": 93,
+      "dps": 60,
+      "phys": 76,
+      "speed": 96,
       "tags": [
         "default",
         "mace",
@@ -7210,9 +7521,9 @@
     },
     "marching mace": {
       "crit": 71,
-      "dps": 52,
-      "phys": 75,
-      "speed": 90,
+      "dps": 53,
+      "phys": 69,
+      "speed": 93,
       "tags": [
         "default",
         "mace",
@@ -7224,8 +7535,8 @@
     "molten hammer": {
       "crit": 71,
       "dps": 100,
-      "phys": 69,
-      "speed": 93,
+      "phys": 62,
+      "speed": 96,
       "tags": [
         "default",
         "mace",
@@ -7236,8 +7547,8 @@
     },
     "morning star": {
       "crit": 92,
-      "dps": 43,
-      "phys": 60,
+      "dps": 41,
+      "phys": 54,
       "speed": 93,
       "tags": [
         "default",
@@ -7250,9 +7561,9 @@
     },
     "plated mace": {
       "crit": 71,
-      "dps": 28,
-      "phys": 41,
-      "speed": 90,
+      "dps": 26,
+      "phys": 33,
+      "speed": 93,
       "tags": [
         "default",
         "mace",
@@ -7265,7 +7576,7 @@
     "slim mace": {
       "crit": 71,
       "dps": 15,
-      "phys": 20,
+      "phys": 19,
       "speed": 100,
       "tags": [
         "default",
@@ -7279,8 +7590,8 @@
     "smithing hammer": {
       "crit": 71,
       "dps": 14,
-      "phys": 10,
-      "speed": 93,
+      "phys": 8,
+      "speed": 96,
       "tags": [
         "default",
         "ezomyte_basetype",
@@ -7293,8 +7604,8 @@
     "spiked club": {
       "crit": 71,
       "dps": 20,
-      "phys": 28,
-      "speed": 93,
+      "phys": 25,
+      "speed": 96,
       "tags": [
         "default",
         "mace",
@@ -7307,8 +7618,8 @@
     "strife pick": {
       "crit": 100,
       "dps": 61,
-      "phys": 85,
-      "speed": 93,
+      "phys": 76,
+      "speed": 96,
       "tags": [
         "default",
         "mace",
@@ -7319,9 +7630,9 @@
     },
     "structured hammer": {
       "crit": 71,
-      "dps": 55,
-      "phys": 80,
-      "speed": 90,
+      "dps": 57,
+      "phys": 78,
+      "speed": 89,
       "tags": [
         "default",
         "mace",
@@ -7332,22 +7643,23 @@
     },
     "torment club": {
       "crit": 71,
-      "dps": 62,
-      "phys": 86,
-      "speed": 93,
+      "dps": 58,
+      "phys": 70,
+      "speed": 100,
       "tags": [
         "default",
         "mace",
         "one_hand_weapon",
         "onehand",
+        "thebeast_basetype",
         "weapon"
       ]
     },
     "warpick": {
       "crit": 100,
       "dps": 22,
-      "phys": 31,
-      "speed": 93,
+      "phys": 28,
+      "speed": 96,
       "tags": [
         "default",
         "mace",
@@ -7360,8 +7672,8 @@
     "wooden club": {
       "crit": 71,
       "dps": 8,
-      "phys": 11,
-      "speed": 93,
+      "phys": 10,
+      "speed": 100,
       "tags": [
         "default",
         "ezomyte_basetype",
@@ -7374,9 +7686,9 @@
   },
   "one hand swords": {
     "broadsword": {
-      "crit": 100,
-      "dps": 20,
-      "phys": 19,
+      "crit": 62,
+      "dps": 12,
+      "phys": 14,
       "speed": 96,
       "tags": [
         "default",
@@ -7388,10 +7700,10 @@
       ]
     },
     "charred shortsword": {
-      "crit": 100,
-      "dps": 50,
-      "phys": 49,
-      "speed": 96,
+      "crit": 62,
+      "dps": 35,
+      "phys": 29,
+      "speed": 93,
       "tags": [
         "default",
         "maraketh_basetype",
@@ -7402,25 +7714,27 @@
       ]
     },
     "commander sword": {
-      "crit": 100,
-      "dps": 86,
-      "phys": 88,
-      "speed": 90,
+      "crit": 62,
+      "dps": 54,
+      "phys": 64,
+      "speed": 93,
       "tags": [
         "default",
         "one_hand_weapon",
         "onehand",
+        "oriath_basetype",
         "sword",
         "weapon"
       ]
     },
     "cutlass": {
-      "crit": 100,
-      "dps": 73,
-      "phys": 75,
-      "speed": 90,
+      "crit": 62,
+      "dps": 48,
+      "phys": 56,
+      "speed": 96,
       "tags": [
         "default",
+        "karui_basetype",
         "one_hand_weapon",
         "onehand",
         "sword",
@@ -7428,9 +7742,37 @@
       ]
     },
     "dark blade": {
-      "crit": 100,
-      "dps": 100,
-      "phys": 100,
+      "crit": 62,
+      "dps": 58,
+      "phys": 70,
+      "speed": 93,
+      "tags": [
+        "default",
+        "one_hand_weapon",
+        "onehand",
+        "sword",
+        "thebeast_basetype",
+        "weapon"
+      ]
+    },
+    "falchion": {
+      "crit": 62,
+      "dps": 59,
+      "phys": 73,
+      "speed": 90,
+      "tags": [
+        "default",
+        "one_hand_weapon",
+        "onehand",
+        "oriath_basetype",
+        "sword",
+        "weapon"
+      ]
+    },
+    "gothic sword": {
+      "crit": 62,
+      "dps": 50,
+      "phys": 60,
       "speed": 93,
       "tags": [
         "default",
@@ -7440,24 +7782,130 @@
         "weapon"
       ]
     },
-    "falchion": {
-      "crit": 100,
-      "dps": 57,
-      "phys": 59,
-      "speed": 90,
+    "imperial sword": {
+      "crit": 62,
+      "dps": 74,
+      "phys": 88,
+      "speed": 93,
       "tags": [
         "default",
         "one_hand_weapon",
         "onehand",
         "sword",
-        "vaal_basetype",
         "weapon"
       ]
     },
-    "golden blade": {
+    "kalguuran shortsword": {
+      "crit": 75,
+      "dps": 64,
+      "phys": 75,
+      "speed": 96,
+      "tags": [
+        "default",
+        "karui_basetype",
+        "one_hand_weapon",
+        "onehand",
+        "sword",
+        "weapon"
+      ]
+    },
+    "kopis": {
       "crit": 100,
-      "dps": 13,
-      "phys": 13,
+      "dps": 47,
+      "phys": 59,
+      "speed": 90,
+      "tags": [
+        "default",
+        "karui_basetype",
+        "one_hand_weapon",
+        "onehand",
+        "sword",
+        "weapon"
+      ]
+    },
+    "machete": {
+      "crit": 62,
+      "dps": 77,
+      "phys": 100,
+      "speed": 87,
+      "tags": [
+        "default",
+        "one_hand_weapon",
+        "onehand",
+        "sword",
+        "weapon"
+      ]
+    },
+    "messer": {
+      "crit": 62,
+      "dps": 77,
+      "phys": 89,
+      "speed": 96,
+      "tags": [
+        "default",
+        "one_hand_weapon",
+        "onehand",
+        "sword",
+        "weapon"
+      ]
+    },
+    "molten shortsword": {
+      "crit": 62,
+      "dps": 100,
+      "phys": 84,
+      "speed": 93,
+      "tags": [
+        "default",
+        "one_hand_weapon",
+        "onehand",
+        "sword",
+        "weapon"
+      ]
+    },
+    "mortuary sword": {
+      "crit": 62,
+      "dps": 61,
+      "phys": 73,
+      "speed": 93,
+      "tags": [
+        "default",
+        "one_hand_weapon",
+        "onehand",
+        "sword",
+        "weapon"
+      ]
+    },
+    "runic shortsword": {
+      "crit": 75,
+      "dps": 45,
+      "phys": 52,
+      "speed": 96,
+      "tags": [
+        "default",
+        "karui_basetype",
+        "one_hand_weapon",
+        "onehand",
+        "sword",
+        "weapon"
+      ]
+    },
+    "sabre": {
+      "crit": 62,
+      "dps": 68,
+      "phys": 77,
+      "speed": 100,
+      "tags": [
+        "default",
+        "one_hand_weapon",
+        "onehand",
+        "sword",
+        "weapon"
+      ]
+    },
+    "sanctuary sword": {
+      "crit": 62,
+      "dps": 15,
+      "phys": 18,
       "speed": 93,
       "tags": [
         "default",
@@ -7468,37 +7916,11 @@
         "weapon"
       ]
     },
-    "messer": {
-      "crit": 100,
-      "dps": 82,
-      "phys": 79,
-      "speed": 96,
-      "tags": [
-        "default",
-        "one_hand_weapon",
-        "onehand",
-        "sword",
-        "weapon"
-      ]
-    },
-    "runic shortsword": {
-      "crit": 100,
-      "dps": 79,
-      "phys": 75,
-      "speed": 100,
-      "tags": [
-        "default",
-        "one_hand_weapon",
-        "onehand",
-        "sword",
-        "weapon"
-      ]
-    },
     "scimitar": {
-      "crit": 100,
-      "dps": 34,
-      "phys": 34,
-      "speed": 93,
+      "crit": 62,
+      "dps": 22,
+      "phys": 25,
+      "speed": 100,
       "tags": [
         "default",
         "maraketh_basetype",
@@ -7509,10 +7931,10 @@
       ]
     },
     "shortsword": {
-      "crit": 100,
-      "dps": 13,
-      "phys": 13,
-      "speed": 93,
+      "crit": 62,
+      "dps": 9,
+      "phys": 10,
+      "speed": 100,
       "tags": [
         "default",
         "ezomyte_basetype",
@@ -7523,9 +7945,9 @@
       ]
     },
     "sickle sword": {
-      "crit": 100,
-      "dps": 50,
-      "phys": 51,
+      "crit": 87,
+      "dps": 29,
+      "phys": 36,
       "speed": 90,
       "tags": [
         "default",
@@ -7536,10 +7958,24 @@
         "weapon"
       ]
     },
+    "slaughter blade": {
+      "crit": 62,
+      "dps": 38,
+      "phys": 49,
+      "speed": 87,
+      "tags": [
+        "default",
+        "one_hand_weapon",
+        "onehand",
+        "sword",
+        "vaal_basetype",
+        "weapon"
+      ]
+    },
     "treasured blade": {
-      "crit": 100,
-      "dps": 66,
-      "phys": 66,
+      "crit": 62,
+      "dps": 39,
+      "phys": 46,
       "speed": 93,
       "tags": [
         "default",
@@ -7550,14 +7986,13 @@
         "weapon"
       ]
     },
-    "vampiric blade": {
-      "crit": 100,
-      "dps": 27,
-      "phys": 28,
-      "speed": 90,
+    "vampiric sword": {
+      "crit": 62,
+      "dps": 61,
+      "phys": 73,
+      "speed": 93,
       "tags": [
         "default",
-        "ezomyte_basetype",
         "one_hand_weapon",
         "onehand",
         "sword",
@@ -7565,14 +8000,35 @@
       ]
     }
   },
+  "prospero's coins": {
+    "prospero's coin": {
+      "tags": [
+        "default"
+      ]
+    }
+  },
   "quarterstaves": {
     "aegis quarterstaff": {
-      "crit": 83,
-      "dps": 62,
-      "phys": 66,
-      "speed": 93,
+      "crit": 76,
+      "dps": 68,
+      "phys": 73,
+      "speed": 92,
       "tags": [
         "default",
+        "two_hand_weapon",
+        "twohand",
+        "warstaff",
+        "weapon"
+      ]
+    },
+    "aeonic quarterstaff": {
+      "crit": 76,
+      "dps": 53,
+      "phys": 57,
+      "speed": 92,
+      "tags": [
+        "default",
+        "thebeast_basetype",
         "two_hand_weapon",
         "twohand",
         "warstaff",
@@ -7580,12 +8036,13 @@
       ]
     },
     "anima quarterstaff": {
-      "crit": 83,
-      "dps": 50,
-      "phys": 54,
-      "speed": 93,
+      "crit": 76,
+      "dps": 51,
+      "phys": 55,
+      "speed": 92,
       "tags": [
         "default",
+        "oriath_basetype",
         "two_hand_weapon",
         "twohand",
         "warstaff",
@@ -7593,10 +8050,10 @@
       ]
     },
     "arcing quarterstaff": {
-      "crit": 83,
-      "dps": 58,
-      "phys": 29,
-      "speed": 93,
+      "crit": 76,
+      "dps": 60,
+      "phys": 28,
+      "speed": 96,
       "tags": [
         "default",
         "two_hand_weapon",
@@ -7608,8 +8065,8 @@
     "barbarous quarterstaff": {
       "crit": 100,
       "dps": 45,
-      "phys": 48,
-      "speed": 93,
+      "phys": 49,
+      "speed": 92,
       "tags": [
         "default",
         "two_hand_weapon",
@@ -7619,10 +8076,10 @@
       ]
     },
     "barrier quarterstaff": {
-      "crit": 83,
-      "dps": 37,
-      "phys": 40,
-      "speed": 93,
+      "crit": 76,
+      "dps": 40,
+      "phys": 43,
+      "speed": 92,
       "tags": [
         "default",
         "two_hand_weapon",
@@ -7633,10 +8090,10 @@
       ]
     },
     "bladed quarterstaff": {
-      "crit": 83,
-      "dps": 55,
+      "crit": 76,
+      "dps": 57,
       "phys": 59,
-      "speed": 93,
+      "speed": 96,
       "tags": [
         "default",
         "two_hand_weapon",
@@ -7646,10 +8103,10 @@
       ]
     },
     "bolting quarterstaff": {
-      "crit": 83,
-      "dps": 89,
-      "phys": 52,
-      "speed": 93,
+      "crit": 76,
+      "dps": 91,
+      "phys": 50,
+      "speed": 96,
       "tags": [
         "default",
         "two_hand_weapon",
@@ -7659,10 +8116,10 @@
       ]
     },
     "crackling quarterstaff": {
-      "crit": 83,
-      "dps": 25,
-      "phys": 11,
-      "speed": 93,
+      "crit": 76,
+      "dps": 27,
+      "phys": 12,
+      "speed": 96,
       "tags": [
         "default",
         "maraketh_basetype",
@@ -7673,9 +8130,9 @@
       ]
     },
     "crescent quarterstaff": {
-      "crit": 83,
-      "dps": 25,
-      "phys": 25,
+      "crit": 76,
+      "dps": 24,
+      "phys": 24,
       "speed": 100,
       "tags": [
         "default",
@@ -7702,9 +8159,9 @@
     },
     "gothic quarterstaff": {
       "crit": 100,
-      "dps": 16,
+      "dps": 17,
       "phys": 18,
-      "speed": 93,
+      "speed": 92,
       "tags": [
         "default",
         "ezomyte_basetype",
@@ -7715,12 +8172,13 @@
       ]
     },
     "graceful quarterstaff": {
-      "crit": 83,
-      "dps": 53,
-      "phys": 57,
-      "speed": 93,
+      "crit": 92,
+      "dps": 50,
+      "phys": 52,
+      "speed": 96,
       "tags": [
         "default",
+        "oriath_basetype",
         "two_hand_weapon",
         "twohand",
         "warstaff",
@@ -7728,10 +8186,10 @@
       ]
     },
     "guardian quarterstaff": {
-      "crit": 83,
-      "dps": 55,
-      "phys": 59,
-      "speed": 93,
+      "crit": 76,
+      "dps": 59,
+      "phys": 64,
+      "speed": 92,
       "tags": [
         "default",
         "two_hand_weapon",
@@ -7741,10 +8199,10 @@
       ]
     },
     "hefty quarterstaff": {
-      "crit": 83,
-      "dps": 44,
-      "phys": 51,
-      "speed": 86,
+      "crit": 76,
+      "dps": 45,
+      "phys": 50,
+      "speed": 89,
       "tags": [
         "default",
         "karui_basetype",
@@ -7755,10 +8213,10 @@
       ]
     },
     "long quarterstaff": {
-      "crit": 83,
+      "crit": 76,
       "dps": 10,
-      "phys": 11,
-      "speed": 93,
+      "phys": 10,
+      "speed": 96,
       "tags": [
         "default",
         "ezomyte_basetype",
@@ -7769,9 +8227,9 @@
       ]
     },
     "lunar quarterstaff": {
-      "crit": 83,
-      "dps": 65,
-      "phys": 65,
+      "crit": 76,
+      "dps": 59,
+      "phys": 59,
       "speed": 100,
       "tags": [
         "default",
@@ -7781,11 +8239,25 @@
         "weapon"
       ]
     },
+    "pious quarterstaff": {
+      "crit": 76,
+      "dps": 63,
+      "phys": 68,
+      "speed": 92,
+      "tags": [
+        "default",
+        "oriath_basetype",
+        "two_hand_weapon",
+        "twohand",
+        "warstaff",
+        "weapon"
+      ]
+    },
     "razor quarterstaff": {
-      "crit": 83,
-      "dps": 69,
-      "phys": 74,
-      "speed": 93,
+      "crit": 76,
+      "dps": 70,
+      "phys": 72,
+      "speed": 96,
       "tags": [
         "default",
         "two_hand_weapon",
@@ -7795,10 +8267,10 @@
       ]
     },
     "reaching quarterstaff": {
-      "crit": 83,
+      "crit": 76,
       "dps": 43,
-      "phys": 46,
-      "speed": 93,
+      "phys": 45,
+      "speed": 96,
       "tags": [
         "default",
         "two_hand_weapon",
@@ -7810,8 +8282,8 @@
     "sinister quarterstaff": {
       "crit": 100,
       "dps": 58,
-      "phys": 62,
-      "speed": 93,
+      "phys": 63,
+      "speed": 92,
       "tags": [
         "default",
         "two_hand_weapon",
@@ -7821,10 +8293,10 @@
       ]
     },
     "skullcrusher quarterstaff": {
-      "crit": 83,
-      "dps": 67,
-      "phys": 78,
-      "speed": 86,
+      "crit": 76,
+      "dps": 68,
+      "phys": 76,
+      "speed": 89,
       "tags": [
         "default",
         "karui_basetype",
@@ -7835,10 +8307,10 @@
       ]
     },
     "slicing quarterstaff": {
-      "crit": 83,
-      "dps": 35,
-      "phys": 38,
-      "speed": 93,
+      "crit": 76,
+      "dps": 36,
+      "phys": 37,
+      "speed": 96,
       "tags": [
         "default",
         "two_hand_weapon",
@@ -7863,10 +8335,10 @@
       ]
     },
     "steelpoint quarterstaff": {
-      "crit": 83,
-      "dps": 31,
-      "phys": 34,
-      "speed": 93,
+      "crit": 76,
+      "dps": 32,
+      "phys": 33,
+      "speed": 96,
       "tags": [
         "default",
         "maraketh_basetype",
@@ -7877,10 +8349,10 @@
       ]
     },
     "striking quarterstaff": {
-      "crit": 83,
-      "dps": 65,
-      "phys": 70,
-      "speed": 93,
+      "crit": 76,
+      "dps": 66,
+      "phys": 69,
+      "speed": 96,
       "tags": [
         "default",
         "two_hand_weapon",
@@ -7890,7 +8362,7 @@
       ]
     },
     "waxing quarterstaff": {
-      "crit": 83,
+      "crit": 76,
       "dps": 52,
       "phys": 52,
       "speed": 100,
@@ -7903,26 +8375,13 @@
       ]
     },
     "wrapped quarterstaff": {
-      "crit": 83,
-      "dps": 7,
+      "crit": 76,
+      "dps": 8,
       "phys": 8,
-      "speed": 93,
+      "speed": 100,
       "tags": [
         "default",
         "ezomyte_basetype",
-        "two_hand_weapon",
-        "twohand",
-        "warstaff",
-        "weapon"
-      ]
-    },
-    "wyrm quarterstaff": {
-      "crit": 83,
-      "dps": 60,
-      "phys": 65,
-      "speed": 93,
-      "tags": [
-        "default",
         "two_hand_weapon",
         "twohand",
         "warstaff",
@@ -8002,156 +8461,208 @@
     "abyssal signet": {
       "tags": [
         "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion",
         "ring"
       ]
     },
     "amethyst ring": {
       "tags": [
         "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion",
         "ring"
       ]
     },
     "biostatic ring": {
       "tags": [
         "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion",
         "ring"
       ]
     },
     "breach ring": {
       "tags": [
         "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion",
         "ring"
       ]
     },
     "dusk ring": {
       "tags": [
         "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion",
         "ring"
       ]
     },
     "emerald ring": {
       "tags": [
         "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion",
         "ring"
       ]
     },
     "gloam ring": {
       "tags": [
         "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion",
         "ring"
       ]
     },
     "gold ring": {
       "tags": [
         "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion",
         "ring"
       ]
     },
     "grasping ring": {
       "tags": [
         "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion",
         "ring"
       ]
     },
     "iron ring": {
       "tags": [
         "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion",
         "ring"
       ]
     },
     "kinetic ring": {
       "tags": [
         "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion",
         "ring"
       ]
     },
     "lazuli ring": {
       "tags": [
         "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion",
         "ring"
       ]
     },
     "mnemonic ring": {
       "tags": [
         "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion",
         "ring"
       ]
     },
     "oneiric ring": {
       "tags": [
         "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion",
         "ring"
       ]
     },
     "pearl ring": {
       "tags": [
         "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion",
         "ring"
       ]
     },
     "penumbra ring": {
       "tags": [
         "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion",
         "ring"
       ]
     },
     "prismatic ring": {
       "tags": [
         "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion",
         "ring"
       ]
     },
     "refined breach ring": {
       "tags": [
         "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion",
         "ring"
       ]
     },
     "ring": {
       "tags": [
         "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion",
         "ring"
       ]
     },
     "ruby ring": {
       "tags": [
         "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion",
         "ring"
       ]
     },
     "sapphire ring": {
       "tags": [
         "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion",
         "ring"
       ]
     },
     "tenebrous ring": {
       "tags": [
         "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion",
         "ring"
       ]
     },
     "topaz ring": {
       "tags": [
         "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion",
         "ring"
       ]
     },
     "two-stone ring": {
       "tags": [
         "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion",
         "ring"
       ]
     },
     "unset ring": {
       "tags": [
         "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion",
         "ring"
       ]
     },
     "vitalic ring": {
       "tags": [
         "default",
+        "genesis_tree_caster",
+        "genesis_tree_minion",
         "ring"
       ]
     }
@@ -8164,8 +8675,16 @@
         "sceptre"
       ]
     },
+    "chronal sceptre": {
+      "tags": [
+        "default",
+        "onehand",
+        "sceptre"
+      ]
+    },
     "clasped sceptre": {
       "tags": [
+        "cold_implicit_skill",
         "default",
         "onehand",
         "sceptre"
@@ -8213,44 +8732,18 @@
         "sceptre"
       ]
     },
-    "pious sceptre": {
-      "tags": [
-        "default",
-        "onehand",
-        "sceptre"
-      ]
-    },
     "rattling sceptre": {
       "tags": [
         "default",
         "onehand",
+        "physical_implicit_skill",
         "sceptre"
       ]
     },
     "shrine sceptre": {
       "tags": [
         "default",
-        "onehand",
-        "sceptre"
-      ]
-    },
-    "shrine sceptre (purity of cold)": {
-      "tags": [
-        "default",
-        "onehand",
-        "sceptre"
-      ]
-    },
-    "shrine sceptre (purity of fire)": {
-      "tags": [
-        "default",
-        "onehand",
-        "sceptre"
-      ]
-    },
-    "shrine sceptre (purity of lighting)": {
-      "tags": [
-        "default",
+        "lightning_implicit_skill",
         "onehand",
         "sceptre"
       ]
@@ -8265,6 +8758,7 @@
     "wrath sceptre": {
       "tags": [
         "default",
+        "lightning_implicit_skill",
         "onehand",
         "sceptre"
       ]
@@ -8299,10 +8793,11 @@
       "tags": [
         "armour",
         "default",
-        "karui_basetype",
+        "oriath_basetype",
         "shield",
         "str_dex_armour",
-        "str_dex_shield"
+        "str_dex_shield",
+        "targe"
       ]
     },
     "avian targe": {
@@ -8314,7 +8809,8 @@
         "default",
         "shield",
         "str_dex_armour",
-        "str_dex_shield"
+        "str_dex_shield",
+        "targe"
       ]
     },
     "baroque targe": {
@@ -8326,7 +8822,8 @@
         "default",
         "shield",
         "str_dex_armour",
-        "str_dex_shield"
+        "str_dex_shield",
+        "targe"
       ]
     },
     "barricade tower shield": {
@@ -8346,6 +8843,7 @@
       "HY": 100,
       "tags": [
         "armour",
+        "crest",
         "default",
         "karui_basetype",
         "shield",
@@ -8354,13 +8852,14 @@
       ]
     },
     "blacksteel tower shield": {
-      "AR": 76,
+      "AR": 72,
       "tags": [
         "armour",
         "default",
         "shield",
         "str_armour",
-        "str_shield"
+        "str_shield",
+        "thebeast_basetype"
       ]
     },
     "blazon crest shield": {
@@ -8369,6 +8868,7 @@
       "HY": 8,
       "tags": [
         "armour",
+        "crest",
         "default",
         "ezomyte_basetype",
         "shield",
@@ -8404,9 +8904,11 @@
       "tags": [
         "armour",
         "default",
+        "karui_basetype",
         "shield",
         "str_dex_armour",
-        "str_dex_shield"
+        "str_dex_shield",
+        "targe"
       ]
     },
     "chiseled targe": {
@@ -8419,6 +8921,7 @@
         "shield",
         "str_dex_armour",
         "str_dex_shield",
+        "targe",
         "vaal_basetype"
       ]
     },
@@ -8432,7 +8935,8 @@
         "maraketh_basetype",
         "shield",
         "str_dex_armour",
-        "str_dex_shield"
+        "str_dex_shield",
+        "targe"
       ]
     },
     "crucible tower shield": {
@@ -8461,21 +8965,24 @@
       "tags": [
         "armour",
         "default",
+        "oriath_basetype",
         "shield",
         "str_armour",
         "str_shield"
       ]
     },
     "deified crest shield": {
-      "AR": 42,
-      "ES": 77,
-      "HY": 77,
+      "AR": 39,
+      "ES": 72,
+      "HY": 72,
       "tags": [
         "armour",
+        "crest",
         "default",
         "shield",
         "str_int_armour",
-        "str_int_shield"
+        "str_int_shield",
+        "thebeast_basetype"
       ]
     },
     "dekharan crest shield": {
@@ -8484,6 +8991,7 @@
       "HY": 65,
       "tags": [
         "armour",
+        "crest",
         "default",
         "shield",
         "str_int_armour",
@@ -8496,6 +9004,7 @@
       "HY": 62,
       "tags": [
         "armour",
+        "crest",
         "default",
         "shield",
         "str_int_armour",
@@ -8519,6 +9028,7 @@
       "HY": 24,
       "tags": [
         "armour",
+        "crest",
         "default",
         "maraketh_basetype",
         "shield",
@@ -8532,7 +9042,9 @@
       "HY": 68,
       "tags": [
         "armour",
+        "crest",
         "default",
+        "oriath_basetype",
         "shield",
         "str_int_armour",
         "str_int_shield"
@@ -8544,6 +9056,7 @@
       "HY": 58,
       "tags": [
         "armour",
+        "crest",
         "default",
         "shield",
         "str_int_armour",
@@ -8560,6 +9073,7 @@
         "shield",
         "str_dex_armour",
         "str_dex_shield",
+        "targe",
         "vaal_basetype"
       ]
     },
@@ -8582,7 +9096,8 @@
         "default",
         "shield",
         "str_dex_armour",
-        "str_dex_shield"
+        "str_dex_shield",
+        "targe"
       ]
     },
     "glowering crest shield": {
@@ -8591,6 +9106,7 @@
       "HY": 74,
       "tags": [
         "armour",
+        "crest",
         "default",
         "shield",
         "str_int_armour",
@@ -8607,7 +9123,8 @@
         "karui_basetype",
         "shield",
         "str_dex_armour",
-        "str_dex_shield"
+        "str_dex_shield",
+        "targe"
       ]
     },
     "goldworked tower shield": {
@@ -8621,15 +9138,17 @@
       ]
     },
     "grand targe": {
-      "AR": 42,
-      "EV": 77,
-      "HY": 77,
+      "AR": 39,
+      "EV": 72,
+      "HY": 72,
       "tags": [
         "armour",
         "default",
         "shield",
         "str_dex_armour",
-        "str_dex_shield"
+        "str_dex_shield",
+        "targe",
+        "thebeast_basetype"
       ]
     },
     "hardwood targe": {
@@ -8642,7 +9161,8 @@
         "ezomyte_basetype",
         "shield",
         "str_dex_armour",
-        "str_dex_shield"
+        "str_dex_shield",
+        "targe"
       ]
     },
     "heraldric tower shield": {
@@ -8662,6 +9182,7 @@
       "HY": 77,
       "tags": [
         "armour",
+        "crest",
         "default",
         "shield",
         "str_int_armour",
@@ -8677,7 +9198,8 @@
         "default",
         "shield",
         "str_dex_armour",
-        "str_dex_shield"
+        "str_dex_shield",
+        "targe"
       ]
     },
     "jingling crest shield": {
@@ -8686,6 +9208,7 @@
       "HY": 37,
       "tags": [
         "armour",
+        "crest",
         "default",
         "maraketh_basetype",
         "shield",
@@ -8702,7 +9225,8 @@
         "default",
         "shield",
         "str_dex_armour",
-        "str_dex_shield"
+        "str_dex_shield",
+        "targe"
       ]
     },
     "mercenary targe": {
@@ -8714,7 +9238,8 @@
         "default",
         "shield",
         "str_dex_armour",
-        "str_dex_shield"
+        "str_dex_shield",
+        "targe"
       ]
     },
     "metalworked tower shield": {
@@ -8728,16 +9253,17 @@
       ]
     },
     "mosaic targe": {
-      "AR": 34,
-      "EV": 62,
-      "HY": 62,
+      "AR": 35,
+      "EV": 64,
+      "HY": 64,
       "tags": [
         "armour",
         "default",
-        "karui_basetype",
+        "oriath_basetype",
         "shield",
         "str_dex_armour",
-        "str_dex_shield"
+        "str_dex_shield",
+        "targe"
       ]
     },
     "noble tower shield": {
@@ -8756,6 +9282,7 @@
       "HY": 46,
       "tags": [
         "armour",
+        "crest",
         "default",
         "shield",
         "str_int_armour",
@@ -8769,6 +9296,7 @@
       "HY": 55,
       "tags": [
         "armour",
+        "crest",
         "default",
         "shield",
         "str_int_armour",
@@ -8796,14 +9324,16 @@
         "ezomyte_basetype",
         "shield",
         "str_dex_armour",
-        "str_dex_shield"
+        "str_dex_shield",
+        "targe"
       ]
     },
     "phalanx tower shield": {
-      "AR": 62,
+      "AR": 64,
       "tags": [
         "armour",
         "default",
+        "oriath_basetype",
         "shield",
         "str_armour",
         "str_shield"
@@ -8818,7 +9348,8 @@
         "default",
         "shield",
         "str_dex_armour",
-        "str_dex_shield"
+        "str_dex_shield",
+        "targe"
       ]
     },
     "quartered crest shield": {
@@ -8827,6 +9358,7 @@
       "HY": 70,
       "tags": [
         "armour",
+        "crest",
         "default",
         "shield",
         "str_int_armour",
@@ -8860,6 +9392,7 @@
       "HY": 43,
       "tags": [
         "armour",
+        "crest",
         "default",
         "shield",
         "str_int_armour",
@@ -8873,6 +9406,7 @@
       "HY": 61,
       "tags": [
         "armour",
+        "crest",
         "default",
         "karui_basetype",
         "shield",
@@ -8886,6 +9420,7 @@
       "HY": 84,
       "tags": [
         "armour",
+        "crest",
         "default",
         "shield",
         "str_int_armour",
@@ -8898,6 +9433,7 @@
       "HY": 15,
       "tags": [
         "armour",
+        "crest",
         "default",
         "ezomyte_basetype",
         "shield",
@@ -8914,7 +9450,8 @@
         "default",
         "shield",
         "str_dex_armour",
-        "str_dex_shield"
+        "str_dex_shield",
+        "targe"
       ]
     },
     "splintered tower shield": {
@@ -8929,12 +9466,14 @@
       ]
     },
     "stoic crest shield": {
-      "AR": 34,
-      "ES": 65,
-      "HY": 63,
+      "AR": 35,
+      "ES": 67,
+      "HY": 65,
       "tags": [
         "armour",
+        "crest",
         "default",
+        "oriath_basetype",
         "shield",
         "str_int_armour",
         "str_int_shield"
@@ -8949,7 +9488,8 @@
         "default",
         "shield",
         "str_dex_armour",
-        "str_dex_shield"
+        "str_dex_shield",
+        "targe"
       ]
     },
     "stone tower shield": {
@@ -8964,15 +9504,17 @@
       ]
     },
     "stratified targe": {
-      "AR": 31,
-      "EV": 56,
-      "HY": 56,
+      "AR": 30,
+      "EV": 54,
+      "HY": 54,
       "tags": [
         "armour",
         "default",
+        "karui_basetype",
         "shield",
         "str_dex_armour",
-        "str_dex_shield"
+        "str_dex_shield",
+        "targe"
       ]
     },
     "studded targe": {
@@ -8985,7 +9527,8 @@
         "maraketh_basetype",
         "shield",
         "str_dex_armour",
-        "str_dex_shield"
+        "str_dex_shield",
+        "targe"
       ]
     },
     "tawhoan tower shield": {
@@ -9005,6 +9548,7 @@
       "HY": 92,
       "tags": [
         "armour",
+        "crest",
         "default",
         "shield",
         "str_int_armour",
@@ -9027,6 +9571,7 @@
       "HY": 55,
       "tags": [
         "armour",
+        "crest",
         "default",
         "karui_basetype",
         "shield",
@@ -9038,9 +9583,9 @@
   "spears": {
     "akoyan spear": {
       "crit": 100,
-      "dps": 90,
-      "phys": 79,
-      "speed": 94,
+      "dps": 63,
+      "phys": 75,
+      "speed": 96,
       "tags": [
         "default",
         "karui_basetype",
@@ -9051,10 +9596,10 @@
       ]
     },
     "barbed spear": {
-      "crit": 85,
-      "dps": 44,
+      "crit": 80,
+      "dps": 33,
       "phys": 41,
-      "speed": 88,
+      "speed": 93,
       "tags": [
         "default",
         "one_hand_weapon",
@@ -9064,11 +9609,25 @@
         "weapon"
       ]
     },
+    "bladed spear": {
+      "crit": 66,
+      "dps": 54,
+      "phys": 67,
+      "speed": 93,
+      "tags": [
+        "default",
+        "one_hand_weapon",
+        "onehand",
+        "oriath_basetype",
+        "spear",
+        "weapon"
+      ]
+    },
     "branched spear": {
-      "crit": 71,
-      "dps": 72,
+      "crit": 66,
+      "dps": 54,
       "phys": 65,
-      "speed": 91,
+      "speed": 96,
       "tags": [
         "default",
         "one_hand_weapon",
@@ -9078,10 +9637,10 @@
       ]
     },
     "broad spear": {
-      "crit": 71,
-      "dps": 56,
+      "crit": 66,
+      "dps": 43,
       "phys": 57,
-      "speed": 82,
+      "speed": 87,
       "tags": [
         "default",
         "one_hand_weapon",
@@ -9092,10 +9651,10 @@
       ]
     },
     "coursing spear": {
-      "crit": 71,
-      "dps": 65,
+      "crit": 66,
+      "dps": 49,
       "phys": 59,
-      "speed": 91,
+      "speed": 96,
       "tags": [
         "default",
         "one_hand_weapon",
@@ -9105,10 +9664,10 @@
       ]
     },
     "crossblade spear": {
-      "crit": 71,
-      "dps": 62,
-      "phys": 55,
-      "speed": 94,
+      "crit": 66,
+      "dps": 47,
+      "phys": 56,
+      "speed": 96,
       "tags": [
         "default",
         "karui_basetype",
@@ -9119,12 +9678,13 @@
       ]
     },
     "flying spear": {
-      "crit": 71,
-      "dps": 100,
-      "phys": 87,
-      "speed": 94,
+      "crit": 66,
+      "dps": 75,
+      "phys": 90,
+      "speed": 96,
       "tags": [
         "default",
+        "maraketh_basetype",
         "one_hand_weapon",
         "onehand",
         "spear",
@@ -9132,10 +9692,10 @@
       ]
     },
     "forked spear": {
-      "crit": 71,
-      "dps": 40,
-      "phys": 36,
-      "speed": 91,
+      "crit": 66,
+      "dps": 27,
+      "phys": 33,
+      "speed": 96,
       "tags": [
         "default",
         "maraketh_basetype",
@@ -9146,23 +9706,24 @@
       ]
     },
     "grand spear": {
-      "crit": 71,
-      "dps": 99,
+      "crit": 66,
+      "dps": 75,
       "phys": 100,
-      "speed": 82,
+      "speed": 87,
       "tags": [
         "default",
         "one_hand_weapon",
         "onehand",
         "spear",
+        "vaal_basetype",
         "weapon"
       ]
     },
     "guardian spear": {
-      "crit": 71,
-      "dps": 92,
+      "crit": 66,
+      "dps": 69,
       "phys": 83,
-      "speed": 91,
+      "speed": 96,
       "tags": [
         "default",
         "karui_basetype",
@@ -9173,10 +9734,10 @@
       ]
     },
     "hardwood spear": {
-      "crit": 71,
-      "dps": 11,
+      "crit": 66,
+      "dps": 8,
       "phys": 10,
-      "speed": 94,
+      "speed": 100,
       "tags": [
         "default",
         "ezomyte_basetype",
@@ -9187,23 +9748,24 @@
       ]
     },
     "helix spear": {
-      "crit": 71,
-      "dps": 85,
-      "phys": 75,
-      "speed": 94,
+      "crit": 66,
+      "dps": 60,
+      "phys": 77,
+      "speed": 90,
       "tags": [
         "default",
         "one_hand_weapon",
         "onehand",
         "spear",
+        "thebeast_basetype",
         "weapon"
       ]
     },
     "hunting spear": {
-      "crit": 71,
-      "dps": 21,
+      "crit": 66,
+      "dps": 16,
       "phys": 19,
-      "speed": 91,
+      "speed": 96,
       "tags": [
         "default",
         "ezomyte_basetype",
@@ -9214,10 +9776,10 @@
       ]
     },
     "ironhead spear": {
-      "crit": 71,
-      "dps": 17,
+      "crit": 66,
+      "dps": 12,
       "phys": 15,
-      "speed": 94,
+      "speed": 100,
       "tags": [
         "default",
         "ezomyte_basetype",
@@ -9228,10 +9790,10 @@
       ]
     },
     "jagged spear": {
-      "crit": 85,
-      "dps": 71,
+      "crit": 80,
+      "dps": 54,
       "phys": 67,
-      "speed": 88,
+      "speed": 93,
       "tags": [
         "default",
         "one_hand_weapon",
@@ -9241,10 +9803,10 @@
       ]
     },
     "massive spear": {
-      "crit": 71,
-      "dps": 81,
+      "crit": 66,
+      "dps": 61,
       "phys": 82,
-      "speed": 82,
+      "speed": 87,
       "tags": [
         "default",
         "one_hand_weapon",
@@ -9254,12 +9816,13 @@
       ]
     },
     "orichalcum spear": {
-      "crit": 71,
-      "dps": 87,
+      "crit": 66,
+      "dps": 66,
       "phys": 77,
-      "speed": 94,
+      "speed": 100,
       "tags": [
         "default",
+        "ezomyte_basetype",
         "one_hand_weapon",
         "onehand",
         "spear",
@@ -9267,12 +9830,13 @@
       ]
     },
     "pronged spear": {
-      "crit": 71,
-      "dps": 93,
-      "phys": 85,
-      "speed": 91,
+      "crit": 66,
+      "dps": 56,
+      "phys": 67,
+      "speed": 96,
       "tags": [
         "default",
+        "maraketh_basetype",
         "one_hand_weapon",
         "onehand",
         "spear",
@@ -9281,9 +9845,9 @@
     },
     "seaglass spear": {
       "crit": 100,
-      "dps": 66,
-      "phys": 58,
-      "speed": 94,
+      "dps": 44,
+      "phys": 53,
+      "speed": 96,
       "tags": [
         "default",
         "karui_basetype",
@@ -9294,9 +9858,9 @@
       ]
     },
     "soaring spear": {
-      "crit": 71,
-      "dps": 86,
-      "phys": 71,
+      "crit": 66,
+      "dps": 65,
+      "phys": 75,
       "speed": 100,
       "tags": [
         "default",
@@ -9308,25 +9872,27 @@
       ]
     },
     "spiked spear": {
-      "crit": 85,
-      "dps": 89,
-      "phys": 83,
-      "speed": 88,
+      "crit": 80,
+      "dps": 67,
+      "phys": 84,
+      "speed": 93,
       "tags": [
         "default",
         "one_hand_weapon",
         "onehand",
         "spear",
+        "vaal_basetype",
         "weapon"
       ]
     },
     "stalking spear": {
-      "crit": 71,
-      "dps": 99,
+      "crit": 66,
+      "dps": 75,
       "phys": 90,
-      "speed": 91,
+      "speed": 96,
       "tags": [
         "default",
+        "ezomyte_basetype",
         "one_hand_weapon",
         "onehand",
         "spear",
@@ -9334,10 +9900,10 @@
       ]
     },
     "steelhead spear": {
-      "crit": 71,
-      "dps": 62,
+      "crit": 66,
+      "dps": 47,
       "phys": 55,
-      "speed": 94,
+      "speed": 100,
       "tags": [
         "default",
         "one_hand_weapon",
@@ -9347,23 +9913,24 @@
       ]
     },
     "striking spear": {
-      "crit": 71,
-      "dps": 91,
-      "phys": 40,
-      "speed": 94,
+      "crit": 66,
+      "dps": 78,
+      "phys": 47,
+      "speed": 96,
       "tags": [
         "default",
         "one_hand_weapon",
         "onehand",
+        "oriath_basetype",
         "spear",
         "weapon"
       ]
     },
     "swift spear": {
-      "crit": 71,
-      "dps": 69,
-      "phys": 60,
-      "speed": 94,
+      "crit": 66,
+      "dps": 52,
+      "phys": 62,
+      "speed": 96,
       "tags": [
         "default",
         "one_hand_weapon",
@@ -9372,24 +9939,25 @@
         "weapon"
       ]
     },
-    "sword spear": {
-      "crit": 71,
-      "dps": 69,
-      "phys": 61,
-      "speed": 94,
+    "temple spear": {
+      "crit": 66,
+      "dps": 100,
+      "phys": 60,
+      "speed": 96,
       "tags": [
         "default",
         "one_hand_weapon",
         "onehand",
+        "oriath_basetype",
         "spear",
         "weapon"
       ]
     },
     "war spear": {
-      "crit": 71,
-      "dps": 34,
+      "crit": 66,
+      "dps": 25,
       "phys": 30,
-      "speed": 94,
+      "speed": 96,
       "tags": [
         "default",
         "maraketh_basetype",
@@ -9400,9 +9968,9 @@
       ]
     },
     "winged spear": {
-      "crit": 71,
-      "dps": 29,
-      "phys": 24,
+      "crit": 66,
+      "dps": 21,
+      "phys": 25,
       "speed": 100,
       "tags": [
         "default",
@@ -9418,6 +9986,7 @@
     "ashen staff": {
       "tags": [
         "default",
+        "fire_implicit_skill",
         "no_chaos_spell_mods",
         "no_cold_spell_mods",
         "no_lightning_spell_mods",
@@ -9440,8 +10009,21 @@
         "twohand"
       ]
     },
+    "druidic staff": {
+      "tags": [
+        "default",
+        "no_chaos_spell_mods",
+        "no_cold_spell_mods",
+        "no_fire_spell_mods",
+        "no_lightning_spell_mods",
+        "physical_implicit_skill",
+        "staff",
+        "twohand"
+      ]
+    },
     "gelid staff": {
       "tags": [
+        "cold_implicit_skill",
         "default",
         "no_chaos_spell_mods",
         "no_fire_spell_mods",
@@ -9453,6 +10035,7 @@
     },
     "icicle staff": {
       "tags": [
+        "cold_implicit_skill",
         "default",
         "no_chaos_spell_mods",
         "no_fire_spell_mods",
@@ -9465,6 +10048,7 @@
     "paralysing staff": {
       "tags": [
         "default",
+        "lightning_implicit_skill",
         "no_chaos_spell_mods",
         "no_cold_spell_mods",
         "no_fire_spell_mods",
@@ -9476,6 +10060,7 @@
     "pyrophyte staff": {
       "tags": [
         "default",
+        "fire_implicit_skill",
         "no_chaos_spell_mods",
         "no_cold_spell_mods",
         "no_lightning_spell_mods",
@@ -9498,12 +10083,14 @@
         "no_cold_spell_mods",
         "no_fire_spell_mods",
         "no_lightning_spell_mods",
+        "physical_implicit_skill",
         "staff",
         "twohand"
       ]
     },
     "rending staff": {
       "tags": [
+        "chaos_implicit_skill",
         "default",
         "no_cold_spell_mods",
         "no_fire_spell_mods",
@@ -9527,16 +10114,10 @@
         "twohand"
       ]
     },
-    "spriggan staff": {
-      "tags": [
-        "default",
-        "staff",
-        "twohand"
-      ]
-    },
     "voltaic staff": {
       "tags": [
         "default",
+        "lightning_implicit_skill",
         "no_chaos_spell_mods",
         "no_cold_spell_mods",
         "no_fire_spell_mods",
@@ -9549,9 +10130,9 @@
   "talismans": {
     "alpha talisman": {
       "crit": 81,
-      "dps": 72,
-      "phys": 62,
-      "speed": 89,
+      "dps": 71,
+      "phys": 77,
+      "speed": 96,
       "tags": [
         "default",
         "maraketh_basetype",
@@ -9563,9 +10144,9 @@
     },
     "ashbark talisman": {
       "crit": 72,
-      "dps": 93,
-      "phys": 61,
-      "speed": 82,
+      "dps": 86,
+      "phys": 68,
+      "speed": 92,
       "tags": [
         "default",
         "ezomyte_basetype",
@@ -9577,9 +10158,9 @@
     },
     "changeling talisman": {
       "crit": 72,
-      "dps": 10,
+      "dps": 8,
       "phys": 9,
-      "speed": 86,
+      "speed": 96,
       "tags": [
         "default",
         "ezomyte_basetype",
@@ -9591,9 +10172,9 @@
     },
     "cinderbark talisman": {
       "crit": 72,
-      "dps": 22,
-      "phys": 14,
-      "speed": 82,
+      "dps": 20,
+      "phys": 16,
+      "speed": 92,
       "tags": [
         "default",
         "ezomyte_basetype",
@@ -9605,12 +10186,13 @@
     },
     "condemned talisman": {
       "crit": 81,
-      "dps": 79,
-      "phys": 71,
-      "speed": 86,
+      "dps": 62,
+      "phys": 73,
+      "speed": 88,
       "tags": [
         "default",
         "talisman",
+        "thebeast_basetype",
         "two_hand_weapon",
         "twohand",
         "weapon"
@@ -9618,9 +10200,9 @@
     },
     "cruel talisman": {
       "crit": 72,
-      "dps": 72,
-      "phys": 65,
-      "speed": 86,
+      "dps": 69,
+      "phys": 81,
+      "speed": 88,
       "tags": [
         "default",
         "talisman",
@@ -9632,9 +10214,9 @@
     },
     "familial talisman": {
       "crit": 72,
-      "dps": 23,
-      "phys": 21,
-      "speed": 86,
+      "dps": 22,
+      "phys": 25,
+      "speed": 92,
       "tags": [
         "default",
         "maraketh_basetype",
@@ -9646,9 +10228,9 @@
     },
     "fang talisman": {
       "crit": 72,
-      "dps": 82,
-      "phys": 73,
-      "speed": 86,
+      "dps": 76,
+      "phys": 86,
+      "speed": 92,
       "tags": [
         "default",
         "maraketh_basetype",
@@ -9660,9 +10242,9 @@
     },
     "frenzied talisman": {
       "crit": 72,
-      "dps": 30,
-      "phys": 24,
-      "speed": 96,
+      "dps": 29,
+      "phys": 30,
+      "speed": 100,
       "tags": [
         "default",
         "maraketh_basetype",
@@ -9674,9 +10256,9 @@
     },
     "fungal talisman": {
       "crit": 72,
-      "dps": 77,
-      "phys": 62,
-      "speed": 96,
+      "dps": 78,
+      "phys": 81,
+      "speed": 100,
       "tags": [
         "default",
         "maraketh_basetype",
@@ -9688,9 +10270,9 @@
     },
     "fury talisman": {
       "crit": 72,
-      "dps": 61,
-      "phys": 55,
-      "speed": 86,
+      "dps": 58,
+      "phys": 65,
+      "speed": 92,
       "tags": [
         "default",
         "talisman",
@@ -9702,9 +10284,9 @@
     },
     "howling talisman": {
       "crit": 81,
-      "dps": 59,
-      "phys": 51,
-      "speed": 89,
+      "dps": 55,
+      "phys": 60,
+      "speed": 96,
       "tags": [
         "default",
         "maraketh_basetype",
@@ -9716,9 +10298,9 @@
     },
     "jade talisman": {
       "crit": 45,
-      "dps": 97,
+      "dps": 81,
       "phys": 100,
-      "speed": 75,
+      "speed": 84,
       "tags": [
         "default",
         "karui_basetype",
@@ -9730,9 +10312,9 @@
     },
     "lumbering talisman": {
       "crit": 45,
-      "dps": 69,
+      "dps": 57,
       "phys": 70,
-      "speed": 75,
+      "speed": 84,
       "tags": [
         "default",
         "karui_basetype",
@@ -9744,9 +10326,9 @@
     },
     "maji talisman": {
       "crit": 72,
-      "dps": 77,
-      "phys": 69,
-      "speed": 86,
+      "dps": 68,
+      "phys": 76,
+      "speed": 92,
       "tags": [
         "default",
         "talisman",
@@ -9758,9 +10340,9 @@
     },
     "nettle talisman": {
       "crit": 100,
-      "dps": 14,
-      "phys": 12,
-      "speed": 86,
+      "dps": 12,
+      "phys": 13,
+      "speed": 96,
       "tags": [
         "default",
         "ezomyte_basetype",
@@ -9772,9 +10354,9 @@
     },
     "primal talisman": {
       "crit": 81,
-      "dps": 35,
-      "phys": 30,
-      "speed": 89,
+      "dps": 32,
+      "phys": 35,
+      "speed": 96,
       "tags": [
         "default",
         "maraketh_basetype",
@@ -9786,9 +10368,9 @@
     },
     "rabid talisman": {
       "crit": 72,
-      "dps": 39,
-      "phys": 35,
-      "speed": 86,
+      "dps": 35,
+      "phys": 39,
+      "speed": 92,
       "tags": [
         "default",
         "talisman",
@@ -9800,11 +10382,12 @@
     },
     "roaring talisman": {
       "crit": 72,
-      "dps": 67,
-      "phys": 60,
-      "speed": 86,
+      "dps": 56,
+      "phys": 63,
+      "speed": 92,
       "tags": [
         "default",
+        "oriath_basetype",
         "talisman",
         "two_hand_weapon",
         "twohand",
@@ -9813,9 +10396,9 @@
     },
     "spiny talisman": {
       "crit": 100,
-      "dps": 70,
-      "phys": 63,
-      "speed": 86,
+      "dps": 65,
+      "phys": 70,
+      "speed": 96,
       "tags": [
         "default",
         "ezomyte_basetype",
@@ -9828,8 +10411,8 @@
     "thunder talisman": {
       "crit": 72,
       "dps": 100,
-      "phys": 60,
-      "speed": 89,
+      "phys": 79,
+      "speed": 92,
       "tags": [
         "default",
         "karui_basetype",
@@ -9841,9 +10424,9 @@
     },
     "vicious talisman": {
       "crit": 72,
-      "dps": 50,
-      "phys": 45,
-      "speed": 86,
+      "dps": 46,
+      "phys": 50,
+      "speed": 96,
       "tags": [
         "default",
         "talisman",
@@ -9855,9 +10438,9 @@
     },
     "voltfang talisman": {
       "crit": 72,
-      "dps": 69,
-      "phys": 42,
-      "speed": 89,
+      "dps": 63,
+      "phys": 50,
+      "speed": 92,
       "tags": [
         "default",
         "karui_basetype",
@@ -9869,9 +10452,9 @@
     },
     "wildwood talisman": {
       "crit": 72,
-      "dps": 78,
-      "phys": 71,
-      "speed": 86,
+      "dps": 73,
+      "phys": 79,
+      "speed": 96,
       "tags": [
         "default",
         "talisman",
@@ -9883,11 +10466,12 @@
     },
     "wingbeat talisman": {
       "crit": 63,
-      "dps": 65,
-      "phys": 50,
-      "speed": 100,
+      "dps": 57,
+      "phys": 62,
+      "speed": 96,
       "tags": [
         "default",
+        "oriath_basetype",
         "talisman",
         "two_hand_weapon",
         "twohand",
@@ -9957,96 +10541,335 @@
       ]
     }
   },
-  "traptools": {
-    "bladed trap": {
+  "traps": {
+    "amphora trap": {
+      "crit": 71,
+      "dps": 78,
+      "phys": 78,
+      "speed": 97,
       "tags": [
         "default",
+        "maraketh_basetype",
+        "ranged",
         "trap",
-        "twohand"
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
+      ]
+    },
+    "arsonist's trap": {
+      "crit": 71,
+      "dps": 100,
+      "phys": 68,
+      "speed": 91,
+      "tags": [
+        "default",
+        "maraketh_basetype",
+        "ranged",
+        "trap",
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
+      ]
+    },
+    "basket trap": {
+      "crit": 71,
+      "dps": 10,
+      "phys": 10,
+      "speed": 100,
+      "tags": [
+        "default",
+        "ezomyte_basetype",
+        "ranged",
+        "trap",
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
+      ]
+    },
+    "bladed trap": {
+      "crit": 100,
+      "dps": 34,
+      "phys": 34,
+      "speed": 97,
+      "tags": [
+        "default",
+        "maraketh_basetype",
+        "ranged",
+        "trap",
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
+      ]
+    },
+    "brazier trap": {
+      "crit": 71,
+      "dps": 36,
+      "phys": 25,
+      "speed": 91,
+      "tags": [
+        "default",
+        "maraketh_basetype",
+        "ranged",
+        "trap",
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
       ]
     },
     "clamping trap": {
+      "crit": 71,
+      "dps": 20,
+      "phys": 21,
+      "speed": 94,
       "tags": [
         "default",
+        "ezomyte_basetype",
+        "ranged",
         "trap",
-        "twohand"
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
       ]
     },
     "clay trap": {
+      "crit": 71,
+      "dps": 15,
+      "phys": 14,
+      "speed": 97,
       "tags": [
         "default",
+        "ezomyte_basetype",
+        "ranged",
         "trap",
-        "twohand"
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
       ]
     },
-    "coiled trap": {
+    "clockwork trap": {
+      "crit": 71,
+      "dps": 62,
+      "phys": 60,
+      "speed": 100,
       "tags": [
         "default",
+        "oriath_basetype",
+        "ranged",
         "trap",
-        "twohand"
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
       ]
     },
-    "dart trap": {
+    "conduit trap": {
+      "crit": 71,
+      "dps": 53,
+      "phys": 40,
+      "speed": 97,
       "tags": [
         "default",
+        "ranged",
         "trap",
-        "twohand"
+        "two_hand_weapon",
+        "twohand",
+        "vaal_basetype",
+        "weapon"
       ]
     },
-    "incense trap": {
+    "heavy trap": {
+      "crit": 71,
+      "dps": 86,
+      "phys": 100,
+      "speed": 83,
       "tags": [
         "default",
+        "karui_basetype",
+        "ranged",
         "trap",
-        "twohand"
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
       ]
     },
-    "intricate trap": {
+    "hook trap": {
+      "crit": 71,
+      "dps": 71,
+      "phys": 72,
+      "speed": 94,
       "tags": [
         "default",
+        "karui_basetype",
+        "ranged",
         "trap",
-        "twohand"
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
+      ]
+    },
+    "jaw trap": {
+      "crit": 71,
+      "dps": 74,
+      "phys": 76,
+      "speed": 94,
+      "tags": [
+        "default",
+        "ezomyte_basetype",
+        "ranged",
+        "trap",
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
       ]
     },
     "lead trap": {
+      "crit": 71,
+      "dps": 59,
+      "phys": 68,
+      "speed": 83,
       "tags": [
         "default",
+        "karui_basetype",
+        "ranged",
         "trap",
-        "twohand"
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
+      ]
+    },
+    "lethal trap": {
+      "crit": 100,
+      "dps": 70,
+      "phys": 70,
+      "speed": 97,
+      "tags": [
+        "default",
+        "maraketh_basetype",
+        "ranged",
+        "trap",
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
+      ]
+    },
+    "masterwork trap": {
+      "crit": 71,
+      "dps": 75,
+      "phys": 77,
+      "speed": 94,
+      "tags": [
+        "default",
+        "ranged",
+        "thebeast_basetype",
+        "trap",
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
+      ]
+    },
+    "mechanised trap": {
+      "crit": 71,
+      "dps": 79,
+      "phys": 78,
+      "speed": 97,
+      "tags": [
+        "default",
+        "oriath_basetype",
+        "ranged",
+        "trap",
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
       ]
     },
     "medallion trap": {
+      "crit": 85,
+      "dps": 59,
+      "phys": 61,
+      "speed": 94,
       "tags": [
         "default",
+        "oriath_basetype",
+        "ranged",
         "trap",
-        "twohand"
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
       ]
     },
     "refined trap": {
+      "crit": 71,
+      "dps": 63,
+      "phys": 64,
+      "speed": 94,
       "tags": [
         "default",
+        "ranged",
+        "thebeast_basetype",
         "trap",
-        "twohand"
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
       ]
     },
-    "shrapnel trap": {
+    "snare trap": {
+      "crit": 71,
+      "dps": 49,
+      "phys": 51,
+      "speed": 94,
       "tags": [
         "default",
+        "karui_basetype",
+        "ranged",
         "trap",
-        "twohand"
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
       ]
     },
     "spike trap": {
+      "crit": 71,
+      "dps": 42,
+      "phys": 43,
+      "speed": 94,
       "tags": [
         "default",
+        "ranged",
         "trap",
-        "twohand"
+        "two_hand_weapon",
+        "twohand",
+        "vaal_basetype",
+        "weapon"
       ]
     },
     "urn trap": {
+      "crit": 71,
+      "dps": 22,
+      "phys": 22,
+      "speed": 97,
       "tags": [
         "default",
+        "maraketh_basetype",
+        "ranged",
         "trap",
-        "twohand"
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
+      ]
+    },
+    "voltaic trap": {
+      "crit": 71,
+      "dps": 91,
+      "phys": 68,
+      "speed": 97,
+      "tags": [
+        "default",
+        "ranged",
+        "trap",
+        "two_hand_weapon",
+        "twohand",
+        "vaal_basetype",
+        "weapon"
       ]
     }
   },
@@ -10054,7 +10877,7 @@
     "arched greataxe": {
       "crit": 76,
       "dps": 34,
-      "phys": 35,
+      "phys": 37,
       "speed": 92,
       "tags": [
         "axe",
@@ -10067,12 +10890,13 @@
     },
     "ceremonial halberd": {
       "crit": 76,
-      "dps": 82,
-      "phys": 82,
+      "dps": 85,
+      "phys": 89,
       "speed": 96,
       "tags": [
         "axe",
         "default",
+        "oriath_basetype",
         "two_hand_weapon",
         "twohand",
         "weapon"
@@ -10080,8 +10904,8 @@
     },
     "elegant glaive": {
       "crit": 76,
-      "dps": 38,
-      "phys": 38,
+      "dps": 39,
+      "phys": 41,
       "speed": 96,
       "tags": [
         "axe",
@@ -10094,12 +10918,13 @@
     },
     "ember greataxe": {
       "crit": 76,
-      "dps": 99,
+      "dps": 100,
       "phys": 0,
       "speed": 96,
       "tags": [
         "axe",
         "default",
+        "karui_basetype",
         "two_hand_weapon",
         "twohand",
         "weapon"
@@ -10107,8 +10932,8 @@
     },
     "executioner greataxe": {
       "crit": 76,
-      "dps": 23,
-      "phys": 23,
+      "dps": 24,
+      "phys": 25,
       "speed": 96,
       "tags": [
         "axe",
@@ -10121,8 +10946,8 @@
     },
     "jagged greataxe": {
       "crit": 76,
-      "dps": 63,
-      "phys": 66,
+      "dps": 64,
+      "phys": 70,
       "speed": 92,
       "tags": [
         "axe",
@@ -10136,7 +10961,7 @@
     "light halberd": {
       "crit": 76,
       "dps": 17,
-      "phys": 16,
+      "phys": 17,
       "speed": 100,
       "tags": [
         "axe",
@@ -10149,12 +10974,13 @@
     },
     "monument greataxe": {
       "crit": 76,
-      "dps": 89,
-      "phys": 89,
+      "dps": 91,
+      "phys": 95,
       "speed": 96,
       "tags": [
         "axe",
         "default",
+        "oriath_basetype",
         "two_hand_weapon",
         "twohand",
         "weapon"
@@ -10162,12 +10988,13 @@
     },
     "reaver glaive": {
       "crit": 76,
-      "dps": 72,
-      "phys": 72,
+      "dps": 73,
+      "phys": 76,
       "speed": 96,
       "tags": [
         "axe",
         "default",
+        "karui_basetype",
         "two_hand_weapon",
         "twohand",
         "weapon"
@@ -10176,7 +11003,7 @@
     "rending halberd": {
       "crit": 100,
       "dps": 55,
-      "phys": 55,
+      "phys": 57,
       "speed": 96,
       "tags": [
         "axe",
@@ -10190,7 +11017,7 @@
     "savage greataxe": {
       "crit": 76,
       "dps": 43,
-      "phys": 43,
+      "phys": 45,
       "speed": 96,
       "tags": [
         "axe",
@@ -10204,7 +11031,7 @@
     "splitting greataxe": {
       "crit": 76,
       "dps": 13,
-      "phys": 13,
+      "phys": 14,
       "speed": 96,
       "tags": [
         "axe",
@@ -10217,12 +11044,13 @@
     },
     "vile greataxe": {
       "crit": 76,
-      "dps": 100,
+      "dps": 95,
       "phys": 100,
       "speed": 96,
       "tags": [
         "axe",
         "default",
+        "thebeast_basetype",
         "two_hand_weapon",
         "twohand",
         "weapon"
@@ -10232,9 +11060,9 @@
   "two hand maces": {
     "anvil maul": {
       "crit": 62,
-      "dps": 80,
+      "dps": 79,
       "phys": 78,
-      "speed": 87,
+      "speed": 91,
       "tags": [
         "default",
         "mace",
@@ -10245,9 +11073,9 @@
     },
     "blacksmith maul": {
       "crit": 62,
-      "dps": 60,
+      "dps": 59,
       "phys": 58,
-      "speed": 87,
+      "speed": 91,
       "tags": [
         "default",
         "mace",
@@ -10259,7 +11087,7 @@
     "crumbling maul": {
       "crit": 100,
       "dps": 48,
-      "phys": 45,
+      "phys": 48,
       "speed": 91,
       "tags": [
         "default",
@@ -10272,8 +11100,8 @@
     },
     "cultist greathammer": {
       "crit": 62,
-      "dps": 28,
-      "phys": 28,
+      "dps": 30,
+      "phys": 31,
       "speed": 87,
       "tags": [
         "default",
@@ -10287,7 +11115,7 @@
     "disintegrating maul": {
       "crit": 100,
       "dps": 72,
-      "phys": 67,
+      "phys": 71,
       "speed": 91,
       "tags": [
         "default",
@@ -10299,8 +11127,8 @@
     },
     "fanatic greathammer": {
       "crit": 62,
-      "dps": 81,
-      "phys": 79,
+      "dps": 80,
+      "phys": 83,
       "speed": 87,
       "tags": [
         "default",
@@ -10314,7 +11142,7 @@
       "crit": 62,
       "dps": 11,
       "phys": 10,
-      "speed": 91,
+      "speed": 100,
       "tags": [
         "default",
         "ezomyte_basetype",
@@ -10328,7 +11156,7 @@
       "crit": 62,
       "dps": 20,
       "phys": 20,
-      "speed": 87,
+      "speed": 91,
       "tags": [
         "default",
         "ezomyte_basetype",
@@ -10340,12 +11168,13 @@
     },
     "giant maul": {
       "crit": 62,
-      "dps": 85,
-      "phys": 79,
-      "speed": 91,
+      "dps": 92,
+      "phys": 100,
+      "speed": 83,
       "tags": [
         "default",
         "mace",
+        "thebeast_basetype",
         "two_hand_weapon",
         "twohand",
         "weapon"
@@ -10353,12 +11182,13 @@
     },
     "greatmace": {
       "crit": 62,
-      "dps": 70,
-      "phys": 65,
+      "dps": 73,
+      "phys": 71,
       "speed": 91,
       "tags": [
         "default",
         "mace",
+        "oriath_basetype",
         "two_hand_weapon",
         "twohand",
         "weapon"
@@ -10367,7 +11197,7 @@
     "heavy greathammer": {
       "crit": 62,
       "dps": 78,
-      "phys": 73,
+      "phys": 77,
       "speed": 91,
       "tags": [
         "default",
@@ -10379,9 +11209,9 @@
     },
     "ironwood greathammer": {
       "crit": 62,
-      "dps": 97,
-      "phys": 100,
-      "speed": 83,
+      "dps": 96,
+      "phys": 99,
+      "speed": 87,
       "tags": [
         "default",
         "mace",
@@ -10393,7 +11223,7 @@
     "leaden greathammer": {
       "crit": 62,
       "dps": 48,
-      "phys": 45,
+      "phys": 48,
       "speed": 91,
       "tags": [
         "default",
@@ -10407,7 +11237,7 @@
     "massive greathammer": {
       "crit": 62,
       "dps": 100,
-      "phys": 93,
+      "phys": 98,
       "speed": 91,
       "tags": [
         "default",
@@ -10421,7 +11251,7 @@
       "crit": 62,
       "dps": 14,
       "phys": 15,
-      "speed": 83,
+      "speed": 87,
       "tags": [
         "default",
         "ezomyte_basetype",
@@ -10434,7 +11264,7 @@
     "pointed maul": {
       "crit": 81,
       "dps": 60,
-      "phys": 56,
+      "phys": 59,
       "speed": 91,
       "tags": [
         "default",
@@ -10446,13 +11276,14 @@
       ]
     },
     "precise greathammer": {
-      "crit": 62,
-      "dps": 73,
-      "phys": 68,
-      "speed": 91,
+      "crit": 100,
+      "dps": 71,
+      "phys": 67,
+      "speed": 95,
       "tags": [
         "default",
         "mace",
+        "oriath_basetype",
         "two_hand_weapon",
         "twohand",
         "weapon"
@@ -10461,7 +11292,7 @@
     "ruination maul": {
       "crit": 100,
       "dps": 82,
-      "phys": 76,
+      "phys": 81,
       "speed": 91,
       "tags": [
         "default",
@@ -10473,8 +11304,8 @@
     },
     "sacred maul": {
       "crit": 62,
-      "dps": 91,
-      "phys": 77,
+      "dps": 90,
+      "phys": 81,
       "speed": 100,
       "tags": [
         "default",
@@ -10487,7 +11318,7 @@
     "snakewood greathammer": {
       "crit": 62,
       "dps": 60,
-      "phys": 58,
+      "phys": 62,
       "speed": 87,
       "tags": [
         "default",
@@ -10500,7 +11331,7 @@
     "solemn maul": {
       "crit": 62,
       "dps": 70,
-      "phys": 60,
+      "phys": 63,
       "speed": 100,
       "tags": [
         "default",
@@ -10514,7 +11345,7 @@
       "crit": 62,
       "dps": 28,
       "phys": 26,
-      "speed": 91,
+      "speed": 95,
       "tags": [
         "default",
         "mace",
@@ -10526,8 +11357,8 @@
     },
     "tawhoan greatclub": {
       "crit": 62,
-      "dps": 95,
-      "phys": 88,
+      "dps": 94,
+      "phys": 93,
       "speed": 91,
       "tags": [
         "default",
@@ -10541,7 +11372,7 @@
     "temple maul": {
       "crit": 62,
       "dps": 41,
-      "phys": 35,
+      "phys": 37,
       "speed": 100,
       "tags": [
         "default",
@@ -10555,7 +11386,7 @@
     "totemic greatclub": {
       "crit": 62,
       "dps": 65,
-      "phys": 60,
+      "phys": 64,
       "speed": 91,
       "tags": [
         "default",
@@ -10569,7 +11400,7 @@
     "zealot greathammer": {
       "crit": 62,
       "dps": 56,
-      "phys": 54,
+      "phys": 58,
       "speed": 87,
       "tags": [
         "default",
@@ -10581,23 +11412,24 @@
     }
   },
   "two hand swords": {
-    "ancient greatblade": {
-      "crit": 100,
-      "dps": 79,
-      "phys": 82,
-      "speed": 92,
+    "ancestral sword": {
+      "crit": 62,
+      "dps": 77,
+      "phys": 62,
+      "speed": 96,
       "tags": [
         "default",
+        "karui_basetype",
         "sword",
         "two_hand_weapon",
         "twohand",
         "weapon"
       ]
     },
-    "arced longsword": {
-      "crit": 100,
-      "dps": 48,
-      "phys": 46,
+    "arced blade": {
+      "crit": 62,
+      "dps": 40,
+      "phys": 31,
       "speed": 100,
       "tags": [
         "default",
@@ -10608,10 +11440,37 @@
         "weapon"
       ]
     },
-    "blessed claymore": {
-      "crit": 100,
-      "dps": 26,
-      "phys": 26,
+    "arming longsword": {
+      "crit": 62,
+      "dps": 62,
+      "phys": 52,
+      "speed": 92,
+      "tags": [
+        "default",
+        "karui_basetype",
+        "sword",
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
+      ]
+    },
+    "balanced longsword": {
+      "crit": 62,
+      "dps": 95,
+      "phys": 79,
+      "speed": 92,
+      "tags": [
+        "default",
+        "sword",
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
+      ]
+    },
+    "bastard sword": {
+      "crit": 62,
+      "dps": 15,
+      "phys": 12,
       "speed": 96,
       "tags": [
         "default",
@@ -10622,14 +11481,28 @@
         "weapon"
       ]
     },
-    "broad greatsword": {
-      "crit": 100,
-      "dps": 33,
-      "phys": 35,
+    "chieftain sword": {
+      "crit": 62,
+      "dps": 51,
+      "phys": 40,
+      "speed": 96,
+      "tags": [
+        "default",
+        "karui_basetype",
+        "sword",
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
+      ]
+    },
+    "claymore": {
+      "crit": 62,
+      "dps": 69,
+      "phys": 58,
       "speed": 92,
       "tags": [
         "default",
-        "maraketh_basetype",
+        "karui_basetype",
         "sword",
         "two_hand_weapon",
         "twohand",
@@ -10637,36 +11510,9 @@
       ]
     },
     "corroded longsword": {
-      "crit": 100,
-      "dps": 13,
-      "phys": 13,
-      "speed": 96,
-      "tags": [
-        "default",
-        "ezomyte_basetype",
-        "sword",
-        "two_hand_weapon",
-        "twohand",
-        "weapon"
-      ]
-    },
-    "flanged greatblade": {
-      "crit": 100,
-      "dps": 82,
-      "phys": 82,
-      "speed": 96,
-      "tags": [
-        "default",
-        "sword",
-        "two_hand_weapon",
-        "twohand",
-        "weapon"
-      ]
-    },
-    "iron greatsword": {
-      "crit": 100,
-      "dps": 19,
-      "phys": 18,
+      "crit": 62,
+      "dps": 11,
+      "phys": 8,
       "speed": 100,
       "tags": [
         "default",
@@ -10677,10 +11523,24 @@
         "weapon"
       ]
     },
-    "keen greatsword": {
+    "dread longsword": {
+      "crit": 62,
+      "dps": 73,
+      "phys": 61,
+      "speed": 92,
+      "tags": [
+        "default",
+        "sword",
+        "thebeast_basetype",
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
+      ]
+    },
+    "flamberge": {
       "crit": 100,
-      "dps": 72,
-      "phys": 72,
+      "dps": 80,
+      "phys": 64,
       "speed": 96,
       "tags": [
         "default",
@@ -10690,24 +11550,10 @@
         "weapon"
       ]
     },
-    "keyblade": {
-      "crit": 100,
-      "dps": 0,
-      "phys": 1,
-      "speed": 88,
-      "tags": [
-        "default",
-        "not_for_sale",
-        "sword",
-        "two_hand_weapon",
-        "twohand",
-        "weapon"
-      ]
-    },
-    "obsidian greatsword": {
-      "crit": 100,
-      "dps": 61,
-      "phys": 63,
+    "flourished longsword": {
+      "crit": 62,
+      "dps": 46,
+      "phys": 38,
       "speed": 92,
       "tags": [
         "default",
@@ -10718,10 +11564,64 @@
         "weapon"
       ]
     },
-    "regalia longsword": {
-      "crit": 100,
-      "dps": 83,
-      "phys": 80,
+    "greatsword": {
+      "crit": 93,
+      "dps": 100,
+      "phys": 100,
+      "speed": 76,
+      "tags": [
+        "default",
+        "sword",
+        "thebeast_basetype",
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
+      ]
+    },
+    "holy longsword": {
+      "crit": 62,
+      "dps": 96,
+      "phys": 77,
+      "speed": 96,
+      "tags": [
+        "default",
+        "oriath_basetype",
+        "sword",
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
+      ]
+    },
+    "hungering longsword": {
+      "crit": 62,
+      "dps": 78,
+      "phys": 63,
+      "speed": 96,
+      "tags": [
+        "default",
+        "sword",
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
+      ]
+    },
+    "khanda": {
+      "crit": 62,
+      "dps": 90,
+      "phys": 75,
+      "speed": 92,
+      "tags": [
+        "default",
+        "sword",
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
+      ]
+    },
+    "lithe blade": {
+      "crit": 62,
+      "dps": 87,
+      "phys": 67,
       "speed": 100,
       "tags": [
         "default",
@@ -10731,10 +11631,51 @@
         "weapon"
       ]
     },
-    "rippled greatsword": {
+    "montante": {
+      "crit": 81,
+      "dps": 70,
+      "phys": 61,
+      "speed": 88,
+      "tags": [
+        "default",
+        "sword",
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
+      ]
+    },
+    "ornate longsword": {
+      "crit": 62,
+      "dps": 90,
+      "phys": 72,
+      "speed": 96,
+      "tags": [
+        "default",
+        "oriath_basetype",
+        "sword",
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
+      ]
+    },
+    "regalia longsword": {
+      "crit": 62,
+      "dps": 77,
+      "phys": 61,
+      "speed": 96,
+      "tags": [
+        "default",
+        "oriath_basetype",
+        "sword",
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
+      ]
+    },
+    "rippled longsword": {
       "crit": 100,
-      "dps": 41,
-      "phys": 41,
+      "dps": 25,
+      "phys": 20,
       "speed": 96,
       "tags": [
         "default",
@@ -10745,11 +11686,25 @@
         "weapon"
       ]
     },
-    "stone greatsword": {
-      "crit": 100,
-      "dps": 56,
-      "phys": 56,
-      "speed": 96,
+    "ritual sword": {
+      "crit": 62,
+      "dps": 33,
+      "phys": 27,
+      "speed": 92,
+      "tags": [
+        "default",
+        "maraketh_basetype",
+        "sword",
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
+      ]
+    },
+    "saw blade": {
+      "crit": 62,
+      "dps": 51,
+      "phys": 45,
+      "speed": 88,
       "tags": [
         "default",
         "sword",
@@ -10759,13 +11714,42 @@
         "weapon"
       ]
     },
-    "ultra greatsword": {
-      "crit": 100,
-      "dps": 100,
-      "phys": 100,
+    "twilight longsword": {
+      "crit": 62,
+      "dps": 68,
+      "phys": 54,
       "speed": 96,
       "tags": [
         "default",
+        "oriath_basetype",
+        "sword",
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
+      ]
+    },
+    "tyrant blade": {
+      "crit": 62,
+      "dps": 90,
+      "phys": 75,
+      "speed": 92,
+      "tags": [
+        "default",
+        "sword",
+        "thebeast_basetype",
+        "two_hand_weapon",
+        "twohand",
+        "weapon"
+      ]
+    },
+    "vampiric longsword": {
+      "crit": 62,
+      "dps": 18,
+      "phys": 14,
+      "speed": 96,
+      "tags": [
+        "default",
+        "ezomyte_basetype",
         "sword",
         "two_hand_weapon",
         "twohand",
@@ -10796,6 +11780,7 @@
         "no_fire_spell_mods",
         "no_lightning_spell_mods",
         "onehand",
+        "physical_implicit_skill",
         "wand"
       ]
     },
@@ -10815,6 +11800,7 @@
     },
     "frigid wand": {
       "tags": [
+        "cold_implicit_skill",
         "default",
         "no_chaos_spell_mods",
         "no_fire_spell_mods",
@@ -10827,6 +11813,7 @@
     "galvanic wand": {
       "tags": [
         "default",
+        "lightning_implicit_skill",
         "no_chaos_spell_mods",
         "no_cold_spell_mods",
         "no_fire_spell_mods",
@@ -10843,14 +11830,28 @@
         "no_fire_spell_mods",
         "no_lightning_spell_mods",
         "onehand",
+        "physical_implicit_skill",
         "wand"
       ]
     },
     "primordial wand": {
       "tags": [
+        "chaos_implicit_skill",
         "default",
         "no_cold_spell_mods",
         "no_fire_spell_mods",
+        "no_lightning_spell_mods",
+        "no_physical_spell_mods",
+        "onehand",
+        "wand"
+      ]
+    },
+    "searing wand": {
+      "tags": [
+        "default",
+        "fire_implicit_skill",
+        "no_chaos_spell_mods",
+        "no_cold_spell_mods",
         "no_lightning_spell_mods",
         "no_physical_spell_mods",
         "onehand",
@@ -10874,6 +11875,7 @@
     "volatile wand": {
       "tags": [
         "default",
+        "fire_implicit_skill",
         "no_chaos_spell_mods",
         "no_cold_spell_mods",
         "no_lightning_spell_mods",
@@ -10884,6 +11886,7 @@
     },
     "withered wand": {
       "tags": [
+        "chaos_implicit_skill",
         "default",
         "no_cold_spell_mods",
         "no_fire_spell_mods",
