@@ -48,7 +48,7 @@
       "id": "g1_8",
       "lvl": 9,
       "name": "mausoleum of praetor",
-      "recommendation": "7 | 7"
+      "recommendation": "7 | 7.5"
     },
     {
       "id": "g1_9",
@@ -64,7 +64,7 @@
       "id": "g1_11",
       "lvl": 10,
       "name": "hunting grounds",
-      "recommendation": "7 | 8"
+      "recommendation": "7.5 | 8.5"
     },
     {
       "id": "g1_12",
@@ -76,7 +76,7 @@
       "id": "g1_13_1",
       "lvl": 12,
       "name": "ogham farmlands",
-      "recommendation": "8 | 9"
+      "recommendation": "8.5 | 9"
     },
     {
       "id": "g1_13_2",
@@ -87,7 +87,7 @@
     {
       "id": "g1_14",
       "lvl": 14,
-      "name": "manor ramparts",
+      "name": "manor ramp.",
       "recommendation": "11 | 12"
     },
     {
@@ -121,7 +121,7 @@
     {
       "id": "g2_3",
       "lvl": 20,
-      "name": "halani gates",
+      "name": "halani...",
       "recommendation": "17 | 18"
     },
     {
@@ -255,7 +255,7 @@
     {
       "id": "g3_6_1",
       "lvl": 37,
-      "name": "jiquani's machinarium",
+      "name": "jiquani's machin.",
       "recommendation": "32 | 32"
     },
     {
@@ -336,43 +336,43 @@
       "id": "g4_1_2",
       "lvl": 47,
       "name": "volcanic warrens",
-      "recommendation": "41 | 41"
+      "recommendation": "41 | 41.5"
     },
     {
       "id": "g4_2_1",
       "lvl": 47,
       "name": "kedge bay",
-      "recommendation": "41 | 42"
+      "recommendation": "41.5 | 42"
     },
     {
       "id": "g4_2_2",
       "lvl": 48,
       "name": "journey's end",
-      "recommendation": "42 | 42"
+      "recommendation": "42 | 42.5"
     },
     {
       "id": "g4_3_1",
       "lvl": 48,
       "name": "whakapanu island",
-      "recommendation": "42 | 43"
+      "recommendation": "42.5 | 43"
     },
     {
       "id": "g4_3_2",
       "lvl": 49,
       "name": "singing caverns",
-      "recommendation": "43 | 43"
+      "recommendation": "43 | 43.5"
     },
     {
       "id": "g4_4_1",
       "lvl": 51,
       "name": "eye of hinekora",
-      "recommendation": "45 | 46"
+      "recommendation": "45.5 | 46"
     },
     {
       "id": "g4_4_2",
       "lvl": 52,
       "name": "halls of the dead",
-      "recommendation": "46 | 46"
+      "recommendation": "46 | 46.5"
     },
     {
       "id": "g4_4_3",
@@ -382,19 +382,19 @@
       "id": "g4_5_1",
       "lvl": 49,
       "name": "abandoned prison",
-      "recommendation": "43 | 44"
+      "recommendation": "43.5 | 44"
     },
     {
       "id": "g4_5_2",
       "lvl": 50,
-      "name": "solitary confinement",
+      "name": "sol. confinement",
       "recommendation": "44 | 44"
     },
     {
       "id": "g4_7",
       "lvl": 50,
       "name": "shrike island",
-      "recommendation": "44 | 45"
+      "recommendation": "44 | 45.5"
     },
     {
       "id": "g4_8a",
@@ -404,7 +404,7 @@
       "id": "g4_8b",
       "lvl": 52,
       "name": "arastas (hostile)",
-      "recommendation": "46 | 47"
+      "recommendation": "46.5 | 47"
     },
     {
       "id": "g4_10",
@@ -420,16 +420,17 @@
       "id": "g4_11_1b",
       "lvl": 53,
       "name": "ngakanu (hostile)",
-      "recommendation": "47 | 48"
+      "recommendation": "47 | 47.5"
     },
     {
       "id": "g4_11_2",
       "lvl": 53,
       "name": "heart of the tribe",
-      "recommendation": "48 | 48"
+      "recommendation": "47.5 | 48"
     },
     {
       "id": "g4_13",
+      "lvl": 53,
       "name": "plunder's point"
     }
   ],
