@@ -3234,7 +3234,7 @@ Leveltracker_Progress(mode := 0) ;advances the guide and redraws the overlay
 	GUI_back := "leveltracker_controls1" toggle
 	If settings.leveltracker.slop && (width - settings.leveltracker.fWidth <= 3*wButtons + 2*wExp - 4)
 	{
-		width := Round(1.1*(3*wButtons + 2*wExp - 4)), wExp2 := wExp
+		width := 3*wButtons + 2*wExp - 4 + 2*Round(1.5*settings.leveltracker.radius), wExp2 := wExp
 		While Mod(width, 2)
 			width += 1
 	}
