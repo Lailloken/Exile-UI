@@ -1175,16 +1175,10 @@
   ],
   "expedition": [
     [
-      184,
-      239,
+      230,
+      240,
       "expedition logbook",
       "expedition-logbook"
-    ],
-    [
-      0,
-      0,
-      "aldur's saga",
-      "aldurs-saga"
     ],
     [
       0,
@@ -1393,6 +1387,12 @@
       "origin-spark"
     ],
     [
+      660,
+      0,
+      "shattered triskelion",
+      "shattered-triskelion"
+    ],
+    [
       158,
       592,
       "breachlord sac",
@@ -1403,6 +1403,12 @@
       0,
       "origin cradle",
       "origin-cradle"
+    ],
+    [
+      660,
+      0,
+      "the triskelion reforged",
+      "the-triskelion-reforged"
     ],
     [
       76,
@@ -1987,24 +1993,6 @@
     [
       49,
       448,
-      "lesser vision rune",
-      "lesser-vision-rune"
-    ],
-    [
-      0,
-      0,
-      "vision rune",
-      "vision-rune"
-    ],
-    [
-      0,
-      0,
-      "greater vision rune",
-      "greater-vision-rune"
-    ],
-    [
-      328,
-      0,
       "lesser rebirth rune",
       "lesser-rebirth-rune"
     ],
@@ -2021,7 +2009,7 @@
       "greater-rebirth-rune"
     ],
     [
-      607,
+      328,
       0,
       "lesser inspiration rune",
       "lesser-inspiration-rune"
@@ -2037,6 +2025,24 @@
       0,
       "greater inspiration rune",
       "greater-inspiration-rune"
+    ],
+    [
+      607,
+      0,
+      "lesser stone rune",
+      "lesser-stone-rune"
+    ],
+    [
+      0,
+      0,
+      "stone rune",
+      "stone-rune"
+    ],
+    [
+      0,
+      0,
+      "greater stone rune",
+      "greater-stone-rune"
     ],
     [
       49,
@@ -2093,26 +2099,8 @@
       "greater-resolve-rune"
     ],
     [
-      49,
+      188,
       628,
-      "lesser stone rune",
-      "lesser-stone-rune"
-    ],
-    [
-      0,
-      0,
-      "stone rune",
-      "stone-rune"
-    ],
-    [
-      0,
-      0,
-      "greater stone rune",
-      "greater-stone-rune"
-    ],
-    [
-      328,
-      0,
       "lesser ward rune",
       "lesser-ward-rune"
     ],
@@ -2129,7 +2117,7 @@
       "greater-ward-rune"
     ],
     [
-      607,
+      467,
       0,
       "lesser charging rune",
       "lesser-charging-rune"
@@ -2319,7 +2307,7 @@
       "tab_idols"
     ],
     [
-      184,
+      49,
       268,
       "warding rune of reinforcement",
       "warding-rune-of-reinforcement"
@@ -2339,24 +2327,6 @@
     [
       0,
       0,
-      "warding rune of desperation",
-      "warding-rune-of-desperation"
-    ],
-    [
-      0,
-      0,
-      "warding rune of courage",
-      "warding-rune-of-courage"
-    ],
-    [
-      0,
-      0,
-      "warding rune of nourishment",
-      "warding-rune-of-nourishment"
-    ],
-    [
-      184,
-      359,
       "warding rune of symbiosis",
       "warding-rune-of-symbiosis"
     ],
@@ -2371,6 +2341,42 @@
       0,
       "warding rune of glancing",
       "warding-rune-of-glancing"
+    ],
+    [
+      0,
+      0,
+      "warding rune of armature",
+      "warding-rune-of-armature"
+    ],
+    [
+      0,
+      0,
+      "warding rune of obsession",
+      "warding-rune-of-obsession"
+    ],
+    [
+      0,
+      0,
+      "warding rune of equinox",
+      "warding-rune-of-equinox"
+    ],
+    [
+      49,
+      358,
+      "warding rune of desperation",
+      "warding-rune-of-desperation"
+    ],
+    [
+      0,
+      0,
+      "warding rune of courage",
+      "warding-rune-of-courage"
+    ],
+    [
+      0,
+      0,
+      "warding rune of nourishment",
+      "warding-rune-of-nourishment"
     ],
     [
       0,
@@ -2391,25 +2397,7 @@
       "warding-rune-of-salvaging"
     ],
     [
-      229,
-      448,
-      "warding rune of armature",
-      "warding-rune-of-armature"
-    ],
-    [
-      0,
-      0,
-      "warding rune of obsession",
-      "warding-rune-of-obsession"
-    ],
-    [
-      0,
-      0,
-      "warding rune of equinox",
-      "warding-rune-of-equinox"
-    ],
-    [
-      0,
+      634,
       0,
       "warding rune of bodyguards",
       "warding-rune-of-bodyguards"
@@ -2422,7 +2410,7 @@
     ],
     [
       49,
-      547,
+      457,
       "ancient rune of splinters",
       "ancient-rune-of-splinters"
     ],
@@ -2476,7 +2464,7 @@
     ],
     [
       49,
-      637,
+      547,
       "ancient rune of the horde",
       "ancient-rune-of-the-horde"
     ],
@@ -2499,14 +2487,32 @@
       "ancient-rune-of-retaliation"
     ],
     [
+      0,
+      0,
+      "ancient rune of extraction",
+      "ancient-rune-of-extraction"
+    ],
+    [
+      0,
+      0,
+      "ancient rune of blades",
+      "ancient-rune-of-blades"
+    ],
+    [
+      0,
+      0,
+      "ancient rune of mechanism",
+      "ancient-rune-of-mechanism"
+    ],
+    [
       499,
       0,
       "rune of vitality",
       "rune-of-vitality"
     ],
     [
-      499,
-      0,
+      49,
+      637,
       "rune of vitality",
       "rune-of-vitality"
     ],
@@ -2519,7 +2525,7 @@
     [
       0,
       0,
-      "rune of acrobatics",
+      "rune of liberation",
       "rune-of-acrobatics"
     ],
     [
@@ -2529,8 +2535,8 @@
       "rune-of-culmination"
     ],
     [
-      49,
-      727,
+      0,
+      0,
       "rune of renown",
       "rune-of-renown"
     ],
@@ -2559,8 +2565,8 @@
       "rune-of-the-blossom"
     ],
     [
-      0,
-      0,
+      49,
+      727,
       "rune of consistency",
       "rune-of-consistency"
     ],
@@ -2743,7 +2749,7 @@
       "soul-core-of-tzamoto"
     ],
     [
-      139,
+      94,
       372,
       "soul core of xopec",
       "soul-core-of-xopec"
@@ -2783,6 +2789,12 @@
       0,
       "soul core of azcapa",
       "soul-core-of-azcapa"
+    ],
+    [
+      0,
+      0,
+      "soul core of vizoma",
+      "soul-core-of-vizoma"
     ],
     [
       94,

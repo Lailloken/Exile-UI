@@ -409,7 +409,7 @@ Stash_PriceFetch(tab)
 
 	If !types
 		If vars.poe_version
-			types := {"abyss": ["Fragments", "Abyss", "Ritual"], "breach": ["Catalysts", "Fragments"], "currency": ["Currency"], "delirium": ["Delirium", "Fragments", "Ritual"], "essences": ["Essences"], "expedition": ["Expedition", "Verisium"], "fragments": ["Fragments", "Breach", "Ritual"], "idols": ["Idols"]
+			types := {"abyss": ["Fragments", "Abyss", "Ritual"], "breach": ["Catalysts", "Fragments"], "currency": ["Currency"], "delirium": ["Delirium", "Fragments", "Ritual"], "essences": ["Essences"], "expedition": ["Expedition", "Verisium", "Ritual"], "fragments": ["Fragments", "Breach", "Ritual"], "idols": ["Idols"]
 			, "ritual": ["Ritual"], "runes": ["Runes"], "soulcores": ["SoulCores"], "verisium": ["Verisium"], "uncutgems": ["UncutGems"]}
 		Else types :=  {"fragments": ["Fragment"], "currency": ["Currency", "Astrolabe", "EnshroudingCrystal", "Fragment", "AllflameEmber"], "divcards": ["DivinationCard"]
 			, "delve": ["Fossil", "Resonator"], "essences": ["Essence"], "blight": ["Oil"], "delirium": ["DeliriumOrb"]}
