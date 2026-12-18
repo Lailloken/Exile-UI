@@ -208,7 +208,11 @@ Economy_Update(type := "currency", minutes := 60)
 			vars.economy[type] := {"timestamp": A_NowUTC}, ini := IniBatchRead("data\global\[stash-ninja] prices" vars.poe_version ".ini", type)
 			For key, val in ini[type]
 				If !InStr(key, "_trend")
-					vars.economy[type][key] := StrSplit(val, ",", " ")[(vars.poe_version ? 2 : 1)]
+				{
+					ninja_prices := StrSplit(val, ",", " "), vars.economy[type][key] := ninja_prices[(vars.poe_version ? 2 : 1)]
+					If vars.poe_version && (type = "currency")
+						vars.economy.currency[key "_alt"] := ninja_prices.1
+				}
 			If (type = "currency")
 			{
 				If vars.poe_version

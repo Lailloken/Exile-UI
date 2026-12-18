@@ -761,15 +761,14 @@ AsyncTradeReprice(mode := "", tooltip := "")
 {
 	local
 	global vars, settings
-	static toggle := 0, existing_item_prev, price_prev
+	static toggle := 0, existing_item_prev, price_prev, alt_currency
+
+	If !alt_currency
+		alt_currency := (vars.poe_version ? ["", "chaos", "exalted"] : ["", "chaos"])
 
 	If InStr(tooltip, "tooltip_")
 		tooltip := SubStr(tooltip, InStr(tooltip, "_") + 1)
-	Else
-	{
-		item := vars.omnikey.item, timestamp := A_NowUTC, check := LLK_HasVal(vars.hwnd.async_pricing, mode), control := SubStr(check, InStr(check, "_") + 1)
-		alt_currency := (vars.poe_version ? "exalted" : "chaos"), tooltip := ""
-	}
+	Else item := vars.omnikey.item, timestamp := A_NowUTC, check := LLK_HasVal(vars.hwnd.async_pricing, mode), control := SubStr(check, InStr(check, "_") + 1), tooltip := ""
 	league := settings.general.league.1 " " settings.general.league[(vars.poe_version ? 3 : 4)]
 
 	If InStr(check, "setprice")
@@ -786,7 +785,7 @@ AsyncTradeReprice(mode := "", tooltip := "")
 			currency := SubStr(price_prev, InStr(price_prev, " ") + 1), timestamp := A_NowUTC
 			If !InStr(check, "alt")
 				SendInput, {ENTER}
-			Else currency := (vars.poe_version ? "exalted" : "chaos")
+			Else currency := alt_currency[InStr(check, "alt2") ? 2 : 3]
 
 			If existing_item_prev
 			{
@@ -809,9 +808,14 @@ AsyncTradeReprice(mode := "", tooltip := "")
 		If !tooltip
 		{
 			price := SubStr(Clipboard, InStr(Clipboard, "note:") + 11), price := RTrim(price, " `n`r"), array := StrSplit(price, " ")
-			If !RegExMatch(price, "\d") || InStr(price, "offer") || (mode = "sell") && (array.1 = 1 && array.2 = alt_currency)
+			If !RegExMatch(price, "\d") || InStr(price, "offer")
 			{
 				LLK_ToolTip(Lang_Trans("global_error"),,,,, "Red")
+				Return
+			}
+			Else If (mode = "sell") && (array.1 = 1 && array.2 = alt_currency[alt_currency.MaxIndex()])
+			{
+				LLK_ToolTip(Lang_Trans("async_invalid"),,,,, "Red")
 				Return
 			}
 			item_text := RTrim(SubStr(Clipboard, 1, InStr(Clipboard, "`n---",, 0) - 1), " `n`r"), price_prev := price
@@ -921,24 +925,26 @@ AsyncTradeReprice(mode := "", tooltip := "")
 		Gui, %GUI_name%: Add, Text, % "Section" (!existing_item ? "" : " x" margin " y+" margin), % Lang_Trans("async_adjust")
 		Gui, %GUI_name%: Font, norm
 
-		price0 := StrSplit(price, " "), minchange := settings.async.minchange, currency := price0.2, vars.async.button1 := {}
+		price0 := StrSplit(price, " "), minchange := settings.async.minchange, vars.async.button1 := {}
 		Gui, %GUI_name%: Font, % "s" settings.async.fSize2
-		For outer in [1, 2]
+		For outer, type in alt_currency
 		{
-			loop := (outer = 1 ? price0.1 : Round(price0.1 * vars.economy.currency[currency])), options := []
-			If (loop = 1) || (outer = 2) && !offer_alt
+			alt := (vars.poe_version && outer = 2 ? "_alt" : ""), currency := price0.2
+			loop := (outer = 1 ? price0.1 : Round(price0.1 * vars.economy.currency[currency . alt])), options := []
+			If (loop = 1) || (price0.2 = type)
 			{
-				If (price0.2 != alt_currency)
+				If (price0.2 != type)
 				{
-					If (loop = 1)
-						Economy_Update("currency", 10)
+					Economy_Update("currency", 10)
 					offer_alt := 1
 				}
 				Continue
 			}
+			Else If (outer > 1 && !offer_alt)
+				Continue
 
 			If offer_alt
-				currency := alt_currency
+				currency := type
 
 			If (outer = 2) && (vars.economy.currency.timestamp.2 = "failed")
 			{
@@ -972,7 +978,7 @@ AsyncTradeReprice(mode := "", tooltip := "")
 							options[A_Index] := loop - A_Index, last_diff := price_diff
 						Else options[A_Index - 1] := loop - A_Index + 1, last_diff := price_diff1
 
-						If (last_diff >= 2*minchange)
+						If (minchange > 10 && last_diff >= 1.5*minchange) || (minchange <= 10 && last_diff >= 2*minchange)
 							Economy_Update("currency", 10), offer_alt := (price0.1 < price0.1 * vars.economy.currency[currency] ? 1 : 0)
 						last_diff := Round(last_diff) // 5 * 5
 					}
@@ -994,13 +1000,21 @@ AsyncTradeReprice(mode := "", tooltip := "")
 			For index, val in options
 			{
 				Gui, %GUI_name%: Add, Text, % (A_Index = 1 ? "Section xs" : "ys") " Border Center gAsyncTradeReprice HWNDhwnd w" dIcon - 2 " h" dIcon - 2, % val "`n-" Round(100 * (1 - val / loop)) "%"
-				vars.hwnd.async_pricing["setprice" (outer = 2 ? "alt" : "") "_" val] := hwnd
-				If (A_Index = 1 && outer = 1) || (A_Index = 1 && outer = 2 && !vars.async.button1.Count())
+				vars.hwnd.async_pricing["setprice" (outer > 1 ? "alt" outer : "") "_" val] := hwnd
+				If (A_Index = 1 && outer = 1) || (A_Index = 1 && outer > 1 && !vars.async.button1.Count())
 				{
 					ControlGetPos, x, y, w, h,, ahk_id %hwnd%
 					vars.async.button1 := {"x": x, "y": y}
 				}
 			}
+
+			If vars.poe_version && (price0.2 = "exalted" && outer = 1)
+			{
+				Economy_Update("currency", 10)
+				If (price0.1 > vars.economy.currency.chaos)
+					offer_alt := 1
+			}
+
 			If options.Count() && offer_alt
 			{
 				Gui, %GUI_name%: Font, % "bold"

@@ -493,6 +493,7 @@
 		async_nolist			=	"not tracking anything (yet)"
 		async_nolist			=	"couldn't find any logs"
 		async_openlogs			=	"open logs"
+		async_invalid			=	"already at;minimum price"
 		async_listing			=	"listing added"
 		async_listing			=	"already tracking"
 		async_history			=	"price history:"
