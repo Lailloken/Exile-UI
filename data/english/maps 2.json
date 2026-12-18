@@ -76,6 +76,9 @@
       "boss": "rootdredge",
       "name": "burial bog"
     },
+    "cabaret": {
+      "name": "cabaret"
+    },
     "caldera": {
       "boss": "blind beast",
       "name": "caldera"
@@ -108,6 +111,9 @@
     "cliffside": {
       "boss": "torvian",
       "name": "cliffside"
+    },
+    "cloister": {
+      "name": "cloister"
     },
     "creek": {
       "boss": "bloated miller",
@@ -145,6 +151,9 @@
     },
     "domes": {
       "name": "domes"
+    },
+    "domicile": {
+      "name": "domicile"
     },
     "endgamedoodad_meteorcrater": {
       "name": "the fallen star"
@@ -222,6 +231,9 @@
       "boss": "rakkar",
       "name": "frozen falls"
     },
+    "ghetto": {
+      "name": "ghetto"
+    },
     "greenhouse": {
       "boss": "brambleghast",
       "name": "greenhouse"
@@ -264,9 +276,15 @@
       "boss": "tor gul",
       "name": "marrow"
     },
+    "mausoleum": {
+      "name": "mausoleum"
+    },
     "mesa": {
       "boss": "karash",
       "name": "mesa"
+    },
+    "mezzanine": {
+      "name": "mezzanine"
     },
     "mineshaft": {
       "boss": "rudja",
@@ -339,6 +357,9 @@
       "boss": "wulfric",
       "name": "plantation"
     },
+    "plaza": {
+      "name": "plaza"
+    },
     "port": {
       "boss": "hartlin",
       "name": "port"
@@ -402,6 +423,9 @@
     "seepage": {
       "boss": "rotten druid",
       "name": "seepage"
+    },
+    "septic": {
+      "name": "septic"
     },
     "sevenwaters": {
       "boss": "kabala",
@@ -589,6 +613,9 @@
     "wetlands": {
       "boss": "hyena",
       "name": "wetlands"
+    },
+    "wharf": {
+      "name": "wharf"
     },
     "willow": {
       "boss": "lachlann",
