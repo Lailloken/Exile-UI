@@ -123,6 +123,13 @@ Hotkeys_ESC()
 		Gui, DDL: Hide
 	Else If WinExist("Exile UI: RGB-Picker")
 		vars.RGB_picker.cancel := 1
+	Else If vars.hwnd.async_pricing.main && WinExist("ahk_id " vars.hwnd.async_pricing.main)
+	{
+		AsyncTradeReprice("close")
+		SendInput, {ESC down}
+		KeyWait, ESC
+		SendInput, {ESC up}
+	}
 	Else If vars.hwnd.async.main && !vars.hwnd.async_pricing.main && WinExist("ahk_id " vars.hwnd.async.main)
 		AsyncTrade("close")
 	Else If vars.hwnd.async_logs.main && WinExist("ahk_id " vars.hwnd.async_logs.main)
@@ -226,8 +233,6 @@ Hotkeys_ESC()
 	}
 	Else
 	{
-		If vars.hwnd.async_pricing.main && WinExist("ahk_id " vars.hwnd.async_pricing.main)
-			AsyncTradeReprice("close")
 		SendInput, {ESC down}
 		KeyWait, ESC
 		SendInput, {ESC up}
