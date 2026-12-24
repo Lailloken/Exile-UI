@@ -1,5 +1,5 @@
 {
-  "_timestamp": "2026-12-15, 08:24 (utc)",
+  "_timestamp": "2026-12-24, 05:36 (utc)",
   "A Debt to Darkness": {
     "recipe": "3, 2, 9",
     "stats": [
@@ -37,7 +37,7 @@
   "Adaptive Skin": {
     "recipe": "6, 10, 2",
     "stats": [
-      "+1% to Maximum Resistances of each Elemental Damage Type you have been Hit with Recently"
+      "+2% to Maximum Resistances of each Elemental Damage Type you have been Hit with Recently"
     ]
   },
   "Admonisher": {
@@ -750,6 +750,7 @@
   "Breath of Fire": {
     "recipe": "8, 1, 10",
     "stats": [
+      "15% increased Fire Damage",
       "Damage Penetrates 15% Fire Resistance",
       "+10 to Strength"
     ]
@@ -757,6 +758,7 @@
   "Breath of Ice": {
     "recipe": "9, 6, 9",
     "stats": [
+      "15% increased Cold Damage",
       "Damage Penetrates 15% Cold Resistance",
       "+10 to Intelligence"
     ]
@@ -764,6 +766,7 @@
   "Breath of Lightning": {
     "recipe": "6, 4, 10",
     "stats": [
+      "15% increased Lightning Damage",
       "Damage Penetrates 15% Lightning Resistance",
       "+10 to Dexterity"
     ]
@@ -840,6 +843,7 @@
   "Burnout": {
     "recipe": "10, 3, 4",
     "stats": [
+      "+1 to Level of all Fire Skills",
       "Ignites you inflict deal Damage 15% faster"
     ]
   },
@@ -1969,7 +1973,7 @@
   "Engineering Enigma": {
     "recipe": "7, 1, 8",
     "stats": [
-      "Skills which Throw Traps have +1 Cooldown Use"
+      "Skills which Throw Traps have +1 Cooldown use"
     ]
   },
   "Enhanced Barrier": {
@@ -2144,6 +2148,13 @@
       "Burning enemies you kill have a 5% chance to Explode, dealing a\ntenth of their maximum Life as Fire Damage"
     ]
   },
+  "Explosives Expert": {
+    "recipe": "10, 5, 5",
+    "stats": [
+      "15% reduced Trap Detonation Time",
+      "40% increased Crit-Bonus with Traps"
+    ]
+  },
   "Exposed to the Cosmos": {
     "recipe": "10, 8, 4",
     "stats": [
@@ -2294,7 +2305,7 @@
     "recipe": "3, 10, 2",
     "stats": [
       "80% increased Flammability Magnitude",
-      "enemies Ignited by you have -5% to Fire Resistance"
+      "enemies Ignited by you have -15% to Fire Resistance"
     ]
   },
   "First Approach": {
@@ -2334,7 +2345,8 @@
     "recipe": "9, 8, 3",
     "stats": [
       "gain 15% of Damage as Extra Fire Damage while on Ignited Ground",
-      "40% reduced Magnitude of Ignite on you"
+      "40% reduced Magnitude of Ignite on you",
+      "5% reduced Movement Speed Penalty from using Fire Skills while moving"
     ]
   },
   "Flare": {
@@ -2526,7 +2538,8 @@
     "recipe": "4, 8, 9",
     "stats": [
       "gain 15% of Damage as Extra Cold Damage while on Chilled Ground",
-      "40% reduced Effect of Chill on you"
+      "40% reduced Effect of Chill on you",
+      "5% reduced Movement Speed Penalty from using Cold Skills while moving"
     ]
   },
   "Frozen Claw": {
@@ -2797,6 +2810,13 @@
     "stats": [
       "40% increased Power Charge Duration",
       "40% increased Magnitude of Shock you inflict with Critical Hits"
+    ]
+  },
+  "Harmony of Elements": {
+    "recipe": "7, 2, 4",
+    "stats": [
+      "+1% to all Maximum Elemental Resistances",
+      "25% increased Exposure Effect"
     ]
   },
   "Harness the Elements": {
@@ -3176,6 +3196,12 @@
     "recipe": "5, 3, 8",
     "stats": [
       "+1 to maximum Fire Infusions"
+    ]
+  },
+  "Infinite Incantation": {
+    "recipe": "7, 1, 2",
+    "stats": [
+      "6% increased Cast Speed per Spell Echoed Recently, up to 30%"
     ]
   },
   "Infused Edge": {
@@ -4209,7 +4235,7 @@
   "Piercing Shot": {
     "recipe": "6, 2, 6",
     "stats": [
-      "50% chance to Pierce an enemy"
+      "+50% Surpassing chance to Pierce a target"
     ]
   },
   "Pile On": {
@@ -4267,8 +4293,8 @@
   "Potent Incantation": {
     "recipe": "4, 4, 6",
     "stats": [
-      "30% increased Spell Damage",
-      "5% reduced Cast Speed"
+      "25% increased Spell Damage",
+      "25% increased Mana Cost Efficiency while on Low Mana"
     ]
   },
   "Potent Port": {
@@ -4433,7 +4459,7 @@
     ]
   },
   "Prospero's Pact": {
-    "recipe": "10, 5, 5",
+    "recipe": "6, 6, 2",
     "stats": [
       "Traps Triggered by breaking Stealth grant bonuses to the skills they Trigger based on order Triggered:\nFirst Trap: 11% chance for Damage with Hits to be Lucky\nsecond Trap: 33% chance for Damage with Hits to be Lucky\nThird Trap: 66% chance for Damage with Hits to be Lucky"
     ]
@@ -5068,14 +5094,14 @@
   "Shrapnel": {
     "recipe": "2, 2, 6",
     "stats": [
-      "30% chance to Pierce an enemy",
+      "+30% Surpassing chance to Pierce a target",
       "Projectiles have 10% chance to Chain an additional time from terrain"
     ]
   },
   "Shredding Force": {
     "recipe": "2, 10, 3",
     "stats": [
-      "10% increased Crit-Bonus for each enemy you've Pinned in the past 8 seconds"
+      "10% increased Crit-Bonus for each enemy you've Pinned in the past 8 seconds, up to 50%"
     ]
   },
   "Shuriken ": {
@@ -5503,6 +5529,7 @@
     "recipe": "9, 3, 8",
     "stats": [
       "gain 15% of Damage as Extra Lightning Damage while on Shocked Ground",
+      "5% reduced Movement Speed Penalty from using Lightning Skills while moving",
       "40% reduced effect of Shock on you"
     ]
   },
@@ -6323,7 +6350,7 @@
   "Volcanic Skin": {
     "recipe": "9, 10, 4",
     "stats": [
-      "gain 8% of Damage as Extra Fire Damage",
+      "gain 10% of Damage as Extra Fire Damage",
       "+20% to Fire Resistance"
     ]
   },
