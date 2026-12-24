@@ -540,13 +540,15 @@ Omni_ContextMenuPick(cHWND)
 		Run, https://blight.raelys.com/
 	Else If InStr(check, "poedb")
 	{
+		overrides := (!vars.poe_version ? {"convoking wand": 1, "calling wand": "Convoking_Wand", "convening wand": "Convoking_Wand", "bone ring": 1, "gloam ring": "Bone_Ring", "unset ring": 1, "iron flask": 1, "silver flask": 1, "bone spirit shield": 1, "ivory spirit shield": "Bone_Spirit_Shield", "fossilised spirit shield": "Bone_Spirit_Shield"} : {"trarthan cannon": 1})
 		If InStr(item.itembase, "Cluster Jewel")
 			page := (InStr(A_GuiControl, "all clusters") ? "" : (InStr(item.itembase, "small") ? "Small_" : InStr(item.itembase, "medium") ? "Medium_" : "Large_")) "Cluster_Jewel"
 		Else If InStr(item.itembase, "Runic ", 1)
 			page := (item.class = "boots") ? "Runic_Sabatons" : (item.class = "helmets") ? "Runic_Crown" : "Runic_Gauntlets"
-		Else If !Blank(LLK_HasVal(["unset ring", "iron flask", "bone ring", "convoking wand", "bone spirit shield", "silver flask", Lang_Trans("items_cannon")], item.itembase)) || InStr(item.class, "jewels") || InStr(item.class, "heist")
-			page := StrReplace(item.itembase, " ", "_")
+		Else If overrides[item.itembase] || InStr(item.class, "jewels") || InStr(item.class, "heist")
+			page := (IsNumber(overrides[item.itembase]) ? StrReplace(item.itembase, " ", "_") : overrides[item.itembase])
 		Else page := StrReplace(item.class, " ", "_") . item.attributes
+
 		Run, % "https://poe" Trim(vars.poe_version, " ") "db.tw/" . Lang_Trans("system_poedb_lang") . "/" . page . (item.rarity = Lang_Trans("items_unique") ? "#VaalOrbCorrupted" (vars.poe_version ? "Enchantment" : "Implicit") : (InStr(page, "cluster_jewel") ? "#EnchantmentModifiers" : "#ModifiersCalc"))
 		Clipboard := item.ilvl
 		If InStr(page, "cluster_jewel") && settings.features.browser
