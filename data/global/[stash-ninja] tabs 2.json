@@ -993,6 +993,18 @@
       "perfect-essence-of-thawing"
     ],
     [
+      379,
+      0,
+      "essence of hysteria",
+      "essence-of-hysteria"
+    ],
+    [
+      0,
+      0,
+      "essence of horror",
+      "essence-of-horror"
+    ],
+    [
       545,
       0,
       "lesser essence of battle",
@@ -1043,14 +1055,14 @@
     [
       379,
       0,
-      "essence of hysteria",
-      "essence-of-hysteria"
+      "essence of delirium",
+      "essence-of-delirium"
     ],
     [
       0,
       0,
-      "essence of horror",
-      "essence-of-horror"
+      "essence of insanity",
+      "essence-of-insanity"
     ],
     [
       545,
@@ -1103,14 +1115,14 @@
     [
       379,
       0,
-      "essence of delirium",
-      "essence-of-delirium"
+      "essence of the abyss",
+      "essence-of-the-abyss"
     ],
     [
       0,
       0,
-      "essence of insanity",
-      "essence-of-insanity"
+      "essence of the breach",
+      "essence-of-the-breach"
     ],
     [
       545,
@@ -1163,14 +1175,16 @@
     [
       379,
       0,
-      "essence of the abyss",
-      "essence-of-the-abyss"
+      "essence of the sanguar",
+      "essence-of-the-sanguar"
+
     ],
     [
       0,
       0,
-      "essence of the breach",
-      "essence-of-the-breach"
+      "bloodbound essence",
+      "bloodbound-essence"
+
     ]
   ],
   "expedition": [
