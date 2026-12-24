@@ -1237,7 +1237,7 @@ Maptracker_LogsLoad()
 					map := SubStr(map, 1, check - 1), map := Trim(map, " ")
 				matches := []
 				For mKey, mObject in db.maps.maps
-					If RegExMatch(mKey, "i)" StrReplace(map, " ", ".") "$")
+					If RegExMatch(mKey, "i)" StrReplace(StrReplace(map, "'s"), " ", ".") "$")
 						boss := Lang_Trans("maps_" mObject.boss), matches.Push(rename && boss ? boss : mObject.name)
 
 				If (matches.Count() = 1)

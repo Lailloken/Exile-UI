@@ -262,7 +262,8 @@
       "name": "inferno"
     },
     "kingdomsedge": {
-      "name": "kingdom's edge"
+      "boss": "lord of the pit",
+      "name": "deserted"
     },
     "loftysummit": {
       "boss": "blackjaw",
