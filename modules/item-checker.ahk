@@ -649,8 +649,9 @@ Iteminfo_Stats2()
 	}
 	Else If (item.type = "defense")
 	{
+		item_class := (RegexMatch(item.class, "i)^(targes|tower.shields|crest.shields)$") ? "shields" : item.class)
 		For index, stat in ["AR", "EV", "ES", "HY", "BL"]
-			If (check := db.item_bases[item.class][item.itembase][stat])
+			If (check := db.item_bases[item_class][item.itembase][stat])
 				item.stats[stat] := {"relative": check}
 
 		defs := []
@@ -1506,7 +1507,11 @@ Iteminfo_GUI()
 
 		If vars.poe_version && !unique
 		{
-			tier_override := max_tier := "", item_tags := db.item_bases[item.class][item.itembase].tags
+			tier_override := max_tier := ""
+			If RegExMatch(item.class, "i)^(targes|tower.shields|crest.shields)$")
+				item_tags := db.item_bases.shields[item.itembase].tags
+			Else item_tags := db.item_bases[item.class][item.itembase].tags
+
 			If !IsObject(db.item_mods)
 				DB_Load("item_mods")
 
