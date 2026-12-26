@@ -1,5 +1,14 @@
 [
   [
+	["1.67.3", 16703],
+	"december 26, 2026",
+	"enchant finder:\nupdated for 1.0.1",
+	"item-info:\n–> fixed shield sub-groups\n–> updated bases, mods, and uniques to 1.0.1",
+	"map-info:\nadded a workaround for an in-game typo in the ailment application map-mod",
+	"map-tracker:\n<creek> and <deserted> maps were tracked with an incorrect name",
+	"stash-ninja:\nupdated essence tab to 1.0.1"
+  ],
+  [
 	["1.67.2", 16702],
 	"december 16, 2026",
 	"act-tracker:\n–> removed aldur league-rewards (1.0 is based on older rewards)\n–> general guide tweaks, improved lvl tips for act 4\n–> fixed farrows <runeseeker> quest (it was missing the hand-in)\n–> guide updates will be applied the next time you reset or create a guide-slot",
