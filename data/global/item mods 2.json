@@ -1275,7 +1275,7 @@
         "name": "of ulaman",
         "text": [
           [
-            ".*% increased Movement Speed Penalty while Readied",
+            ".*% reduced Movement Speed Penalty while Readied",
             [
               14,
               22
@@ -1915,7 +1915,7 @@
         "name": "of ulaman",
         "text": [
           [
-            ".*% increased Movement Speed Penalty while Readied",
+            ".*% reduced Movement Speed Penalty while Readied",
             [
               20,
               30
@@ -9247,7 +9247,7 @@
         "name": "kurgal's",
         "text": [
           [
-            "Skills which Throw Traps have 1 Cooldown Use",
+            "Skills which Throw Traps have 1 Cooldown use",
             [
               1
             ]
@@ -30117,8 +30117,8 @@
           [
             ".*% increased Chaos Damage",
             [
-              8,
-              12
+              12,
+              14
             ]
           ]
         ],
@@ -30139,8 +30139,8 @@
           [
             ".*% increased Chaos Damage",
             [
-              13,
-              17
+              15,
+              18
             ]
           ]
         ],
@@ -30161,8 +30161,8 @@
           [
             ".*% increased Chaos Damage",
             [
-              18,
-              22
+              19,
+              23
             ]
           ]
         ],
@@ -30183,7 +30183,7 @@
           [
             ".*% increased Chaos Damage",
             [
-              23,
+              24,
               28
             ]
           ]
@@ -30990,8 +30990,8 @@
           [
             ".*% increased Cold Damage",
             [
-              8,
-              12
+              12,
+              14
             ]
           ]
         ],
@@ -31012,8 +31012,8 @@
           [
             ".*% increased Cold Damage",
             [
-              13,
-              17
+              15,
+              18
             ]
           ]
         ],
@@ -31034,8 +31034,8 @@
           [
             ".*% increased Cold Damage",
             [
-              18,
-              22
+              19,
+              23
             ]
           ]
         ],
@@ -31056,7 +31056,7 @@
           [
             ".*% increased Cold Damage",
             [
-              23,
+              24,
               28
             ]
           ]
@@ -36602,6 +36602,60 @@
         ]
       }
     ],
+    "EssenceVampireCorruptedBloodWithCriticalHits": [
+      {
+        "level": 63,
+        "name": "of the sanguar",
+        "text": [
+          [
+            "Critical Hits with this weapon inflicts Corrupted Blood on",
+            [
+              0
+            ]
+          ],
+          [
+            "Hit equal to .*% of Damage Dealt",
+            [
+              21,
+              27
+            ]
+          ]
+        ],
+        "weights": [
+          [
+            "default",
+            1
+          ]
+        ]
+      }
+    ],
+    "EssenceVampireCorruptedBloodWithEmpoweredSpells": [
+      {
+        "level": 63,
+        "name": "of the sanguar",
+        "text": [
+          [
+            "Empowered Spells inflict Corrupted Blood on",
+            [
+              0
+            ]
+          ],
+          [
+            "Hit equal to .*% of Damage Dealt",
+            [
+              20,
+              30
+            ]
+          ]
+        ],
+        "weights": [
+          [
+            "default",
+            1
+          ]
+        ]
+      }
+    ],
     "EvasionGrantsDeflection": [
       {
         "level": 1,
@@ -37254,8 +37308,8 @@
           [
             ".*% increased Fire Damage",
             [
-              8,
-              12
+              12,
+              14
             ]
           ]
         ],
@@ -37276,8 +37330,8 @@
           [
             ".*% increased Fire Damage",
             [
-              13,
-              17
+              15,
+              18
             ]
           ]
         ],
@@ -37298,8 +37352,8 @@
           [
             ".*% increased Fire Damage",
             [
-              18,
-              22
+              19,
+              23
             ]
           ]
         ],
@@ -37320,7 +37374,7 @@
           [
             ".*% increased Fire Damage",
             [
-              23,
+              24,
               28
             ]
           ]
@@ -57728,8 +57782,8 @@
           [
             ".*% increased Lightning Damage",
             [
-              8,
-              12
+              12,
+              14
             ]
           ]
         ],
@@ -57750,8 +57804,8 @@
           [
             ".*% increased Lightning Damage",
             [
-              13,
-              17
+              15,
+              18
             ]
           ]
         ],
@@ -57772,8 +57826,8 @@
           [
             ".*% increased Lightning Damage",
             [
-              18,
-              22
+              19,
+              23
             ]
           ]
         ],
@@ -57794,7 +57848,7 @@
           [
             ".*% increased Lightning Damage",
             [
-              23,
+              24,
               28
             ]
           ]
@@ -86667,8 +86721,8 @@
           [
             ".*% increased Spell Damage",
             [
-              9,
-              14
+              14,
+              18
             ]
           ]
         ],
@@ -86689,8 +86743,8 @@
           [
             ".*% increased Spell Damage",
             [
-              15,
-              20
+              19,
+              23
             ]
           ]
         ],
@@ -86711,8 +86765,8 @@
           [
             ".*% increased Spell Damage",
             [
-              21,
-              26
+              24,
+              28
             ]
           ]
         ],
@@ -86733,8 +86787,8 @@
           [
             ".*% increased Spell Damage",
             [
-              27,
-              32
+              29,
+              34
             ]
           ]
         ],
@@ -86755,8 +86809,8 @@
           [
             ".*% increased Spell Damage",
             [
-              33,
-              38
+              35,
+              41
             ]
           ]
         ],
@@ -86777,8 +86831,8 @@
           [
             ".*% increased Spell Damage",
             [
-              39,
-              45
+              42,
+              48
             ]
           ]
         ],

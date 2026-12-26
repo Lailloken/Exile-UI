@@ -48,6 +48,18 @@
         "default"
       ]
     },
+    "enriched bloodstone amulet": {
+      "tags": [
+        "amulet",
+        "default"
+      ]
+    },
+    "enriched crimson amulet": {
+      "tags": [
+        "amulet",
+        "default"
+      ]
+    },
     "gloam amulet": {
       "tags": [
         "amulet",
@@ -3659,6 +3671,293 @@
         "one_hand_weapon",
         "onehand",
         "weapon"
+      ]
+    }
+  },
+  "crest shields": {
+    "blacksteel crest shield": {
+      "AR": 100,
+      "ES": 100,
+      "HY": 100,
+      "tags": [
+        "armour",
+        "crest",
+        "default",
+        "karui_basetype",
+        "shield",
+        "str_int_armour",
+        "str_int_shield"
+      ]
+    },
+    "blazon crest shield": {
+      "AR": 6,
+      "ES": 15,
+      "HY": 8,
+      "tags": [
+        "armour",
+        "crest",
+        "default",
+        "ezomyte_basetype",
+        "shield",
+        "str_int_armour",
+        "str_int_shield"
+      ]
+    },
+    "deified crest shield": {
+      "AR": 72,
+      "ES": 72,
+      "HY": 72,
+      "tags": [
+        "armour",
+        "crest",
+        "default",
+        "shield",
+        "str_int_armour",
+        "str_int_shield",
+        "thebeast_basetype"
+      ]
+    },
+    "dekharan crest shield": {
+      "AR": 64,
+      "ES": 67,
+      "HY": 65,
+      "tags": [
+        "armour",
+        "crest",
+        "default",
+        "shield",
+        "str_int_armour",
+        "str_int_shield"
+      ]
+    },
+    "descry crest shield": {
+      "AR": 61,
+      "ES": 65,
+      "HY": 62,
+      "tags": [
+        "armour",
+        "crest",
+        "default",
+        "shield",
+        "str_int_armour",
+        "str_int_shield"
+      ]
+    },
+    "emblem crest shield": {
+      "AR": 23,
+      "ES": 30,
+      "HY": 24,
+      "tags": [
+        "armour",
+        "crest",
+        "default",
+        "maraketh_basetype",
+        "shield",
+        "str_int_armour",
+        "str_int_shield"
+      ]
+    },
+    "empyreal crest shield": {
+      "AR": 68,
+      "ES": 70,
+      "HY": 68,
+      "tags": [
+        "armour",
+        "crest",
+        "default",
+        "oriath_basetype",
+        "shield",
+        "str_int_armour",
+        "str_int_shield"
+      ]
+    },
+    "engraved crest shield": {
+      "AR": 58,
+      "ES": 60,
+      "HY": 58,
+      "tags": [
+        "armour",
+        "crest",
+        "default",
+        "shield",
+        "str_int_armour",
+        "str_int_shield"
+      ]
+    },
+    "glowering crest shield": {
+      "AR": 73,
+      "ES": 75,
+      "HY": 74,
+      "tags": [
+        "armour",
+        "crest",
+        "default",
+        "shield",
+        "str_int_armour",
+        "str_int_shield"
+      ]
+    },
+    "intricate crest shield": {
+      "AR": 77,
+      "ES": 77,
+      "HY": 77,
+      "tags": [
+        "armour",
+        "crest",
+        "default",
+        "shield",
+        "str_int_armour",
+        "str_int_shield"
+      ]
+    },
+    "jingling crest shield": {
+      "AR": 36,
+      "ES": 42,
+      "HY": 37,
+      "tags": [
+        "armour",
+        "crest",
+        "default",
+        "maraketh_basetype",
+        "shield",
+        "str_int_armour",
+        "str_int_shield"
+      ]
+    },
+    "omen crest shield": {
+      "AR": 45,
+      "ES": 50,
+      "HY": 46,
+      "tags": [
+        "armour",
+        "crest",
+        "default",
+        "shield",
+        "str_int_armour",
+        "str_int_shield",
+        "vaal_basetype"
+      ]
+    },
+    "painted crest shield": {
+      "AR": 55,
+      "ES": 57,
+      "HY": 55,
+      "tags": [
+        "armour",
+        "crest",
+        "default",
+        "shield",
+        "str_int_armour",
+        "str_int_shield"
+      ]
+    },
+    "quartered crest shield": {
+      "AR": 70,
+      "ES": 72,
+      "HY": 70,
+      "tags": [
+        "armour",
+        "crest",
+        "default",
+        "shield",
+        "str_int_armour",
+        "str_int_shield"
+      ]
+    },
+    "sectarian crest shield": {
+      "AR": 42,
+      "ES": 47,
+      "HY": 43,
+      "tags": [
+        "armour",
+        "crest",
+        "default",
+        "shield",
+        "str_int_armour",
+        "str_int_shield",
+        "vaal_basetype"
+      ]
+    },
+    "seer crest shield": {
+      "AR": 60,
+      "ES": 62,
+      "HY": 61,
+      "tags": [
+        "armour",
+        "crest",
+        "default",
+        "karui_basetype",
+        "shield",
+        "str_int_armour",
+        "str_int_shield"
+      ]
+    },
+    "sekheman crest shield": {
+      "AR": 84,
+      "ES": 85,
+      "HY": 84,
+      "tags": [
+        "armour",
+        "crest",
+        "default",
+        "shield",
+        "str_int_armour",
+        "str_int_shield"
+      ]
+    },
+    "sigil crest shield": {
+      "AR": 13,
+      "ES": 22,
+      "HY": 15,
+      "tags": [
+        "armour",
+        "crest",
+        "default",
+        "ezomyte_basetype",
+        "shield",
+        "str_int_armour",
+        "str_int_shield"
+      ]
+    },
+    "stoic crest shield": {
+      "AR": 64,
+      "ES": 67,
+      "HY": 65,
+      "tags": [
+        "armour",
+        "crest",
+        "default",
+        "oriath_basetype",
+        "shield",
+        "str_int_armour",
+        "str_int_shield"
+      ]
+    },
+    "vaal crest shield": {
+      "AR": 92,
+      "ES": 92,
+      "HY": 92,
+      "tags": [
+        "armour",
+        "crest",
+        "default",
+        "shield",
+        "str_int_armour",
+        "str_int_shield"
+      ]
+    },
+    "wayward crest shield": {
+      "AR": 55,
+      "ES": 57,
+      "HY": 55,
+      "tags": [
+        "armour",
+        "crest",
+        "default",
+        "karui_basetype",
+        "shield",
+        "str_int_armour",
+        "str_int_shield"
       ]
     }
   },
@@ -8764,822 +9063,6 @@
       ]
     }
   },
-  "shields": {
-    "aged tower shield": {
-      "AR": 54,
-      "tags": [
-        "armour",
-        "default",
-        "shield",
-        "str_armour",
-        "str_shield"
-      ]
-    },
-    "ancestor tower shield": {
-      "AR": 60,
-      "tags": [
-        "armour",
-        "default",
-        "karui_basetype",
-        "shield",
-        "str_armour",
-        "str_shield"
-      ]
-    },
-    "aureate targe": {
-      "AR": 37,
-      "EV": 68,
-      "HY": 68,
-      "tags": [
-        "armour",
-        "default",
-        "oriath_basetype",
-        "shield",
-        "str_dex_armour",
-        "str_dex_shield",
-        "targe"
-      ]
-    },
-    "avian targe": {
-      "AR": 40,
-      "EV": 73,
-      "HY": 73,
-      "tags": [
-        "armour",
-        "default",
-        "shield",
-        "str_dex_armour",
-        "str_dex_shield",
-        "targe"
-      ]
-    },
-    "baroque targe": {
-      "AR": 46,
-      "EV": 84,
-      "HY": 84,
-      "tags": [
-        "armour",
-        "default",
-        "shield",
-        "str_dex_armour",
-        "str_dex_shield",
-        "targe"
-      ]
-    },
-    "barricade tower shield": {
-      "AR": 23,
-      "tags": [
-        "armour",
-        "default",
-        "maraketh_basetype",
-        "shield",
-        "str_armour",
-        "str_shield"
-      ]
-    },
-    "blacksteel crest shield": {
-      "AR": 54,
-      "ES": 100,
-      "HY": 100,
-      "tags": [
-        "armour",
-        "crest",
-        "default",
-        "karui_basetype",
-        "shield",
-        "str_int_armour",
-        "str_int_shield"
-      ]
-    },
-    "blacksteel tower shield": {
-      "AR": 72,
-      "tags": [
-        "armour",
-        "default",
-        "shield",
-        "str_armour",
-        "str_shield",
-        "thebeast_basetype"
-      ]
-    },
-    "blazon crest shield": {
-      "AR": 3,
-      "ES": 15,
-      "HY": 8,
-      "tags": [
-        "armour",
-        "crest",
-        "default",
-        "ezomyte_basetype",
-        "shield",
-        "str_int_armour",
-        "str_int_shield"
-      ]
-    },
-    "braced tower shield": {
-      "AR": 18,
-      "tags": [
-        "armour",
-        "default",
-        "ezomyte_basetype",
-        "shield",
-        "str_armour",
-        "str_shield"
-      ]
-    },
-    "bulwark tower shield": {
-      "AR": 64,
-      "tags": [
-        "armour",
-        "default",
-        "shield",
-        "str_armour",
-        "str_shield"
-      ]
-    },
-    "carved targe": {
-      "AR": 33,
-      "EV": 61,
-      "HY": 61,
-      "tags": [
-        "armour",
-        "default",
-        "karui_basetype",
-        "shield",
-        "str_dex_armour",
-        "str_dex_shield",
-        "targe"
-      ]
-    },
-    "chiseled targe": {
-      "AR": 23,
-      "EV": 40,
-      "HY": 41,
-      "tags": [
-        "armour",
-        "default",
-        "shield",
-        "str_dex_armour",
-        "str_dex_shield",
-        "targe",
-        "vaal_basetype"
-      ]
-    },
-    "crescent targe": {
-      "AR": 18,
-      "EV": 33,
-      "HY": 33,
-      "tags": [
-        "armour",
-        "default",
-        "maraketh_basetype",
-        "shield",
-        "str_dex_armour",
-        "str_dex_shield",
-        "targe"
-      ]
-    },
-    "crucible tower shield": {
-      "AR": 54,
-      "tags": [
-        "armour",
-        "default",
-        "karui_basetype",
-        "shield",
-        "str_armour",
-        "str_shield"
-      ]
-    },
-    "cultist tower shield": {
-      "AR": 61,
-      "tags": [
-        "armour",
-        "default",
-        "shield",
-        "str_armour",
-        "str_shield"
-      ]
-    },
-    "defiant tower shield": {
-      "AR": 69,
-      "tags": [
-        "armour",
-        "default",
-        "oriath_basetype",
-        "shield",
-        "str_armour",
-        "str_shield"
-      ]
-    },
-    "deified crest shield": {
-      "AR": 39,
-      "ES": 72,
-      "HY": 72,
-      "tags": [
-        "armour",
-        "crest",
-        "default",
-        "shield",
-        "str_int_armour",
-        "str_int_shield",
-        "thebeast_basetype"
-      ]
-    },
-    "dekharan crest shield": {
-      "AR": 35,
-      "ES": 67,
-      "HY": 65,
-      "tags": [
-        "armour",
-        "crest",
-        "default",
-        "shield",
-        "str_int_armour",
-        "str_int_shield"
-      ]
-    },
-    "descry crest shield": {
-      "AR": 33,
-      "ES": 65,
-      "HY": 62,
-      "tags": [
-        "armour",
-        "crest",
-        "default",
-        "shield",
-        "str_int_armour",
-        "str_int_shield"
-      ]
-    },
-    "effigial tower shield": {
-      "AR": 28,
-      "tags": [
-        "armour",
-        "default",
-        "maraketh_basetype",
-        "shield",
-        "str_armour",
-        "str_shield"
-      ]
-    },
-    "emblem crest shield": {
-      "AR": 12,
-      "ES": 30,
-      "HY": 24,
-      "tags": [
-        "armour",
-        "crest",
-        "default",
-        "maraketh_basetype",
-        "shield",
-        "str_int_armour",
-        "str_int_shield"
-      ]
-    },
-    "empyreal crest shield": {
-      "AR": 37,
-      "ES": 70,
-      "HY": 68,
-      "tags": [
-        "armour",
-        "crest",
-        "default",
-        "oriath_basetype",
-        "shield",
-        "str_int_armour",
-        "str_int_shield"
-      ]
-    },
-    "engraved crest shield": {
-      "AR": 32,
-      "ES": 60,
-      "HY": 58,
-      "tags": [
-        "armour",
-        "crest",
-        "default",
-        "shield",
-        "str_int_armour",
-        "str_int_shield"
-      ]
-    },
-    "feathered targe": {
-      "AR": 25,
-      "EV": 45,
-      "HY": 45,
-      "tags": [
-        "armour",
-        "default",
-        "shield",
-        "str_dex_armour",
-        "str_dex_shield",
-        "targe",
-        "vaal_basetype"
-      ]
-    },
-    "fortress tower shield": {
-      "AR": 84,
-      "tags": [
-        "armour",
-        "default",
-        "shield",
-        "str_armour",
-        "str_shield"
-      ]
-    },
-    "fur-lined targe": {
-      "AR": 32,
-      "EV": 57,
-      "HY": 58,
-      "tags": [
-        "armour",
-        "default",
-        "shield",
-        "str_dex_armour",
-        "str_dex_shield",
-        "targe"
-      ]
-    },
-    "glowering crest shield": {
-      "AR": 40,
-      "ES": 75,
-      "HY": 74,
-      "tags": [
-        "armour",
-        "crest",
-        "default",
-        "shield",
-        "str_int_armour",
-        "str_int_shield"
-      ]
-    },
-    "golden targe": {
-      "AR": 54,
-      "EV": 100,
-      "HY": 100,
-      "tags": [
-        "armour",
-        "default",
-        "karui_basetype",
-        "shield",
-        "str_dex_armour",
-        "str_dex_shield",
-        "targe"
-      ]
-    },
-    "goldworked tower shield": {
-      "AR": 72,
-      "tags": [
-        "armour",
-        "default",
-        "shield",
-        "str_armour",
-        "str_shield"
-      ]
-    },
-    "grand targe": {
-      "AR": 39,
-      "EV": 72,
-      "HY": 72,
-      "tags": [
-        "armour",
-        "default",
-        "shield",
-        "str_dex_armour",
-        "str_dex_shield",
-        "targe",
-        "thebeast_basetype"
-      ]
-    },
-    "hardwood targe": {
-      "AR": 3,
-      "EV": 5,
-      "HY": 6,
-      "tags": [
-        "armour",
-        "default",
-        "ezomyte_basetype",
-        "shield",
-        "str_dex_armour",
-        "str_dex_shield",
-        "targe"
-      ]
-    },
-    "heraldric tower shield": {
-      "AR": 42,
-      "tags": [
-        "armour",
-        "default",
-        "shield",
-        "str_armour",
-        "str_shield",
-        "vaal_basetype"
-      ]
-    },
-    "intricate crest shield": {
-      "AR": 42,
-      "ES": 77,
-      "HY": 77,
-      "tags": [
-        "armour",
-        "crest",
-        "default",
-        "shield",
-        "str_int_armour",
-        "str_int_shield"
-      ]
-    },
-    "ironwood targe": {
-      "AR": 30,
-      "EV": 54,
-      "HY": 54,
-      "tags": [
-        "armour",
-        "default",
-        "shield",
-        "str_dex_armour",
-        "str_dex_shield",
-        "targe"
-      ]
-    },
-    "jingling crest shield": {
-      "AR": 20,
-      "ES": 42,
-      "HY": 37,
-      "tags": [
-        "armour",
-        "crest",
-        "default",
-        "maraketh_basetype",
-        "shield",
-        "str_int_armour",
-        "str_int_shield"
-      ]
-    },
-    "mammoth targe": {
-      "AR": 42,
-      "EV": 77,
-      "HY": 77,
-      "tags": [
-        "armour",
-        "default",
-        "shield",
-        "str_dex_armour",
-        "str_dex_shield",
-        "targe"
-      ]
-    },
-    "mercenary targe": {
-      "AR": 33,
-      "EV": 61,
-      "HY": 61,
-      "tags": [
-        "armour",
-        "default",
-        "shield",
-        "str_dex_armour",
-        "str_dex_shield",
-        "targe"
-      ]
-    },
-    "metalworked tower shield": {
-      "AR": 58,
-      "tags": [
-        "armour",
-        "default",
-        "shield",
-        "str_armour",
-        "str_shield"
-      ]
-    },
-    "mosaic targe": {
-      "AR": 35,
-      "EV": 64,
-      "HY": 64,
-      "tags": [
-        "armour",
-        "default",
-        "oriath_basetype",
-        "shield",
-        "str_dex_armour",
-        "str_dex_shield",
-        "targe"
-      ]
-    },
-    "noble tower shield": {
-      "AR": 70,
-      "tags": [
-        "armour",
-        "default",
-        "shield",
-        "str_armour",
-        "str_shield"
-      ]
-    },
-    "omen crest shield": {
-      "AR": 25,
-      "ES": 50,
-      "HY": 46,
-      "tags": [
-        "armour",
-        "crest",
-        "default",
-        "shield",
-        "str_int_armour",
-        "str_int_shield",
-        "vaal_basetype"
-      ]
-    },
-    "painted crest shield": {
-      "AR": 30,
-      "ES": 57,
-      "HY": 55,
-      "tags": [
-        "armour",
-        "crest",
-        "default",
-        "shield",
-        "str_int_armour",
-        "str_int_shield"
-      ]
-    },
-    "painted tower shield": {
-      "AR": 12,
-      "tags": [
-        "armour",
-        "default",
-        "ezomyte_basetype",
-        "shield",
-        "str_armour",
-        "str_shield"
-      ]
-    },
-    "pelage targe": {
-      "AR": 7,
-      "EV": 12,
-      "HY": 13,
-      "tags": [
-        "armour",
-        "default",
-        "ezomyte_basetype",
-        "shield",
-        "str_dex_armour",
-        "str_dex_shield",
-        "targe"
-      ]
-    },
-    "phalanx tower shield": {
-      "AR": 64,
-      "tags": [
-        "armour",
-        "default",
-        "oriath_basetype",
-        "shield",
-        "str_armour",
-        "str_shield"
-      ]
-    },
-    "polished targe": {
-      "AR": 35,
-      "EV": 64,
-      "HY": 64,
-      "tags": [
-        "armour",
-        "default",
-        "shield",
-        "str_dex_armour",
-        "str_dex_shield",
-        "targe"
-      ]
-    },
-    "quartered crest shield": {
-      "AR": 38,
-      "ES": 72,
-      "HY": 70,
-      "tags": [
-        "armour",
-        "crest",
-        "default",
-        "shield",
-        "str_int_armour",
-        "str_int_shield"
-      ]
-    },
-    "rampart tower shield": {
-      "AR": 36,
-      "tags": [
-        "armour",
-        "default",
-        "maraketh_basetype",
-        "shield",
-        "str_armour",
-        "str_shield"
-      ]
-    },
-    "royal tower shield": {
-      "AR": 76,
-      "tags": [
-        "armour",
-        "default",
-        "shield",
-        "str_armour",
-        "str_shield"
-      ]
-    },
-    "sectarian crest shield": {
-      "AR": 23,
-      "ES": 47,
-      "HY": 43,
-      "tags": [
-        "armour",
-        "crest",
-        "default",
-        "shield",
-        "str_int_armour",
-        "str_int_shield",
-        "vaal_basetype"
-      ]
-    },
-    "seer crest shield": {
-      "AR": 33,
-      "ES": 62,
-      "HY": 61,
-      "tags": [
-        "armour",
-        "crest",
-        "default",
-        "karui_basetype",
-        "shield",
-        "str_int_armour",
-        "str_int_shield"
-      ]
-    },
-    "sekheman crest shield": {
-      "AR": 46,
-      "ES": 85,
-      "HY": 84,
-      "tags": [
-        "armour",
-        "crest",
-        "default",
-        "shield",
-        "str_int_armour",
-        "str_int_shield"
-      ]
-    },
-    "sigil crest shield": {
-      "AR": 7,
-      "ES": 22,
-      "HY": 15,
-      "tags": [
-        "armour",
-        "crest",
-        "default",
-        "ezomyte_basetype",
-        "shield",
-        "str_int_armour",
-        "str_int_shield"
-      ]
-    },
-    "soaring targe": {
-      "AR": 50,
-      "EV": 92,
-      "HY": 92,
-      "tags": [
-        "armour",
-        "default",
-        "shield",
-        "str_dex_armour",
-        "str_dex_shield",
-        "targe"
-      ]
-    },
-    "splintered tower shield": {
-      "AR": 6,
-      "tags": [
-        "armour",
-        "default",
-        "ezomyte_basetype",
-        "shield",
-        "str_armour",
-        "str_shield"
-      ]
-    },
-    "stoic crest shield": {
-      "AR": 35,
-      "ES": 67,
-      "HY": 65,
-      "tags": [
-        "armour",
-        "crest",
-        "default",
-        "oriath_basetype",
-        "shield",
-        "str_int_armour",
-        "str_int_shield"
-      ]
-    },
-    "stone targe": {
-      "AR": 38,
-      "EV": 70,
-      "HY": 70,
-      "tags": [
-        "armour",
-        "default",
-        "shield",
-        "str_dex_armour",
-        "str_dex_shield",
-        "targe"
-      ]
-    },
-    "stone tower shield": {
-      "AR": 45,
-      "tags": [
-        "armour",
-        "default",
-        "shield",
-        "str_armour",
-        "str_shield",
-        "vaal_basetype"
-      ]
-    },
-    "stratified targe": {
-      "AR": 30,
-      "EV": 54,
-      "HY": 54,
-      "tags": [
-        "armour",
-        "default",
-        "karui_basetype",
-        "shield",
-        "str_dex_armour",
-        "str_dex_shield",
-        "targe"
-      ]
-    },
-    "studded targe": {
-      "AR": 12,
-      "EV": 21,
-      "HY": 22,
-      "tags": [
-        "armour",
-        "default",
-        "maraketh_basetype",
-        "shield",
-        "str_dex_armour",
-        "str_dex_shield",
-        "targe"
-      ]
-    },
-    "tawhoan tower shield": {
-      "AR": 100,
-      "tags": [
-        "armour",
-        "default",
-        "karui_basetype",
-        "shield",
-        "str_armour",
-        "str_shield"
-      ]
-    },
-    "vaal crest shield": {
-      "AR": 50,
-      "ES": 92,
-      "HY": 92,
-      "tags": [
-        "armour",
-        "crest",
-        "default",
-        "shield",
-        "str_int_armour",
-        "str_int_shield"
-      ]
-    },
-    "vaal tower shield": {
-      "AR": 92,
-      "tags": [
-        "armour",
-        "default",
-        "shield",
-        "str_armour",
-        "str_shield"
-      ]
-    },
-    "wayward crest shield": {
-      "AR": 30,
-      "ES": 57,
-      "HY": 55,
-      "tags": [
-        "armour",
-        "crest",
-        "default",
-        "karui_basetype",
-        "shield",
-        "str_int_armour",
-        "str_int_shield"
-      ]
-    }
-  },
   "spears": {
     "akoyan spear": {
       "crit": 100,
@@ -10476,6 +9959,539 @@
         "two_hand_weapon",
         "twohand",
         "weapon"
+      ]
+    }
+  },
+  "targes": {
+    "aureate targe": {
+      "AR": 68,
+      "EV": 68,
+      "HY": 68,
+      "tags": [
+        "armour",
+        "default",
+        "oriath_basetype",
+        "shield",
+        "str_dex_armour",
+        "str_dex_shield",
+        "targe"
+      ]
+    },
+    "avian targe": {
+      "AR": 73,
+      "EV": 73,
+      "HY": 73,
+      "tags": [
+        "armour",
+        "default",
+        "shield",
+        "str_dex_armour",
+        "str_dex_shield",
+        "targe"
+      ]
+    },
+    "baroque targe": {
+      "AR": 84,
+      "EV": 84,
+      "HY": 84,
+      "tags": [
+        "armour",
+        "default",
+        "shield",
+        "str_dex_armour",
+        "str_dex_shield",
+        "targe"
+      ]
+    },
+    "carved targe": {
+      "AR": 61,
+      "EV": 61,
+      "HY": 61,
+      "tags": [
+        "armour",
+        "default",
+        "karui_basetype",
+        "shield",
+        "str_dex_armour",
+        "str_dex_shield",
+        "targe"
+      ]
+    },
+    "chiseled targe": {
+      "AR": 42,
+      "EV": 40,
+      "HY": 41,
+      "tags": [
+        "armour",
+        "default",
+        "shield",
+        "str_dex_armour",
+        "str_dex_shield",
+        "targe",
+        "vaal_basetype"
+      ]
+    },
+    "crescent targe": {
+      "AR": 34,
+      "EV": 33,
+      "HY": 33,
+      "tags": [
+        "armour",
+        "default",
+        "maraketh_basetype",
+        "shield",
+        "str_dex_armour",
+        "str_dex_shield",
+        "targe"
+      ]
+    },
+    "feathered targe": {
+      "AR": 46,
+      "EV": 45,
+      "HY": 45,
+      "tags": [
+        "armour",
+        "default",
+        "shield",
+        "str_dex_armour",
+        "str_dex_shield",
+        "targe",
+        "vaal_basetype"
+      ]
+    },
+    "fur-lined targe": {
+      "AR": 58,
+      "EV": 57,
+      "HY": 58,
+      "tags": [
+        "armour",
+        "default",
+        "shield",
+        "str_dex_armour",
+        "str_dex_shield",
+        "targe"
+      ]
+    },
+    "golden targe": {
+      "AR": 100,
+      "EV": 100,
+      "HY": 100,
+      "tags": [
+        "armour",
+        "default",
+        "karui_basetype",
+        "shield",
+        "str_dex_armour",
+        "str_dex_shield",
+        "targe"
+      ]
+    },
+    "grand targe": {
+      "AR": 72,
+      "EV": 72,
+      "HY": 72,
+      "tags": [
+        "armour",
+        "default",
+        "shield",
+        "str_dex_armour",
+        "str_dex_shield",
+        "targe",
+        "thebeast_basetype"
+      ]
+    },
+    "hardwood targe": {
+      "AR": 6,
+      "EV": 5,
+      "HY": 6,
+      "tags": [
+        "armour",
+        "default",
+        "ezomyte_basetype",
+        "shield",
+        "str_dex_armour",
+        "str_dex_shield",
+        "targe"
+      ]
+    },
+    "ironwood targe": {
+      "AR": 55,
+      "EV": 54,
+      "HY": 54,
+      "tags": [
+        "armour",
+        "default",
+        "shield",
+        "str_dex_armour",
+        "str_dex_shield",
+        "targe"
+      ]
+    },
+    "mammoth targe": {
+      "AR": 77,
+      "EV": 77,
+      "HY": 77,
+      "tags": [
+        "armour",
+        "default",
+        "shield",
+        "str_dex_armour",
+        "str_dex_shield",
+        "targe"
+      ]
+    },
+    "mercenary targe": {
+      "AR": 61,
+      "EV": 61,
+      "HY": 61,
+      "tags": [
+        "armour",
+        "default",
+        "shield",
+        "str_dex_armour",
+        "str_dex_shield",
+        "targe"
+      ]
+    },
+    "mosaic targe": {
+      "AR": 64,
+      "EV": 64,
+      "HY": 64,
+      "tags": [
+        "armour",
+        "default",
+        "oriath_basetype",
+        "shield",
+        "str_dex_armour",
+        "str_dex_shield",
+        "targe"
+      ]
+    },
+    "pelage targe": {
+      "AR": 14,
+      "EV": 12,
+      "HY": 13,
+      "tags": [
+        "armour",
+        "default",
+        "ezomyte_basetype",
+        "shield",
+        "str_dex_armour",
+        "str_dex_shield",
+        "targe"
+      ]
+    },
+    "polished targe": {
+      "AR": 64,
+      "EV": 64,
+      "HY": 64,
+      "tags": [
+        "armour",
+        "default",
+        "shield",
+        "str_dex_armour",
+        "str_dex_shield",
+        "targe"
+      ]
+    },
+    "soaring targe": {
+      "AR": 92,
+      "EV": 92,
+      "HY": 92,
+      "tags": [
+        "armour",
+        "default",
+        "shield",
+        "str_dex_armour",
+        "str_dex_shield",
+        "targe"
+      ]
+    },
+    "stone targe": {
+      "AR": 70,
+      "EV": 70,
+      "HY": 70,
+      "tags": [
+        "armour",
+        "default",
+        "shield",
+        "str_dex_armour",
+        "str_dex_shield",
+        "targe"
+      ]
+    },
+    "stratified targe": {
+      "AR": 55,
+      "EV": 54,
+      "HY": 54,
+      "tags": [
+        "armour",
+        "default",
+        "karui_basetype",
+        "shield",
+        "str_dex_armour",
+        "str_dex_shield",
+        "targe"
+      ]
+    },
+    "studded targe": {
+      "AR": 23,
+      "EV": 21,
+      "HY": 22,
+      "tags": [
+        "armour",
+        "default",
+        "maraketh_basetype",
+        "shield",
+        "str_dex_armour",
+        "str_dex_shield",
+        "targe"
+      ]
+    }
+  },
+  "tower shields": {
+    "aged tower shield": {
+      "AR": 54,
+      "tags": [
+        "armour",
+        "default",
+        "shield",
+        "str_armour",
+        "str_shield"
+      ]
+    },
+    "ancestor tower shield": {
+      "AR": 60,
+      "tags": [
+        "armour",
+        "default",
+        "karui_basetype",
+        "shield",
+        "str_armour",
+        "str_shield"
+      ]
+    },
+    "barricade tower shield": {
+      "AR": 23,
+      "tags": [
+        "armour",
+        "default",
+        "maraketh_basetype",
+        "shield",
+        "str_armour",
+        "str_shield"
+      ]
+    },
+    "blacksteel tower shield": {
+      "AR": 72,
+      "tags": [
+        "armour",
+        "default",
+        "shield",
+        "str_armour",
+        "str_shield",
+        "thebeast_basetype"
+      ]
+    },
+    "braced tower shield": {
+      "AR": 18,
+      "tags": [
+        "armour",
+        "default",
+        "ezomyte_basetype",
+        "shield",
+        "str_armour",
+        "str_shield"
+      ]
+    },
+    "bulwark tower shield": {
+      "AR": 64,
+      "tags": [
+        "armour",
+        "default",
+        "shield",
+        "str_armour",
+        "str_shield"
+      ]
+    },
+    "crucible tower shield": {
+      "AR": 54,
+      "tags": [
+        "armour",
+        "default",
+        "karui_basetype",
+        "shield",
+        "str_armour",
+        "str_shield"
+      ]
+    },
+    "cultist tower shield": {
+      "AR": 61,
+      "tags": [
+        "armour",
+        "default",
+        "shield",
+        "str_armour",
+        "str_shield"
+      ]
+    },
+    "defiant tower shield": {
+      "AR": 69,
+      "tags": [
+        "armour",
+        "default",
+        "oriath_basetype",
+        "shield",
+        "str_armour",
+        "str_shield"
+      ]
+    },
+    "effigial tower shield": {
+      "AR": 28,
+      "tags": [
+        "armour",
+        "default",
+        "maraketh_basetype",
+        "shield",
+        "str_armour",
+        "str_shield"
+      ]
+    },
+    "fortress tower shield": {
+      "AR": 84,
+      "tags": [
+        "armour",
+        "default",
+        "shield",
+        "str_armour",
+        "str_shield"
+      ]
+    },
+    "goldworked tower shield": {
+      "AR": 72,
+      "tags": [
+        "armour",
+        "default",
+        "shield",
+        "str_armour",
+        "str_shield"
+      ]
+    },
+    "heraldric tower shield": {
+      "AR": 42,
+      "tags": [
+        "armour",
+        "default",
+        "shield",
+        "str_armour",
+        "str_shield",
+        "vaal_basetype"
+      ]
+    },
+    "metalworked tower shield": {
+      "AR": 58,
+      "tags": [
+        "armour",
+        "default",
+        "shield",
+        "str_armour",
+        "str_shield"
+      ]
+    },
+    "noble tower shield": {
+      "AR": 70,
+      "tags": [
+        "armour",
+        "default",
+        "shield",
+        "str_armour",
+        "str_shield"
+      ]
+    },
+    "painted tower shield": {
+      "AR": 12,
+      "tags": [
+        "armour",
+        "default",
+        "ezomyte_basetype",
+        "shield",
+        "str_armour",
+        "str_shield"
+      ]
+    },
+    "phalanx tower shield": {
+      "AR": 64,
+      "tags": [
+        "armour",
+        "default",
+        "oriath_basetype",
+        "shield",
+        "str_armour",
+        "str_shield"
+      ]
+    },
+    "rampart tower shield": {
+      "AR": 36,
+      "tags": [
+        "armour",
+        "default",
+        "maraketh_basetype",
+        "shield",
+        "str_armour",
+        "str_shield"
+      ]
+    },
+    "royal tower shield": {
+      "AR": 76,
+      "tags": [
+        "armour",
+        "default",
+        "shield",
+        "str_armour",
+        "str_shield"
+      ]
+    },
+    "splintered tower shield": {
+      "AR": 6,
+      "tags": [
+        "armour",
+        "default",
+        "ezomyte_basetype",
+        "shield",
+        "str_armour",
+        "str_shield"
+      ]
+    },
+    "stone tower shield": {
+      "AR": 45,
+      "tags": [
+        "armour",
+        "default",
+        "shield",
+        "str_armour",
+        "str_shield",
+        "vaal_basetype"
+      ]
+    },
+    "tawhoan tower shield": {
+      "AR": 100,
+      "tags": [
+        "armour",
+        "default",
+        "karui_basetype",
+        "shield",
+        "str_armour",
+        "str_shield"
+      ]
+    },
+    "vaal tower shield": {
+      "AR": 92,
+      "tags": [
+        "armour",
+        "default",
+        "shield",
+        "str_armour",
+        "str_shield"
       ]
     }
   },
