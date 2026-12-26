@@ -115,7 +115,7 @@
     "cloister": {
       "name": "cloister"
     },
-    "creek": {
+    "trail": {
       "boss": "bloated miller",
       "name": "creek"
     },
@@ -494,10 +494,6 @@
     "swarm": {
       "boss": "rattlecage",
       "name": "swarm"
-    },
-    "trail": {
-      "boss": "yama",
-      "name": "trail"
     },
     "trenches": {
       "boss": "devourer",
