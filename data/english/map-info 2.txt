@@ -260,6 +260,11 @@ type	=	monsters
 text	=	inc stun: +%
 ID	=	043
 
+[Monster have # increased Elemental Ailment Application]
+type	=	monsters
+text	=	ele ailments: +%
+ID	=	044
+
 [Monsters have # increased Elemental Ailment Application]
 type	=	monsters
 text	=	ele ailments: +%
