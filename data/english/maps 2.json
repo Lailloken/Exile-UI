@@ -10,7 +10,8 @@
       "name": "abyss"
     },
     "academy": {
-      "name": "academy"
+      "boss": "asinia",
+      "name": "epitaph"
     },
     "alpineridge": {
       "boss": "beira + ignagduk",
@@ -144,7 +145,8 @@
       "name": "deserted"
     },
     "divineheights": {
-      "name": "divine heights"
+      "boss": "blackjaw",
+      "name": "lofty summit"
     },
     "docks": {
       "name": "docks"
@@ -296,7 +298,8 @@
       "name": "mire"
     },
     "marooned": {
-      "name": "marooned"
+      "boss": "great white one",
+      "name": "sandspit"
     },
     "monument": {
       "name": "the monument"
@@ -344,7 +347,8 @@
       "name": "overgrown"
     },
     "overlook": {
-      "name": "overlook"
+      "boss": "viper",
+      "name": "vaal city"
     },
     "penitentiary": {
       "boss": "executioner",
@@ -473,7 +477,8 @@
       "name": "stronghold"
     },
     "suburb": {
-      "name": "suburb"
+      "boss": "draven",
+      "name": "necropolis"
     },
     "sulphuriccaverns": {
       "boss": "lord of the pit + bone colossus",
@@ -582,7 +587,8 @@
       "name": "the viridian wildwood"
     },
     "urbanpark": {
-      "name": "urban park"
+      "boss": "siora",
+      "name": "riverhold"
     },
     "vaalcity": {
       "boss": "viper",
