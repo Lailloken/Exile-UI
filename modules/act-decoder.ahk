@@ -55,7 +55,7 @@
 	If refresh
 		Return
 	Hotkey, If, vars.actdecoder.zones[vars.log.areaID] && WinActive("ahk_group poe_ahk_window")
-	If !GetKeyVK(hotkey)
+	If !Hotkeys_VK(hotkey)
 		settings.actdecoder.hotkey := ""
 	Else Hotkey, % Hotkeys_Convert(hotkey), Actdecoder_Hotkey, On
 }

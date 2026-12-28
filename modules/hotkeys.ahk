@@ -398,6 +398,14 @@ Hotkeys_Tab()
 	Sleep 100
 }
 
+Hotkeys_VK(key)
+{
+	local
+
+	vk := GetKeyVK(key)
+	Return (vk && vk = GetKeyVK("") && GetKeyName(key) = "" ? 0 : vk)
+}
+
 ;pre-defined contexts for hotkey command
 #If settings.maptracker.kills && settings.features.maptracker && (vars.maptracker.refresh_kills = 1)
 #If WinExist("ahk_id "vars.hwnd.horizons.main)

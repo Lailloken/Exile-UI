@@ -29,7 +29,7 @@ OnExit("Exit")
 Menu, Tray, Tip, Exile UI
 Menu, Tray, Icon, img\GUI\tray.ico
 
-vars := {"general": {"runcheck": A_TickCount}, "logging": FileExist("data\log.txt"), "MainThread": 1, "news": {}, "update": [0]}, LLK_Log("waiting for valid game-clients...")
+vars := {"general": {"runcheck": A_TickCount}, "linux": FileExist("linux"), "logging": FileExist("data\log.txt"), "MainThread": 1, "news": {}, "update": [0]}, LLK_Log("waiting for valid game-clients...")
 timeout := [LLK_IniRead("ini\config.ini", "settings", "kill script", 1), LLK_IniRead("ini\config.ini", "settings", "kill-timeout", 1)]
 While !WinExist("ahk_class POEWindowClass") && !WinExist("ahk_exe GeForceNOW.exe") ;wait for game-client window
 {
@@ -43,7 +43,7 @@ While !WinExist("ahk_class POEWindowClass") && !WinExist("ahk_exe GeForceNOW.exe
 If win_not_exist && (WinExist("ahk_class POEWindowClass") || WinExist("ahk_exe GeForceNOW.exe"))
 	Sleep, 5000
 LLK_Log("found game-client")
-vars.poe_version := CheckClient(), LLK_Log("--- tool launched" (vars.poe_version ? " (PoE 2)" : "") " ---")
+vars.poe_version := CheckClient(), LLK_Log("--- tool launched" (vars.poe_version ? " (PoE 2)" : "") . (vars.linux ? " on Linux" : "") " ---")
 
 If FileExist("add-ons")
 {

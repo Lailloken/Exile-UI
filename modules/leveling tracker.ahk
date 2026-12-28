@@ -113,7 +113,7 @@
 	settings.leveltracker.autotrack := !Blank(check := ini.settings.autotrack) ? check : 0
 	settings.leveltracker.slop := !Blank(check := ini.settings["rounded corners"]) ? check : 1
 
-	tree_hotkey := (!GetKeyVK(tree_hotkey) ? "" : tree_hotkey)
+	tree_hotkey := (!Hotkeys_VK(tree_hotkey) ? "" : tree_hotkey)
 	If !Blank(tree_hotkey)
 	{
 		Hotkey, If, vars.leveltracker.skilltree_schematics.GUI && WinActive("ahk_group poe_ahk_window")

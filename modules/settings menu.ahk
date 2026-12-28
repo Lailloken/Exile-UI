@@ -195,7 +195,7 @@ Settings_actdecoder2(cHWND := "")
 	Else If (check = "hotkey_save")
 	{
 		input := LLK_ControlGet(vars.hwnd.settings.hotkey)
-		If !(Blank(input) || GetKeyVK(input))
+		If !(Blank(input) || Hotkeys_VK(input))
 		{
 			LLK_ToolTip(Lang_Trans("m_hotkeys_error"), 1.5,,,, "Red")
 			Return
@@ -2193,7 +2193,7 @@ Settings_hotkeys2(cHWND)
 					Continue
 				hotkey := LLK_ControlGet(vars.hwnd.settings[val])
 
-				If !GetKeyVK(hotkey) && !(Blank(hotkey) && val = "menuwidget") || Blank(hotkey) && (val != "menuwidget")
+				If !Hotkeys_VK(hotkey) && !(Blank(hotkey) && val = "menuwidget") || Blank(hotkey) && (val != "menuwidget")
 				{
 					WinGetPos, x, y, w,, % "ahk_id "vars.hwnd.settings[val]
 					LLK_ToolTip(Lang_Trans("m_hotkeys_error"),, x + w, y,, "red")
@@ -2939,7 +2939,7 @@ Settings_leveltracker2(cHWND := "")
 	Else If (check = "tree_hotkey_save")
 	{
 		input := LLK_ControlGet(vars.hwnd.settings.tree_hotkey)
-		If !GetKeyVK(input) && !Blank(input)
+		If !Hotkeys_VK(input) && !Blank(input)
 		{
 			LLK_ToolTip(Lang_Trans("m_hotkeys_error"),,,,, "Red")
 			Return
@@ -2976,7 +2976,7 @@ Settings_leveltracker2(cHWND := "")
 				Loop, Parse, % "^!+#"
 					input := (A_Index = 1 ? input%outer% : input), input := StrReplace(input, A_LoopField)
 
-			If !GetKeyVK(input) || (input1 = input2)
+			If !Hotkeys_VK(input) || (input1 = input2)
 			{
 				WinGetPos, x, y, w, h, % "ahk_id " vars.hwnd.settings["hotkey_" outer]
 				LLK_ToolTip(Lang_Trans("m_hotkeys_error"), 1.5, x, y + h - 1,, "Red")
@@ -3637,7 +3637,7 @@ Settings_macros2(cHWND)
 
 		Case InStr(check, "hotkeysave_"):
 			input := LLK_ControlGet(vars.hwnd.settings["hotkey_" control])
-			If Blank(input) || GetKeyVK(input)
+			If Blank(input) || Hotkeys_VK(input)
 			{
 				Hotkey, IfWinActive, ahk_group poe_ahk_window
 				If !Blank(settings.macros["hotkey_" control])
@@ -4232,7 +4232,7 @@ Settings_maptracker2(cHWND)
 			If (StrLen(input) != 1)
 				Loop, Parse, % "#!^+"
 					input := StrReplace(input, A_LoopField)
-			If !Blank(input) && GetKeyVK(input)
+			If !Blank(input) && Hotkeys_VK(input)
 			{
 				settings.maptracker.portal_hotkey := LLK_ControlGet(cHWND)
 				IniWrite, % settings.maptracker.portal_hotkey, % "ini" vars.poe_version "\map tracker.ini", settings, portal-scroll hotkey
@@ -4404,7 +4404,7 @@ Settings_menu(section := "", mode := 0, NA := 1) ;mode parameter is used when ma
 	}
 
 	vars.settings.GUI_toggle := toggle := !toggle, GUI_name := "settings_menu" toggle, animations := settings.general.animations
-	Gui, %GUI_name%: New, % "-DPIScale -Caption +LastFound +AlwaysOnTop +ToolWindow +E0x02000000 +E0x00080000 HWNDsettings_menu", LLK-UI: Settings Menu (%section%)
+	Gui, %GUI_name%: New, % "-DPIScale -Caption +LastFound +AlwaysOnTop +ToolWindow HWNDsettings_menu" (vars.linux ? " +Border" : " +E0x02000000 +E0x00080000"), LLK-UI: Settings Menu (%section%)
 	Gui, %GUI_name%: Color, Black
 	WinSet, TransColor, % "Purple" (animate && animations.enable ? " " animations.trans : "")
 	Gui, %GUI_name%: Margin, % vars.settings.xMargin, % vars.settings.line1
@@ -4524,7 +4524,8 @@ Settings_menu(section := "", mode := 0, NA := 1) ;mode parameter is used when ma
 	If (cBorder_check != cButtons "|" cButtons2)
 		cBorder_check := cButtons "|" cButtons2, cBorder := RGB_Max(cButtons, cButtons2)
 
-	Gui, %GUI_name%: Add, Pic, % "x0 y0", % "HBitmap:" Gui_BackgroundPanel(vars.hwnd.settings.main, slop, 2*settings.general.radius)
+	If !vars.linux
+		Gui, %GUI_name%: Add, Pic, % "x0 y0", % "HBitmap:" Gui_BackgroundPanel(vars.hwnd.settings.main, slop, 2*settings.general.radius)
 	WinSet, Redraw,, % "ahk_id " vars.hwnd.settings.main
 	Sleep 50
 
@@ -6057,7 +6058,7 @@ Settings_stash2(cHWND)
 			If (StrLen(input0 := LLK_ControlGet(vars.hwnd.settings.hotkey)) > 1)
 				Loop, Parse, % "^!#+"
 					input := (A_Index = 1) ? input0 : input, input := StrReplace(input, A_LoopField)
-			If !GetKeyVK(input)
+			If !Hotkeys_VK(input)
 			{
 				WinGetPos, x, y, w, h, % "ahk_id " vars.hwnd.settings.hotkey
 				LLK_ToolTip(Lang_Trans("m_hotkeys_error"), 1.5, x + w - 1, y,, "Red")
@@ -6446,7 +6447,7 @@ Settings_TLDR2(cHWND)
 
 			If Blank(input)
 				IniWrite, % """""", % "ini" vars.poe_version "\TLDR.ini", settings, toggle highlighting hotkey
-			Else If GetKeyVK(input)
+			Else If Hotkeys_VK(input)
 			{
 				settings.TLDR.z_hotkey := input
 				IniWrite, % input, ini\TLDR.ini, settings, toggle highlighting hotkey
@@ -6462,7 +6463,7 @@ Settings_TLDR2(cHWND)
 				Loop, Parse, % "+!^#"
 					input_check := StrReplace(input_check, A_LoopField)
 
-			If Blank(input_check) || !GetKeyVK(input_check)
+			If Blank(input_check) || !Hotkeys_VK(input_check)
 			{
 				WinGetPos, x, y, w, h, % "ahk_id "vars.hwnd.settings.hotkey
 				LLK_ToolTip(Lang_Trans("m_hotkeys_error"),, x, y + h,, "red")

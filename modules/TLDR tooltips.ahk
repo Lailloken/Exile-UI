@@ -24,7 +24,7 @@
 		If (StrLen(settings.TLDR[key]) > 1)
 			Loop, Parse, % "+!^#"
 				settings.TLDR[key "_single"] := StrReplace(settings.TLDR[key "_single"], A_LoopField)
-		If !GetKeyVK(settings.TLDR[key "_single"])
+		If !Hotkeys_VK(settings.TLDR[key "_single"])
 			IniWrite, % """" (settings.TLDR[key] := "") """", % "ini" vars.poe_version "\TLDR.ini", settings, % val
 	}
 

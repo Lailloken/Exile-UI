@@ -513,12 +513,32 @@ Gui_Label(GUI_name, options, text := " ", tooltip := "", global_hwnd := "", corn
 	If IsObject(enabled)
 		tColor := enabled.2, enabled := enabled.1
 
-	Gui, %GUI_name%: Add, Text, % options " BackgroundTrans HWNDhwnd_text" (Blank(enabled) ? "" : " c" (enabled ? vars.settings.cEnabled : (Blank(tColor) ? settings.general.cDisabled : tColor))), % text
-	If !(no_border && !color)
-		Gui, %GUI_name%: Add, Pic, % (RegExMatch(options, "i)(^|\s)hidden($|\s)") ? "Hidden " : "") "xp yp BackgroundTrans HWNDhwnd_pic", % "HBitmap:" Gui_BackgroundPanel(hwnd_text, (IsObject(corners) ? corners : 0), radius, border, color)
+	Loop, % (vars.linux ? 2 : 1)
+	{
+		hwnd_bottom := hwnd_text
+		Gui, %GUI_name%: Add, Text, % options " BackgroundTrans HWNDhwnd_text" (Blank(enabled) ? "" : " c" (enabled ? vars.settings.cEnabled : (Blank(tColor) ? settings.general.cDisabled : tColor))), % text
 
-	If hwnd_toggle
-		Gui, %GUI_name%: Add, Pic, % "xp yp HWNDhwnd_toggle", % "HBitmap:" Gui_BackgroundPanel([hwnd_pic], corners, radius,, color)
+		If (no_border && !color)
+			Break
+		Else
+			If (A_Index = 2)
+				GuiControl, % "+Hidden", % hwnd_bottom
+			Else
+			{
+				If vars.linux && hwnd_toggle
+					Gui, %GUI_name%: Add, Pic, % "xp yp HWNDhwnd_toggle", % "HBitmap:" Gui_BackgroundPanel(hwnd_text, corners, radius,, color)
+				Gui, %GUI_name%: Add, Pic, % (RegExMatch(options, "i)(^|\s)hidden($|\s)") ? "Hidden " : "") "xp yp BackgroundTrans HWNDhwnd_pic", % "HBitmap:" Gui_BackgroundPanel(hwnd_text, (IsObject(corners) ? corners : 0), radius, border, color)
+				If !vars.linux && hwnd_toggle
+					Gui, %GUI_name%: Add, Pic, % "xp yp HWNDhwnd_toggle", % "HBitmap:" Gui_BackgroundPanel([hwnd_pic], corners, radius,, color)
+			}
+
+		Loop, Parse, options, % " "
+		{
+			If (A_Index = 1)
+				options := "xp yp wp hp"
+			options .= (RegExMatch(A_LoopField, "i)^(x|y|w(p|.*\d)|h(p|.*\d))") ? "" : " " A_LoopField)
+		}
+	}	
 
 	If tooltip
 		vars.hwnd.help_tooltips[tooltip] := hwnd_text
@@ -926,8 +946,12 @@ Gui_Slider(hwnd_label, array_mincurrentmax, interval, format := "", increment :=
 		If (Abs(x1 - x) >= Abs(y1 - y))
 			val := (x1 >= x ? Min(current + increment * ((x1 - x)//interval), max) : Max(current - increment * ((x - x1)//interval), min))
 		Else val := (y1 <= y ? Min(current + increment * ((y - y1)//interval), max) : Max(current - increment * ((y1 - y)//interval), min))
-		GuiControl, Text, % hwnd_label, % format.1 . val . format.2
-		GuiControl, movedraw, % hwnd_label
+
+		If (val != prev_val)
+		{
+			GuiControl, Text, % hwnd_label, % format.1 . (prev_val := val) . format.2
+			GuiControl, movedraw, % hwnd_label
+		}
 		Sleep 50
 	}
 	Return val
