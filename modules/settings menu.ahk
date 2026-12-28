@@ -211,6 +211,7 @@ Settings_actdecoder2(cHWND := "")
 		GuiControl, +Hidden, % vars.hwnd.settings.hotkey_save
 		GuiControl, +Hidden, % vars.hwnd.settings.hotkey_save_bar
 		GuiControl, -Hidden, % vars.hwnd.settings.hotkey_label
+		GuiControl, -Hidden, % vars.hwnd.settings.hotkey_label_bar
 	}
 	Else If InStr(check, "zonesopac_")
 	{
@@ -6954,7 +6955,7 @@ Settings_LeagueSelection(ByRef yCoord, ByRef width)
 			LLK_PanelDimensions(dimensions, fSize - (vars.poe_version ? 0 : 2), width, height), widths[outer] := width
 		}
 		For key in objects[outer]
-			hwnd := Gui_Label(GUI, (A_Index = 1 ? "Section ys x+0" : "xs y+0") " w" widths[outer] " h" settings.general.fHeight - 2 " 0x200 Center gSettings_LeagueSelection2" (key = league[outer] ? " cLime" : "")
+			hwnd := Gui_Label(GUI, (A_Index = 1 ? "Section ys x+0" : "xs y+0") " w" widths[outer] " h" settings.general.fHeight - 2 . (vars.poe_version ? "" : " 0x200") " Center gSettings_LeagueSelection2" (key = league[outer] ? " cLime" : "")
 				, Lang_Trans("global_league_" key), "settings_league selection" handle, "hwnd.settings.leagueselect_" outer "|" key, [0, (outer = loops && A_Index = 1), (count_prev && A_Index = objects[outer].Count() && A_Index > count_prev ? 1 : 0)
 				, ((objects[outer + 1].Count() && objects[outer].Count() > objects[outer + 1].Count() || !objects[outer + 1].Count()) && A_Index = objects[outer].Count())],,, cButtons)
 			, handle .= "|", count := A_Index
