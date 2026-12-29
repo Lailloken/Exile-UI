@@ -732,7 +732,7 @@ Gui_MsgBox(usecase, title := "exile ui", text := "[]", coords := "[]", choices :
 		vars.MsgBox := {}
 
 	GUI := "MsgBox_" LLK_StringReplace(usecase, [[" ", "_"], ["-", "_"]]), fHeight := settings.general.fHeight
-	Gui, %GUI%: New, -DPIScale -Caption +LastFound +AlwaysOnTop +ToolWindow HWNDhwnd_msgbox +E0x02000000 +E0x00080000
+	Gui, %GUI%: New, % "-DPIScale -Caption +LastFound +AlwaysOnTop +ToolWindow HWNDhwnd_msgbox " (vars.linux ? "+Border" : "+E0x02000000 +E0x00080000")
 	Gui, %GUI%: Color, Black
 	WinSet, TransColor, Purple
 	Gui, %GUI%: Margin, % fHeight//2, % fHeight//3
@@ -764,7 +764,8 @@ Gui_MsgBox(usecase, title := "exile ui", text := "[]", coords := "[]", choices :
 
 	Gui, %GUI%: Add, Text, % "xs y+1 w10 h" settings.general.fHeight//2 " BackgroundTrans"
 	Gui, %GUI%: Show, % "NA x10000 y10000 AutoSize"
-	Gui, %GUI%: Add, Pic, % "x0 y0", % "HBitmap:" Gui_BackgroundPanel(hwnd_msgbox, settings.general.slop, 2*settings.general.radius)
+	If !vars.linux
+		Gui, %GUI%: Add, Pic, % "x0 y0", % "HBitmap:" Gui_BackgroundPanel(hwnd_msgbox, settings.general.slop, 2*settings.general.radius)
 	WinSet, Redraw,, % "ahk_id " hwnd_msgbox
 	Sleep 50
 	WinGetPos,,, Width, Height, ahk_id %hwnd_msgbox%
