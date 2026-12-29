@@ -1235,15 +1235,13 @@ Startup()
 	{
 		Run, % """" A_AhkPath """ """ A_ScriptDir "\modules\_secondary thread.ahk""", % A_ScriptDir, UseErrorLevel, PID
 		If PID
-			WinWait, ahk_pid %PID%,, 1.5
-		vars.general.MultiThreading := ErrorLevel ? 0 : 1, vars.general.bThread := "LLK-UI: B-Thread"
+			WinWait, ahk_pid %PID%,, 5
+		vars.general.MultiThreading := (ErrorLevel ? 0 : 1), vars.general.bThread := "LLK-UI: B-Thread"
 		string := json.dump({"PID": DllCall("GetCurrentProcessId"), "monitor": vars.monitor.Clone(), "client": vars.client.Clone()})
 		If vars.general.MultiThreading && !StringSend(string)
-		{
 			vars.general.MultiThreading := 0
-			If PID
-				PostMessage, 0x8000, 0, 0,, % vars.general.bThread
-		}
+		If !vars.general.MultiThreading && PID
+			Process, Close, %PID%
 		LLK_Log("launch of secondary thread: " (vars.general.MultiThreading ? "successful" : "failed"))
 	}
 
