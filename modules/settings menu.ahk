@@ -1968,12 +1968,6 @@ Settings_general2(cHWND := "")
 		Default:
 			If InStr(check, "slop")
 			{
-				For type in {"menu": 1, "macros": 1}
-				{
-					For key, hbm in vars.pics.radial[type]
-						DeleteObject(hbm)
-					vars.pics.radial[type] := {}
-				}
 				IniWrite, % (settings.general.slop := SubStr(check, 0)), % "ini\config.ini", settings, rounded corners ;store it globally, for both games
 				Settings_menu()
 			}
@@ -2049,6 +2043,13 @@ Settings_general2(cHWND := "")
 				settings.general.cButtons := settings.general.themes[settings.general.theme].1, settings.general.cButtons2 := settings.general.themes[settings.general.theme].2
 				settings.general.cDisabled := RGB_Middle(settings.general.cButtons,, 1), Settings_menu(), refresh_guide := 1
 			}
+			If RegexMatch(check, "i)theme|slop")
+				For type in {"menu": 1, "macros": 1}
+				{
+					For key, hbm in vars.pics.radial[type]
+						DeleteObject(hbm)
+					vars.pics.radial[type] := {}
+				}
 	}
 	If refresh_guide && LLK_Overlay(vars.hwnd.leveltracker.main, "check")
 		Leveltracker_Progress(1)
@@ -4435,11 +4436,16 @@ Settings_menu(section := "", mode := 0, NA := 1) ;mode parameter is used when ma
 	Gui_Label(GUI_name, (vars.general.safe_mode ? "Hidden " : "") "Section xs x" xMargin " y+" vars.settings.line1 " w" section_width " Center", Lang_Trans("ms_header"),,, [slop, 0, 0, 0], radius, -2)
 	Gui_Label(GUI_name, (vars.general.safe_mode ? "Hidden " : "") "Section ys x+0 w" wHeader " Center", Lang_Trans("ms_header2"),,, [0, slop, 0, 0], radius, - 2)
 	Gui, %GUI_name%: Font, % "s" settings.general.fSize
-	Gui, %GUI_name%: Add, Pic, % (vars.general.safe_mode ? "Hidden " : "") "Section xs y+0 BackgroundTrans HWNDhwnd gSettings_menu", % "HBitmap:*" vars.pics.settings.selection_general
-	Gui, %GUI_name%: Add, Pic, % (vars.general.safe_mode ? "Hidden " : "") "xp yp BackgroundTrans HWNDhwnd1", % "HBitmap:" Gui_BackgroundPanel([hwnd],, radius, (active ? "push FFFF00" : ""), cButtons)
+	Loop, % (vars.linux ? 2 : 1)
+	{
+		Gui, %GUI_name%: Add, Pic, % (vars.general.safe_mode || vars.linux && A_Index = 1 ? "Hidden " : "") . (A_Index = 2 ? "xp yp" : "Section xs y+0") " BackgroundTrans HWNDhwnd gSettings_menu", % "HBitmap:*" vars.pics.settings.selection_general
+		If (A_Index = 2)
+			Break
+		Gui, %GUI_name%: Add, Pic, % (vars.general.safe_mode ? "Hidden " : "") "xp yp BackgroundTrans HWNDhwnd1", % "HBitmap:" Gui_BackgroundPanel([hwnd],, radius, (active ? "push FFFF00" : ""), cButtons)
+	}
 	ControlGetPos, x, y,, h,, ahk_id %hwnd%
 	vars.hwnd.settings.general := hwnd, vars.settings.xSelection := x, vars.settings.ySelection := y + h + vars.settings.xMargin, vars.settings.wSelection := section_width
-	vars.hwnd.settings["background_general"] := vars.hwnd.help_tooltips["settings_selection general"] := hwnd1, vars.settings.x_anchor := vars.settings.wSelection + 2*vars.settings.xMargin
+	vars.hwnd.settings["background_general"] := hwnd1, vars.hwnd.help_tooltips["settings_selection general"] := (vars.linux ? hwnd : hwnd1), vars.settings.x_anchor := vars.settings.wSelection + 2*vars.settings.xMargin
 	feature_check := {"actdecoder": "actdecoder", "betrayal-info": "betrayal", "cheat-sheets": "cheatsheets", "leveling tracker": "leveltracker", "mapping tracker": "maptracker", "map-info": "mapinfo", "tldr-tooltips": "TLDR", "sanctum": "sanctum", "stash-ninja": "stash", "filterspoon" : "lootfilter", "item-info": "iteminfo", "statlas": "statlas", "anoints": "anoints", "addons": "addons", "runeshaping": "runeshaping"}
 	feature_check2 := {"item-info": 1, "mapping tracker": 1, "map-info": 1, "statlas": 1, "runeshaping": 1}, cDisabled := settings.general.cDisabled
 
@@ -4460,26 +4466,32 @@ Settings_menu(section := "", mode := 0, NA := 1) ;mode parameter is used when ma
 				If object.version && (sheet_check := LLK_HasVal(vars.cheatsheets.samples, sheet, 1,,, 1)) && (object.version < vars.cheatsheets.samples[sheet_check].version)
 					color := " cLime"
 
-		If !main_section && FileExist("img\GUI\settings\" val "*")
+		Loop, % (vars.linux ? 2 : 1)
 		{
-			If !vars.pics.settings[val]
-				vars.pics.settings[val] := LLK_ImageCache("img\GUI\settings\" val . (val = "client" ? vars.poe_version : "") ".png", dIcon)
-			Gui, %GUI_name%: Add, Pic, % "ys x+0 BackgroundTrans gSettings_menu HWNDhwnd", % "HBitmap:*" vars.pics.settings[val]
+			If !main_section && FileExist("img\GUI\settings\" val "*")
+			{
+				If !vars.pics.settings[val]
+					vars.pics.settings[val] := LLK_ImageCache("img\GUI\settings\" val . (val = "client" ? vars.poe_version : "") ".png", dIcon)
+				Gui, %GUI_name%: Add, Pic, % (vars.linux && A_Index = 1 ? "Hidden " : "") . (A_Index = 2 ? "xp yp" : "ys x+0") " BackgroundTrans gSettings_menu HWNDhwnd", % "HBitmap:*" vars.pics.settings[val]
+			}
+			Else Gui, %GUI_name%: Add, Text, % (vars.linux && A_Index = 1 ? "Hidden " : "") . (A_Index = 2 ? "xp yp wp hp" : (main_section = 1 ? "Section x" vars.settings.xMargin " yp" : "xs y+0") " w" section_width " h" fHeight) " BackgroundTrans gSettings_menu HWNDhwnd" color, % " " Lang_Trans("ms_" val, (vars.poe_version && val = "sanctum") ? 2 : 1)
+
+			If (A_Index = 2)
+				Break
+			If slop
+				slop2 := (val = "donations" ? [0, 0, 0, 1] : (index = vars.settings.sections.Count() ? [0, 0, 1, 1] : 0))
+			Else slop2 := 0
+			Gui, %GUI_name%: Add, Pic, % "xp yp BackgroundTrans HWNDhwnd1", % "HBitmap:" Gui_BackgroundPanel((!main_section ? [hwnd] : hwnd), slop2, radius, (active ? "push FFFF00" : ""), cButtons)
+			
+			If RegExMatch(val, "client|screen-checks|updater")
+			Gui, %GUI_name%: Add, Pic, % (vars.linux ? "Hidden " : "") "xp yp BackgroundTrans HWNDhwnd2", % "HBitmap:" Gui_BackgroundPanel([hwnd], slop2, radius, (active ? "push FFFF00" : ""), (InStr("client,screen-checks", val) || (val = "updater" && IsNumber(vars.update.1) && vars.update.1 < 0) ? "700000" : "006000"))
+			Else hwnd2 := ""
 		}
-		Else Gui, %GUI_name%: Add, Text, % (main_section = 1 ? "Section x" vars.settings.xMargin " yp" : "xs y+0") " w" section_width " h" fHeight " BackgroundTrans gSettings_menu HWNDhwnd" color, % " " Lang_Trans("ms_" val, (vars.poe_version && val = "sanctum") ? 2 : 1)
 
-		If slop
-			slop2 := (val = "donations" ? [0, 0, 0, 1] : (index = vars.settings.sections.Count() ? [0, 0, 1, 1] : 0))
-		Else slop2 := 0
-		Gui, %GUI_name%: Add, Pic, % "xp yp BackgroundTrans HWNDhwnd1", % "HBitmap:" Gui_BackgroundPanel((!main_section ? [hwnd] : hwnd), slop2, radius, (active ? "push FFFF00" : ""), cButtons)
-		If RegExMatch(val, "client|screen-checks|updater")
-			Gui, %GUI_name%: Add, Pic, % "xp yp BackgroundTrans HWNDhwnd2", % "HBitmap:" Gui_BackgroundPanel([hwnd], slop2, radius, (active ? "push FFFF00" : ""), (InStr("client,screen-checks", val) || (val = "updater" && IsNumber(vars.update.1) && vars.update.1 < 0) ? "700000" : "006000"))
-		Else hwnd2 := ""
-
-		vars.hwnd.settings[val] := hwnd, vars.hwnd.settings["background_"val] := hwnd1, main_section += (main_section ? 1 : 0)
+		vars.hwnd.settings[val] := hwnd, vars.hwnd.settings["background_"val] := (vars.linux ? hwnd2 : hwnd1), main_section += (main_section ? 1 : 0)
 		If !main_section
 		{
-			vars.hwnd.help_tooltips["settings_selection " val] := hwnd1
+			vars.hwnd.help_tooltips["settings_selection " val] := (vars.linux ? hwnd : hwnd1)
 			If hwnd2
 				vars.hwnd.help_tooltips["settings_selection " val "|"] := hwnd2
 		}
@@ -5714,7 +5726,7 @@ Settings_ScreenChecksValid(type := "")
 	If (type = "image")
 		Return [active_image, valid]
 
-	GuiControl, % (!valid ? "+" : "-") "Hidden", % vars.hwnd.settings["background_screen-checks"]
+	GuiControl, % (vars.linux ? (!valid ? "-" : "+") : (!valid ? "+" : "-")) "Hidden", % vars.hwnd.settings["background_screen-checks"]
 }
 
 Settings_searchstrings()
