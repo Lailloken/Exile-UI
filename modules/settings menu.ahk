@@ -1968,6 +1968,12 @@ Settings_general2(cHWND := "")
 		Default:
 			If InStr(check, "slop")
 			{
+				For type in {"menu": 1, "macros": 1}
+				{
+					For key, hbm in vars.pics.radial[type]
+						DeleteObject(hbm)
+					vars.pics.radial[type] := {}
+				}
 				IniWrite, % (settings.general.slop := SubStr(check, 0)), % "ini\config.ini", settings, rounded corners ;store it globally, for both games
 				Settings_menu()
 			}
@@ -3624,7 +3630,7 @@ Settings_macros2(cHWND)
 			LLK_FontDimensions(settings.macros.sMenu, height, width), settings.macros.wMenu := width
 			For key, hbm in vars.pics.radial.macros
 				DeleteObject(hbm)
-			vars.pics.radial.macros := {}, Settings_menu("macros")
+			vars.pics.radial.macros := {}
 
 		Case InStr(check, "fasttravel_"):
 			IniWrite, % (settings.macros[control] := !settings.macros[control]), % "ini" vars.poe_version "\chat macros.ini", settings, % "enable " control

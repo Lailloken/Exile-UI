@@ -11,7 +11,7 @@
 	}
 }
 
-Gui_BackgroundPanel(HWND, rounded_corners := "[]", radius := "", border := "[]", color := 0)
+Gui_BackgroundPanel(HWND, rounded_corners := "[]", radius := "", border := "[]", color := 0, draw_img := "")
 {
 	local
 	global vars, settings
@@ -39,10 +39,17 @@ Gui_BackgroundPanel(HWND, rounded_corners := "[]", radius := "", border := "[]",
 	Else resize := 0
 
 	If IsObject(HWND)
+	{
+		If IsNumber(HWND.2) && IsNumber(HWND.3)
+			size := {"w": HWND.2, "h": HWND.3}, no_bg := HWND.1
 		HWND := HWND.1, no_resize := 1
+	}
 
-	WinGet, is_window, ControlListHwnd, ahk_id %HWND%
-	size := LLK_WinGetPos(HWND), size.h += (is_window || no_resize ? 0 : 2 + resize)
+	If !IsObject(size)
+	{
+		WinGet, is_window, ControlListHwnd, ahk_id %HWND%
+		size := LLK_WinGetPos(HWND), size.h += (is_window || no_resize ? 0 : 2 + resize)
+	}
 
 	If !IsObject(border)
 	{
@@ -63,10 +70,10 @@ Gui_BackgroundPanel(HWND, rounded_corners := "[]", radius := "", border := "[]",
 	If !IsNumber(radius)
 		radius := Ceil(is_window ? Min(size.h, size.w)/30 : (size.h - (no_resize ? 0 : 2))/3)
 
-	pBitmap := Gdip_CreateBitmap(size.w, size.h), G := Gdip_GraphicsFromImage(pBitmap,, (is_window ? 3 : 4)), Gdip_SetPixelOffsetMode(G, 4)
+	pBitmap := Gdip_CreateBitmap(size.w, size.h), G := Gdip_GraphicsFromImage(pBitmap,, (is_window || no_bg ? 3 : 4)), Gdip_SetPixelOffsetMode(G, 4)
 	If !brushes[0]
 		brushes[0] := Gdip_BrushCreateSolid(0xFF000000), brushes["800080"] := Gdip_BrushCreateSolid(0xFF800080)
-	If LLK_HasVal(rounded_corners, 1)
+	If !no_bg && LLK_HasVal(rounded_corners, 1)
 		Gdip_FillRectangle(G, brushes[(!is_window ? 0 : "800080")], 0, 0, size.w, size.h)
 
 	For index, hex in border
@@ -75,7 +82,7 @@ Gui_BackgroundPanel(HWND, rounded_corners := "[]", radius := "", border := "[]",
 			Continue
 		If !brushes[hex]
 			brushes[hex] := Gdip_BrushCreateSolid(0xFF . hex)
-		If is_window && (index > 1 && !aa)
+		If (is_window || no_bg) && (index > 1 && !aa)
 			Gdip_SetSmoothingMode(G, 4), aa := 1
 		offset := index - 1
 		Gdip_FillRoundedRectangle(g, brushes[hex], offset, offset, size.w - 2*offset, size.h - 2*offset, Max(1, radius - offset), (slop && border.Count() > 2 && index >= border.Count() - 1 ? [1, 1, 1, 1] : rounded_corners))
@@ -84,10 +91,16 @@ Gui_BackgroundPanel(HWND, rounded_corners := "[]", radius := "", border := "[]",
 	If !brushes[color]
 		brushes[color] := Gdip_BrushCreateSolid(trans ? color : 0xFF . color)
 
-	If trans
+	If trans || no_bg
 		Gdip_SetCompositingMode(G, 1), Gdip_SetSmoothingMode(G, 3)
 	If (color != border[border.MaxIndex()])
 		Gdip_FillRoundedRectangle(g, brushes[color], border.Count(), border.Count(), size.w - 2*border.Count(), size.h - 2*border.Count(), Max(1, radius - border.Count()), (slop ? [1, 1, 1, 1] : rounded_corners))
+
+	If draw_img && FileExist(draw_img)
+	{
+		pBitmap_draw := Gdip_CreateBitmapFromFile(draw_img), resized := Gdip_ResizeBitmap(pBitmap_draw, size.w - radius, 10000, 1, 7, 1), Gdip_DisposeBitmap(pBitmap_draw), pBitmap_draw := resized
+		Gdip_DrawImageFast(G, pBitmap_draw, radius//2, radius//2), Gdip_DisposeBitmap(pBitmap_draw)
+	}
 	hBitmap := Gdip_CreateHBITMAPFromBitmap(pBitmap), Gdip_DisposeImage(pBitmap), Gdip_DeleteGraphics(G)
 	Return hBitmap
 }
@@ -782,12 +795,14 @@ Gui_RadialMenu(selection := "", longpress := 0)
 	static toggle := 0
 
 	active := (vars.radial.active = "menu" ? "menu" : "macros"), height := 4 * settings[(active = "menu" ? "general" : "macros")].wMenu, toggle := !toggle, GUI := "radial_menu" toggle
-	vars.radial.click_select := (longpress ? vars.radial.click_select : ""), vars.radial.wait := 1, animations := settings.general.animations
+	vars.radial.click_select := (longpress ? vars.radial.click_select : ""), vars.radial.wait := 1, animations := settings.general.animations, slop := settings.general.slop, height := height + Ceil(height/3)
+	While Mod(height, 2)
+		height += 1
 
-	Gui, %GUI%: New, -DPIScale -Caption +LastFound +AlwaysOnTop +ToolWindow HWNDradial_menu +E0x02000000 +E0x00080000
+	Gui, %GUI%: New, % "-DPIScale -Caption +LastFound +AlwaysOnTop +ToolWindow HWNDradial_menu" (vars.linux ? "" : " +E0x02000000 +E0x00080000")
 	Gui, %GUI%: Color, Purple
 	WinSet, TransColor, % "Purple" (animations.enable && !longpress ? " " animations.trans : "")
-	Gui, %GUI%: Margin, % (margin := Round(height/6)), % margin
+	Gui, %GUI%: Margin, % (margin := Round(height/10)), % margin
 	Gui, %GUI%: Font, % "s" settings[(active = "menu" ? "general" : "macros")].sMenu " cWhite", % vars.system.font
 	hwnd_old := vars.hwnd.radial.main, vars.hwnd.radial := {"main": radial_menu, "indexed": {}}, positions := [], poe2 := {"anoints": 1, "lootfilter": 1}
 
@@ -797,38 +812,36 @@ Gui_RadialMenu(selection := "", longpress := 0)
 		If val && !IsNumber(val)
 		{
 			click := vars.radial.click_select
-			If (val = "settings") && (click && (click != "settings") || InStr("fasttravel, custommacros", vars.radial.active))
-				img := "settings_bg"
-			Else img := (val = "close" && click = "notepad" ? "notepad_close" : (val = "close" && click = "leveltracker" ? "leveltracker_close" : val))
+			img := (val = "close" && click = "notepad" ? "notepad_close" : (val = "close" && click = "leveltracker" ? "leveltracker_close" : val))
 			file := (val = "leveltracker" && !(vars.hwnd.leveltracker.main || vars.leveltracker.toggle)) ? "0" : (poe2[val] ? vars.poe_version : "")
 			file := (val = "maptracker" && vars.maptracker.pause) ? 0 : file
 			If !vars.pics.radial[active][img . file]
-				vars.pics.radial[active][img . file] := LLK_ImageCache("img\GUI\radial menu\" img . file ".png", height)
+				vars.pics.radial[active][img . file] := Gui_BackgroundPanel([1, height, height], slop,,,, "img\GUI\radial menu\" img . file ".png")
 			If RegExMatch(val, "i)(leveltracker|maptracker)$")
 				If !vars.pics.radial[active][img . (file = "0" ? "" : "0")]
-					vars.pics.radial[active][img . (file = "0" ? "" : "0")] := LLK_ImageCache("img\GUI\radial menu\" img . (file = "0" ? "" : "0") ".png", height)
+					vars.pics.radial[active][img . (file = "0" ? "" : "0")] := Gui_BackgroundPanel([1, height, height], slop,,,, "img\GUI\radial menu\" img . (file = "0" ? "" : "0") ".png")
 		}
 
 		style := (InStr("147", index) ? "Section" : "") . (InStr("47", index) ? " xs" : (index = 1 ? "" : " ys"))
 		If !val
-			Gui, %GUI%: Add, Progress, % style " w" height + 2 " h" height + 2 " Disabled BackgroundTrans Hidden Border HWNDhwnd"
+			Gui, %GUI%: Add, Progress, % style " w" height " h" height " Disabled BackgroundTrans Hidden HWNDhwnd"
 		Else If (val != "settings" && vars.radial.active = "custommacros")
 		{
 			If !vars.pics.radial[active].square_black
-				vars.pics.radial[active].square_black := LLK_ImageCache("img\GUI\square_black.png", height)
-			Gui, %GUI%: Add, Text, % style " w" height + 2 " h" height + 2 " Center 0x200 BackgroundTrans HWNDhwnd0", % settings.macros["label_" val]
-			Gui, %GUI%: Add, Pic, % "xp yp Border HWNDhwnd", % "HBitmap:*" vars.pics.radial[active].square_black
+				vars.pics.radial[active].square_black := Gui_BackgroundPanel([1, height, height], slop)
+			Loop, % (vars.linux ? 2 : 1)
+			{
+				Gui, %GUI%: Add, Text, % (A_Index = 1 ? (vars.linux ? "Hidden " : "") . style " w" height " h" height : "xp yp wp hp") " Center 0x200 BackgroundTrans HWNDhwnd0", % settings.macros["label_" val]
+				If (A_Index = 2)
+					Break
+				Gui, %GUI%: Add, Pic, % "xp yp HWNDhwnd", % "HBitmap:*" vars.pics.radial[active].square_black
+			}
 		}
-		Else
-		{
-			Gui, %GUI%: Add, Pic, % style " Border BackgroundTrans HWNDhwnd", % "HBitmap:*" vars.pics.radial[active][img . file]
-			If (vars.radial.active = "fasttravel") || (vars.radial.active = "menu" && val = "settings") && (!vars.radial.click_select || vars.radial.click_select = "settings")
-				Gui, %GUI%: Add, Progress, % "Disabled xp yp wp hp HWNDhwnd Border BackgroundBlack c" (vars.radial.active = "menu" && vars.update.1 ? (vars.update.1 > 0 ? "Lime" : "Red") : "Black"), 100
-		}
+		Else Gui, %GUI%: Add, Pic, % style " BackgroundTrans HWNDhwnd", % "HBitmap:*" vars.pics.radial[active][img . file]
 
 		If val
 		{
-			vars.hwnd.radial[val] := vars.hwnd.radial.indexed[index] := hwnd
+			vars.hwnd.radial[val] := vars.hwnd.radial.indexed[index] := (vars.linux && vars.radial.active = "custommacros" && val != "settings" ? hwnd0 : hwnd)
 			If (vars.radial.active = "custommacros")
 				vars.hwnd.radial.indexed[index "_text"] := hwnd0
 			entry := (!Blank(check0 := vars.radial.click_select) ? check0 " " val : val)
@@ -843,7 +856,7 @@ Gui_RadialMenu(selection := "", longpress := 0)
 		positions[index] := [xPos, yPos]
 	}
 
-	If longpress && animations.enable
+	If !vars.linux && longpress && animations.enable
 		Loop 9
 		{
 			ControlMove,, % positions[5].1 + (positions[A_Index].1 - positions.5.1) / 2, positions.5.2 + (positions[A_Index].2 - positions.5.2) / 2,,, % "ahk_id " vars.hwnd.radial.indexed[A_Index]
@@ -865,7 +878,7 @@ Gui_RadialMenu(selection := "", longpress := 0)
 		Gui_Animate("open", radial_menu)
 
 	SetControlDelay, 0
-	If longpress && animations.enable
+	If !vars.linux && longpress && animations.enable
 	{
 		Loop, % (count := positions.5.1 - positions.4.1)
 		{
@@ -904,12 +917,12 @@ Gui_RadialMenu2(cHWND := "", hotkey := 1)
 	local
 	global vars, settings
 
-	check := LLK_HasVal(vars.hwnd.radial, cHWND), control := SubStr(check, InStr(check, "_") + 1), start := A_TickCount
+	check := LLK_HasVal(vars.hwnd.radial, cHWND), control := SubStr(check, InStr(check, "_") + 1)
 	KeyWait, LButton, T0.25
 	If ErrorLevel
 	{
 		WinGetPos, xSelection, ySelection, wSelection, hSelection, % "ahk_id " cHWND
-		longpress := 1, vars.radial.click_select := check, vars.radial.selection := {"x": xSelection - 2, "y": ySelection - 2}
+		longpress := 1, vars.radial.click_select := check, vars.radial.selection := {"x": xSelection, "y": ySelection}
 	}
 
 	If !longpress
