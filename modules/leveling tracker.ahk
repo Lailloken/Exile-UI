@@ -2011,11 +2011,13 @@ Leveltracker_PageDraw(name_main, preview, ByRef width, ByRef height, ByRef hwnd_
 	}
 	bullets := (bullets > 1 ? 1 : 0), vars.leveltracker.wait := 1
 
-	Gui, %name_main%: New, % "-DPIScale +E0x20 +LastFound -Caption +AlwaysOnTop +ToolWindow +E0x02000000 +E0x00080000 HWNDleveltracker_main" (preview ? " +Border" : "")
+	Gui, %name_main%: New, % "-DPIScale +E0x20 +LastFound -Caption +AlwaysOnTop +ToolWindow HWNDleveltracker_main" (preview || vars.linux ? " +Border" : "") . (vars.linux ? "" : " +E0x02000000 +E0x00080000")
 	Gui, %name_main%: Color, Black
 	Gui, %name_main%: Margin, % settings.leveltracker.fWidth, 0
 	If !preview
 		WinSet, TransColor, Black
+	Else If vars.linux
+		WinSet, Trans, 255
 	Gui, %name_main%: Font, % "s"settings.leveltracker.fSize " cWhite", % vars.system.font
 	If !preview
 		hwnd_old := [vars.hwnd.leveltracker.main, vars.hwnd.leveltracker.controls], vars.hwnd.leveltracker := {"main": leveltracker_main}
@@ -3232,13 +3234,13 @@ Leveltracker_Progress(mode := 0) ;advances the guide and redraws the overlay
 		wButtons += 1
 
 	GUI_back := "leveltracker_controls1" toggle
-	If settings.leveltracker.slop && (width - settings.leveltracker.fWidth <= 3*wButtons + 2*wExp - 4)
+	If !vars.linux && settings.leveltracker.slop && (width - settings.leveltracker.fWidth <= 3*wButtons + 2*wExp - 4)
 	{
 		width := 3*wButtons + 2*wExp - 4 + 2*Round(1.5*settings.leveltracker.radius), wExp2 := wExp
 		While Mod(width, 2)
 			width += 1
 	}
-	Else If !settings.leveltracker.slop && LLK_IsBetween(3*wButtons + 2*wExp - 4, 0.9*width, width)
+	Else If !vars.linux && !settings.leveltracker.slop && LLK_IsBetween(3*wButtons + 2*wExp - 4, 0.9*width, width)
 		wExp2 := (width - 3*wButtons + 4)/2
 	Else wExp2 := wExp
 
@@ -3278,7 +3280,7 @@ Leveltracker_Progress(mode := 0) ;advances the guide and redraws the overlay
 	Gui, %GUI_name_main%: Show, % "NA x10000 y10000 AutoSize"
 	Gui, %GUI_name_main%: Show, % "NA w" width
 
-	Gui, %GUI_back%: New, % "-DPIScale +LastFound -Caption +AlwaysOnTop +ToolWindow +E0x02000000 +E0x00080000 HWNDleveltracker_back" (vars.leveltracker.hover ? "" : " +E0x20")
+	Gui, %GUI_back%: New, % "-DPIScale +LastFound -Caption +AlwaysOnTop +ToolWindow HWNDleveltracker_back" (vars.leveltracker.hover ? "" : " +E0x20") . (vars.linux ? "" : " +E0x02000000 +E0x00080000")
 	Gui, %GUI_back%: Color, Black
 	Gui, %GUI_back%: Margin, 0, 0
 	WinSet, TransColor, % "Purple" (settings.leveltracker.trans = 5 ? "" : " " 100 + settings.leveltracker.trans * 31)
@@ -3292,16 +3294,19 @@ Leveltracker_Progress(mode := 0) ;advances the guide and redraws the overlay
 		Gui_Label(GUI_back, "ys x+-1 w" 3*wButtons - 2,,, "hwnd.leveltracker.reset", [0, 0, 0, 0, "override"],,, 0)
 		Gui_Label(GUI_back, "ys x+-1 w" wExp2,,, "hwnd.leveltracker.dummy02", [0, slop, 0, 0, "override"],,, 0)
 	}
-	Gui, %GUI_back%: Add, Progress, % "xs x" wExp2 - 2 - fWidth/2 + (offset > 0 ? offset//2 : 0) . (time ? " y+1" : "") " BackgroundWhite HWNDhwnd0 w" fWidth/2 " h" fWidth/2, 0
-	vars.hwnd.leveltracker.drag := hwnd0
+	Gui, %GUI_back%: Add, Progress, % (vars.linux ? "Hidden " : "") "xs x" wExp2 - 2 - fWidth/2 + (offset > 0 ? offset//2 : 0) . (time ? " y+1" : "") " BackgroundWhite HWNDhwnd0 w" fWidth/2 " h" fWidth/2, 0
 	Gui_Label(GUI_back, "Section xs" (offset > 0 ? " x" offset//2 : "") " yp-2 w" wExp2,,, "hwnd.leveltracker." (gear_rdy ? "gear_ready" : "dummy1"), [(!time && slop), 0, 0, 0, "override"],,, 0)
 	Gui_Label(GUI_back, "ys x+-1 w" wButtons,,, "hwnd.leveltracker.-", [0, 0, 0, 0, "override"],,, 0)
 	Gui_Label(GUI_back, "ys x+-1 wp",,, "hwnd.leveltracker.?", [0, 0, 0, 0, "override"],,, 0)
 	Gui_Label(GUI_back, "ys x+-1 wp",,, "hwnd.leveltracker.+", [0, 0, 0, 0, "override"],,, 0)
 	Gui_Label(GUI_back, "ys x+-1 w" wExp2,,, "hwnd.leveltracker.dummy2", [0, (!time && slop), 0, 0, "override"],,, 0)
+	If vars.linux
+		Gui, %GUI_back%: Add, Progress, % "yp x" wExp2 - 2 - fWidth/2 + (offset > 0 ? offset//2 : 0) " BackgroundWhite HWNDhwnd0 w" fWidth/2 " h" fWidth/2, 0
+	vars.hwnd.leveltracker.drag := hwnd0
 
 	Gui, %GUI_back%: Show, % "NA x10000 y10000"
-	Gui, %GUI_back%: Add, Pic, % "x0 y0 BackgroundTrans", % "HBitmap:" Gui_BackgroundPanel(leveltracker_back, [slop, slop, slop, slop, "override"], Round(1.5*settings.leveltracker.radius))
+	If !vars.linux
+		Gui, %GUI_back%: Add, Pic, % "x0 y0 BackgroundTrans", % "HBitmap:" Gui_BackgroundPanel(leveltracker_back, [slop, slop, slop, slop, "override"], Round(1.5*settings.leveltracker.radius))
 	WinSet, Redraw,, ahk_id %leveltracker_back%
 	WinGetPos,,, wControls, hControls, % "ahk_id " vars.hwnd.leveltracker.controls
 
@@ -3312,7 +3317,7 @@ Leveltracker_Progress(mode := 0) ;advances the guide and redraws the overlay
 
 	Gui, %GUI_name_main%: +Owner%leveltracker_back%
 	Gui, %GUI_name_main%: Show, % (vars.leveltracker.fade ? "Hide" : "NA") " x" vars.monitor.x + xPos " y" vars.monitor.y + yPos
-	Gui, %GUI_back%: Show, % (vars.leveltracker.fade ? "Hide" : "NA") " AutoSize x" vars.monitor.x + xPos " y" vars.monitor.y + yPos
+	Gui, %GUI_back%: Show, % (vars.leveltracker.fade ? "Hide" : "NA") " AutoSize x" vars.monitor.x + xPos + (vars.linux ? 1 : 0) " y" vars.monitor.y + yPos
 
 	cControls := LLK_WinGetPos(time ? vars.hwnd.leveltracker.timer_total : hwnd_leftpanel), cControls2 := LLK_WinGetPos(vars.hwnd.leveltracker.experience)
 	vars.leveltracker.coords := {"x1": xPos, "x2": xPos + width, "y1": yPos, "y2": yPos + hControls - 1, "w": width, "h": hControls, "xControls1": cControls.x, "xControls2": cControls2.xMax, "yControls1": cControls.y, "yControls2": cControls2.yMax}
