@@ -35,13 +35,9 @@ While !WinExist("ahk_class POEWindowClass") && !WinExist("ahk_exe GeForceNOW.exe
 {
 	If timeout.1 && (A_TickCount >= vars.general.runcheck + 60000 * timeout.2)
 		ExitApp
-	win_not_exist := 1
-	Sleep, 500
+	Sleep, 1000
 }
 
-;band-aid fix for situations in which the client was launched after the script, and the script detected an unsupported resolution because the PoE-client window was being resized during window-detection
-If win_not_exist && (WinExist("ahk_class POEWindowClass") || WinExist("ahk_exe GeForceNOW.exe"))
-	Sleep, 5000
 LLK_Log("found game-client")
 vars.poe_version := CheckClient(), LLK_Log("--- tool launched" (vars.poe_version ? " (PoE 2)" : "") . (vars.linux ? " on Linux" : "") " ---")
 
@@ -355,7 +351,7 @@ Init_client()
 		If (minmax = -1)
 		{
 			WinRestore, ahk_group poe_window
-			Sleep, 2000
+			Sleep, 1000
 		}
 		WinGetPos, x, y, w, h, ahk_group poe_window
 	}
@@ -768,8 +764,9 @@ Loop()
 
 		If vars.client.closed
 		{
-			WinWaitActive, ahk_group poe_window
-			Sleep, 5000
+			WinWaitActive, ahk_group poe_window,, 2
+			If ErrorLevel || !Log_ClientWait((vars.log.latest_location ? vars.log.latest_location : vars.log.file_location), 0)
+				Return
 			Init_client(), Init_screenchecks()
 			If vars.log.latest_location
 				vars.log.file := FileOpen(vars.log.latest_location, "a", "UTF-8"), vars.log.file_wait := 0
@@ -1219,10 +1216,12 @@ Startup()
 		If FileExist(logs_folder "logs\LatestClient.txt")
 		{
 			vars.log.latest_location := logs_folder "logs\LatestClient.txt", LLK_Log("found game's alternative log-file")
+			Log_ClientWait(vars.log.latest_location)
 			Loop, Parse, % LLK_FileRead(vars.log.latest_location), `n, % " `r"
 				If (check := InStr(A_LoopField, "settings directory:"))
 					parse := SubStr(A_LoopField, check + 19), vars.system.config_prelim := Trim(parse, " `t`n`r.")
 		}
+		Else Log_ClientWait(vars.log.file_location)
 	}
 	Else vars.log.file_location := 0, LLK_Log("couldn't find game's log-file")
 

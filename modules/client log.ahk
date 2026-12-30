@@ -114,6 +114,47 @@ Log_CharacterInfo(line, any_character := 0)
 		Return [level, class, character]
 }
 
+Log_ClientWait(file, restart := 1)
+{
+	local
+
+	logfile := FileOpen(file, "a", "UTF-8"), move := Min(logfile.Tell(), 512000), logfile.Seek(-move, 2), content := logfile.Read()
+	If InStr(file, "latestclient.txt") && InStr(content, "[SCENE] Set Source [",, 0)
+		loaded := 1
+	Else If !InStr(file, "latestclient.txt")
+	{
+		log_start := InStr(content, "***** LOG FILE OPENING *****",, 0), log_chunk := (log_start ? SubStr(content, log_start) : "")
+		If !log_start && InStr(content, "[SCENE] Set Source [",, 0) || log_start && InStr(log_chunk, "[SCENE] Set Source [",, 0)
+			loaded := 1
+	}
+
+	If loaded
+		LLK_Log("game is already running")
+	Else
+	{
+		While !loaded
+		{
+			If (A_Index = 1)
+				LLK_Log("waiting for game to finish loading...")
+			Sleep 1000
+			If !WinExist("ahk_group poe_window")
+			{
+				logfile.Close()
+				If !restart
+					Return
+				LLK_Log("game was closed during startup. tool will restart...")
+				Reload
+				ExitApp
+			}
+			If InStr(logfile.Read(), "[SCENE] Set Source [")
+				loaded := 1
+		}
+		Sleep 2000
+	}
+	logfile.Close()
+	Return 1
+}
+
 Log_Get(log_text, data)
 {
 	local
