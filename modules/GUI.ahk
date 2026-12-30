@@ -209,11 +209,11 @@ Gui_DropDownList(object, coord_array, align := "", altsubmit := 0, prev_align :=
 	global vars, settings, json
 
 	type := object.type
-	Gui, DDL: New, -Caption -DPIScale +LastFound +ToolWindow +AlwaysOnTop +E0x02000000 +E0x00080000 HWNDhwnd_ddl, Exile UI: Drop-Down List
-	Gui, DDL: Color, Black
+	Gui, DDL: New, % "-Caption -DPIScale +LastFound +ToolWindow +AlwaysOnTop HWNDhwnd_ddl" (vars.linux ? "" : " +E0x02000000 +E0x00080000"), Exile UI: Drop-Down List
+	Gui, DDL: Color, Purple
 	WinSet, TransColor, Purple
 	Gui, DDL: Font, % "s" object.fSize " cWhite", % vars.system.font
-	Gui, DDL: Margin, % (object.type = "minimap" ? settings.lootfilter.fWidth//2 : 0), % (object.type = "minimap" ? settings.lootfilter.fWidth//2 : 0)
+	Gui, DDL: Margin, % (margin := (object.type = "minimap" ? settings.lootfilter.fWidth//2 : 0)), % margin
 
 	If !object.list.Count()
 		Return
@@ -221,6 +221,8 @@ Gui_DropDownList(object, coord_array, align := "", altsubmit := 0, prev_align :=
 		object.list.InsertAt(1, "")
 
 	LLK_PanelDimensions(object.list, object.fSize, wList, hList), controls := {}, HWNDs := [], wList := Max(wList, coord_array.3), hList := Max(hList, coord_array.4)
+	If vars.linux
+		Gui, DDL: Add, Pic, % "x0 y0", % "HBitmap:" Gui_BackgroundPanel([1, wList, object.list.Count() * hList - 1], settings.general.slop, settings.general.radius,, settings.general.cButtons)
 	For index, val in object.list
 	{
 		If (type = "minimap")
@@ -234,7 +236,8 @@ Gui_DropDownList(object, coord_array, align := "", altsubmit := 0, prev_align :=
 	}
 
 	Gui, DDL: Show, % "NA x10000 y10000 AutoSize"
-	Gui, DDL: Add, Pic, % "x0 y0", % "HBitmap:" Gui_BackgroundPanel(hwnd_ddl, settings.general.slop, settings.general.radius,, settings.general.cButtons)
+	If !vars.linux
+		Gui, DDL: Add, Pic, % "x0 y0", % "HBitmap:" Gui_BackgroundPanel(hwnd_ddl, settings.general.slop, settings.general.radius,, settings.general.cButtons)
 	WinSet, Redraw,, % "ahk_id " hwnd_ddl
 	Sleep 50
 	WinGetPos, x, y, w, h, % "ahk_id " hwnd_ddl
@@ -335,7 +338,7 @@ Gui_HelpToolTip(HWND_key)
 		Return
 
 	toggle := !toggle, GUI_name := "help_tooltip" toggle, fHeight := settings.general.fHeight
-	Gui, %GUI_name%: New, -Caption -DPIScale +LastFound +AlwaysOnTop +ToolWindow +E0x20 +E0x02000000 +E0x00080000 HWNDtooltip
+	Gui, %GUI_name%: New, % "-Caption -DPIScale +LastFound +AlwaysOnTop +ToolWindow +E0x20 HWNDtooltip " (vars.linux ? "+Border" : "+E0x02000000 +E0x00080000")
 	Gui, %GUI_name%: Color, Black
 	WinSet, TransColor, Purple
 	Gui, %GUI_name%: Margin, % fHeight//2, % fHeight//3
@@ -454,7 +457,8 @@ Gui_HelpToolTip(HWND_key)
 
 	Gui, %GUI_name%: Show, NA AutoSize x10000 y10000
 
-	Gui, %GUI_name%: Add, Pic, % "x0 y0", % "HBitmap:" Gui_BackgroundPanel(tooltip, settings.general.slop, settings.general.radius)
+	If !vars.linux
+		Gui, %GUI_name%: Add, Pic, % "x0 y0", % "HBitmap:" Gui_BackgroundPanel(tooltip, settings.general.slop, settings.general.radius)
 	WinSet, Redraw,, % "ahk_id " tooltip
 	Sleep 50
 
