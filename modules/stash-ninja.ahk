@@ -49,7 +49,7 @@
 							, !Blank(check4 := ini.UI["text color3"]) ? check4 : "000000", !Blank(check5 := ini.UI["background color3"]) ? check5 : "00CCCC"]
 		settings.stash.cBars := ["404060", "C16100", "606060"]
 
-		If vars.client.stream
+		If vars.client.stream || (settings.general.lang_client = "unknown")
 		{
 			settings.stash.hotkey := !Blank(check := ini.settings.hotkey) ? check : "F2"
 			Hotkey, IfWinActive, ahk_group poe_window
@@ -1080,7 +1080,7 @@ Stash_RateTick(mode := 0)
 		SetTimer, Stash_RateTick, % !Blank(retry) ? -1000 : -interval
 }
 
-Stash_Selection(cHWND := "") ; GeForce Now
+Stash_Selection(cHWND := "") ; GeForce Now and unsupported client languages
 {
 	local
 	global vars, settings
@@ -1093,6 +1093,7 @@ Stash_Selection(cHWND := "") ; GeForce Now
 	{
 		Stash(check)
 		Gui, stash_selection: Destroy
+		WinActivate, ahk_group poe_window
 		Return
 	}
 	dimensions := [], dimensions0 := []

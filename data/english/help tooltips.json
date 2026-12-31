@@ -85,7 +85,8 @@
       "the tool will restart upon selection"
     ],
     "lang unknown": [
-      "the client's language couldn't be detected from reading its config-file"
+      "the detected client language is not supported",
+      "the language is detected based on the game's config file"
     ],
     "font-size": [
       "– and + can be held down, the middle button resets the size"
@@ -1273,8 +1274,9 @@
       ]
     ],
     "stash hotkey": [
-      "this hotkey is exclusive to streaming clients, and pressing it will open an exclusive selection menu that lists the available tabs",
-      "don't bind it to modifier-keys or keys used for chatting: type in a key-name and press <enter>"
+      "this hotkey is used on streaming clients and unsupported client languages",
+      "press this key to open a selection menu that lists the available tabs",
+      "type in a key-name and press <enter>\n(don't bind it to modifier-keys or keys used for chatting)"
     ],
     "stash history": [
       "shows an additional bar-chart with an item's price history for this week",

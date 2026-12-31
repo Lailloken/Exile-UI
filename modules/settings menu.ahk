@@ -5944,12 +5944,12 @@ Settings_stash()
 	Gui, %GUI%: Font, norm
 	vars.hwnd.settings.apply_button := hwnd, league := Lang_Trans("global_league_" settings.general.league.1) " " Lang_Trans("global_league_" settings.general.league[vars.poe_version ? 3 : 4])
 	
-	If vars.client.stream
+	If vars.client.stream || (settings.general.lang_client = "unknown")
 	{
 		Gui_Label(GUI, "ys", " " Lang_Trans("global_hotkey") " ",,, [slop, 0, slop, 0])
 		Gui_Label(GUI, "ys x+0 w" 6*fWidth,, "settings_stash hotkey",, [0, slop, 0, slop],,, "0x50" cButtons)
 		Gui, %GUI%: Font, % "s" settings.general.fSize - 4
-		Gui, %GUI%: Add, Edit, % "xp yp wp hp HWNDhwnd cBlack gSettings_stash2", % settings.stash.hotkey
+		Gui, %GUI%: Add, Edit, % "xp yp wp hp Center HWNDhwnd cBlack Border gSettings_stash2", % settings.stash.hotkey
 		Gui, %GUI%: Font, % "s" settings.general.fSize
 		vars.hwnd.settings.hotkey := hwnd
 	}
