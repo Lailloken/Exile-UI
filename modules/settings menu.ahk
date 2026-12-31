@@ -1046,7 +1046,7 @@ Settings_client()
 		LLK_PanelDimensions([Lang_Trans("m_general_postaskbar")], fSize, wTaskbar, hTaskbar)
 		LLK_PanelDimensions([Lang_Trans("m_general_screenfiller", 2)], fSize, wSplit, hSplit)
 		LLK_PanelDimensions([" " Lang_Trans("m_general_language", 2,, 1), " " Lang_Trans("m_general_display", 1,, 1)], fSize, wLanguage, hLanguage,,, 0)
-		LLK_PanelDimensions([(settings.general.lang_client = "unknown" ? Lang_Trans("m_general_language", 3) : settings.general.lang_client), Lang_Trans("m_general_display", (fullscreen = "true") ? 2 : !vars.client.borderless ? 3 : 4)], fSize, wWindow, hWindow)
+		LLK_PanelDimensions([(settings.general.lang_client = "unknown" ? settings.general.lang_client0 " (" Lang_Trans("m_general_language", 3) ")" : settings.general.lang_client), Lang_Trans("m_general_display", (fullscreen = "true") ? 2 : !vars.client.borderless ? 3 : 4)], fSize, wWindow, hWindow)
 
 		If (wResolution < settings.general.fWidth * 8)
 			wResolution := settings.general.fWidth * 8
@@ -1072,14 +1072,8 @@ Settings_client()
 	Gui_Label(GUI, "ys cLime", " path of exile " (vars.poe_version ? 2 : 1) " ",,, slop)
 	If vars.client.stream
 		Return
-	Gui_Label(GUI, "Section xs w" wLanguage, " " Lang_Trans("m_general_language", 2,, 1),,, [slop, 0, 0, 0])
-	Gui_Label(GUI, "ys x+0 w" wWindow " c" (settings.general.lang_client = "unknown" ? "Red" : "Lime"), " " (settings.general.lang_client = "unknown" ? Lang_Trans("m_general_language", 3) : settings.general.lang_client), (!InStr("unknown,english", settings.general.lang_client) ? "settings_lang contributors" : ""),, [0, slop, 0, 0],,, 0)
-
-	If (settings.general.lang_client = "unknown")
-	{
-		Gui, %GUI%: Add, Pic, % "ys x+2 hp w-1 HWNDhwnd BackgroundTrans", % "HBitmap:*" vars.pics.global.help
-		vars.hwnd.help_tooltips["settings_lang unknown"] := hwnd
-	}
+	Gui_Label(GUI, "Section xs w" wLanguage, " " Lang_Trans("m_general_language", 2,, 1),,, [slop, 0, 0, 0]), lang := settings.general.lang_client
+	Gui_Label(GUI, "ys x+0 w" wWindow " c" (lang = "unknown" ? "Red" : "Lime"), " " (lang = "unknown" ? settings.general.lang_client0 " (" Lang_Trans("m_general_language", 3) ")" : lang), (!InStr("unknown,english", lang) ? "settings_lang contributors" : (lang = "unknown" ? "settings_lang unknown" : "")),, [0, slop, 0, 0],,, 0)
 
 	Gui_Label(GUI, "Section xs y+0 w" wLanguage, " " Lang_Trans("m_general_display", 1,, 1),,, [0, 0, slop, 0])
 	Gui_Label(GUI, "ys x+0 w" wWindow " cLime", " " Lang_Trans("m_general_display", (fullscreen = "true") ? 2 : !vars.client.borderless ? 3 : 4),,, [0, 0, 0, slop],,, 0)
@@ -4481,10 +4475,10 @@ Settings_menu(section := "", mode := 0, NA := 1) ;mode parameter is used when ma
 			If slop
 				slop2 := (val = "donations" ? [0, 0, 0, 1] : (index = vars.settings.sections.Count() ? [0, 0, 1, 1] : 0))
 			Else slop2 := 0
-			Gui, %GUI_name%: Add, Pic, % "xp yp BackgroundTrans HWNDhwnd1", % "HBitmap:" Gui_BackgroundPanel((!main_section ? [hwnd] : hwnd), slop2, radius, (active ? "push FFFF00" : ""), cButtons)
+			Gui, %GUI_name%: Add, Pic, % "xp yp BackgroundTrans HWNDhwnd1", % "HBitmap:" Gui_BackgroundPanel((!main_section ? [hwnd] : hwnd), slop2, radius, (active ? "push FFFF00" : ""), (val = "client" && settings.general.lang_client = "unknown" ? "700000" : cButtons))
 			
-			If RegExMatch(val, "client|screen-checks|updater")
-			Gui, %GUI_name%: Add, Pic, % (vars.linux ? "Hidden " : "") "xp yp BackgroundTrans HWNDhwnd2", % "HBitmap:" Gui_BackgroundPanel([hwnd], slop2, radius, (active ? "push FFFF00" : ""), (InStr("client,screen-checks", val) || (val = "updater" && IsNumber(vars.update.1) && vars.update.1 < 0) ? "700000" : "006000"))
+			If RegExMatch(val, "screen-checks|updater")
+				Gui, %GUI_name%: Add, Pic, % (vars.linux ? "Hidden " : "") "xp yp BackgroundTrans HWNDhwnd2", % "HBitmap:" Gui_BackgroundPanel([hwnd], slop2, radius, (active ? "push FFFF00" : ""), (val = "screen-checks" || (val = "updater" && IsNumber(vars.update.1) && vars.update.1 < 0) ? "700000" : "006000"))
 			Else hwnd2 := ""
 		}
 
@@ -6561,9 +6555,9 @@ Settings_unsupported()
 
 	GUI := "settings_menu" vars.settings.GUI_toggle
 	Gui, %GUI%: Font, norm
-	Gui, %GUI%: Add, Text, % "xs Section y+"vars.settings.spacing " BackgroundTrans", % "this feature is not available on clients`nwith an unsupported language.`n`nit will be available once a language-`npack for the current language has been`ninstalled.`n`nthese packs have to be created by the`ncommunity. to find out if there are any`nfor your language or how to`ncreate one, click the link below.`n"
+	Gui, %GUI%: Add, Text, % "Section x" vars.settings.x_anchor " y" vars.settings.ySelection " BackgroundTrans", % "this feature is not available on clients`nwith an unsupported language.`n`nit will be available once a language-`npack for the current language has been`ninstalled.`n`nthese packs have to be created by the`ncommunity. to find out if there are any`nfor your language or how to`ncreate one, click the link below.`n"
 	Gui, %GUI%: Font, norm
-	Gui, %GUI%: Add, Link, % "Section xs BackgroundTrans", <a href="https://github.com/Lailloken/Exile-UI/discussions/categories/translations-localization">exile ui discussions: translations</a>
+	hwnd := Gui_Label(GUI, "Section xs gURL cAqua", " github: translations ", "settings_website",, 1,,, settings.general.cButtons), vars.URLs := {(hwnd.text): "https://github.com/Lailloken/Exile-UI/discussions/categories/translations-localization"}
 }
 
 Settings_updater()
