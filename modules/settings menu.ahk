@@ -4478,7 +4478,7 @@ Settings_menu(section := "", mode := 0, NA := 1) ;mode parameter is used when ma
 			Gui, %GUI_name%: Add, Pic, % "xp yp BackgroundTrans HWNDhwnd1", % "HBitmap:" Gui_BackgroundPanel((!main_section ? [hwnd] : hwnd), slop2, radius, (active ? "push FFFF00" : ""), (val = "client" && settings.general.lang_client = "unknown" ? "700000" : cButtons))
 			
 			If RegExMatch(val, "screen-checks|updater")
-				Gui, %GUI_name%: Add, Pic, % (vars.linux ? "Hidden " : "") "xp yp BackgroundTrans HWNDhwnd2", % "HBitmap:" Gui_BackgroundPanel([hwnd], slop2, radius, (active ? "push FFFF00" : ""), (val = "screen-checks" || (val = "updater" && IsNumber(vars.update.1) && vars.update.1 < 0) ? "700000" : "006000"))
+				Gui, %GUI_name%: Add, Pic, % (vars.linux ? "Hidden " : "") "xp yp BackgroundTrans HWNDhwnd2", % "HBitmap:" Gui_BackgroundPanel([hwnd], slop2, radius, (active ? "push FFFF00" : ""), (val = "screen-checks" || (val = "updater" && IsNumber(vars.update.1) && vars.update.1 < 0) ? "700000" : "00AA00"))
 			Else hwnd2 := ""
 		}
 

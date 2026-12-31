@@ -787,7 +787,7 @@ Loop()
 		{
 			news_tick += 1
 			If (Blank(vars.radial.click_select) || vars.radial.click_select = "settings") && WinExist("ahk_id " vars.hwnd.radial.main)
-				GuiControl, % "+c" (Mod(news_tick, 2) ? "Black" : (vars.update.1 < 0 ? "Red" : "Lime")), % vars.hwnd.radial.settings
+				GuiControl, % (Mod(news_tick, 2) ? "+" : "-") "Hidden", % vars.hwnd.radial["settings" (vars.linux ? "0" : "")]
 			If WinExist("ahk_id " vars.hwnd.settings.main)
 			{
 				If vars.update.1 || vars.news.unread

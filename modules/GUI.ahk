@@ -822,9 +822,9 @@ Gui_RadialMenu(selection := "", longpress := 0)
 			file := (val = "maptracker" && vars.maptracker.pause) ? 0 : file
 			If !vars.pics.radial[active][img . file]
 				vars.pics.radial[active][img . file] := Gui_BackgroundPanel([1, height, height], slop,,,, "img\GUI\radial menu\" img . file ".png")
-			If RegExMatch(val, "i)(leveltracker|maptracker)$")
+			If RegExMatch(val, "i)(settings|leveltracker|maptracker)$")
 				If !vars.pics.radial[active][img . (file = "0" ? "" : "0")]
-					vars.pics.radial[active][img . (file = "0" ? "" : "0")] := Gui_BackgroundPanel([1, height, height], slop,,,, "img\GUI\radial menu\" img . (file = "0" ? "" : "0") ".png")
+					vars.pics.radial[active][img . (file = "0" ? "" : "0")] := Gui_BackgroundPanel([1, height, height], slop,, (val = "settings" ? "push 00FF00" : ""),, "img\GUI\radial menu\" img . (file = "0" || val = "settings" ? "" : "0") ".png")
 		}
 
 		style := (InStr("147", index) ? "Section" : "") . (InStr("47", index) ? " xs" : (index = 1 ? "" : " ys"))
@@ -843,6 +843,12 @@ Gui_RadialMenu(selection := "", longpress := 0)
 			}
 		}
 		Else Gui, %GUI%: Add, Pic, % style " BackgroundTrans HWNDhwnd", % "HBitmap:*" vars.pics.radial[active][img . file]
+
+		If (!longpress || vars.radial.click_select = "settings") && (active = "menu" && val = "settings")
+		{
+			Gui, %GUI%: Add, Pic, % (vars.linux ? "Hidden " : "") "xp yp wp hp BackgroundTrans HWNDhwnd_back", % "HBitmap:*" vars.pics.radial[active][img . file "0"]
+			vars.hwnd.radial["settings0"] := hwnd_back
+		}
 
 		If val
 		{
@@ -908,7 +914,7 @@ Gui_RadialMenu(selection := "", longpress := 0)
 	If longpress
 	{
 		KeyWait, % longpress
-		val := LLK_HasVal(vars.hwnd.radial, vars.general.cMouse), LLK_Overlay(vars.hwnd.radial.main, "destroy"), vars.hwnd.radial.main := ""
+		val := LLK_HasVal(vars.hwnd.radial, vars.general.cMouse), val := StrReplace(val, "settings0", "settings"), LLK_Overlay(vars.hwnd.radial.main, "destroy"), vars.hwnd.radial.main := ""
 		Return val
 	}
 	Else vars.radial.hover_select := ""
@@ -922,7 +928,7 @@ Gui_RadialMenu2(cHWND := "", hotkey := 1)
 	local
 	global vars, settings
 
-	check := LLK_HasVal(vars.hwnd.radial, cHWND), control := SubStr(check, InStr(check, "_") + 1)
+	check := LLK_HasVal(vars.hwnd.radial, cHWND), check := StrReplace(check, "settings0", "settings"), control := SubStr(check, InStr(check, "_") + 1)
 	KeyWait, LButton, T0.25
 	If ErrorLevel
 	{
