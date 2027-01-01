@@ -25,7 +25,7 @@
   [
 	["1.67.0", 16700, 1],
 	"december 10, 2026",
-	"act-tracker:\n–> guide is ready for 1.0: removed una backtrack, and interludes\n–> tweaked several passages, added/clarified some hints\n–> timer should detect a5+6 and correctly split the times\n–> final page is small so you can leave it open for exp-info/timer\n–> guide updates will be applied the next time you reset or create a guide-slot\n–> removed pob imports for poe2 because the in-game planner makes them redundant(/highlight)"
+	"act-tracker:\n–> guide is ready for 1.0: removed una backtrack, and interludes\n–> tweaked several passages, added/clarified some hints\n–> timer should detect a5+6 and correctly split the times\n–> final page is small so you can leave it open for exp-info/timer\n–> removed pob imports for poe2 because the in-game planner makes them redundant(/highlight)"
   ],
   [
 	["1.66.5", 16605],
@@ -35,7 +35,7 @@
   [
 	["1.66.4", 16604],
 	"december 3, 2026",
-	"act-tracker:\n–> both games now use the same exp penalty format (poe2 formula by GuyThatDies)\n–> added penalty info to the ?-button\n–> initial preparations for 1.0 launch: tweaked some guide passages, updated and added hints\n–> guide updates will be applied the next time you reset your guide-slot or create a new one"
+	"act-tracker:\n–> both games now use the same exp penalty format (poe2 formula by GuyThatDies)\n–> added penalty info to the ?-button\n–> initial preparations for 1.0 launch: tweaked some guide passages, updated and added hints"
   ],
   [
 	["1.66.3", 16603],

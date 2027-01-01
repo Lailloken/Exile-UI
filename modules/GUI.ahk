@@ -1,4 +1,14 @@
-﻿Gui_Animate(mode, hwnd)
+﻿Gui_AddTooltip(hwnd, tooltip)
+{
+	local
+	global vars
+
+	If !vars.linux
+		Return
+	vars.hwnd.help_tooltips[tooltip] := hwnd
+}
+
+Gui_Animate(mode, hwnd)
 {
 	local
 	global vars, settings
@@ -29,6 +39,8 @@ Gui_BackgroundPanel(HWND, rounded_corners := "[]", radius := "", border := "[]",
 		push := StrReplace(border, "push ")
 	Else If InStr(border, "insert ")
 		insert := StrReplace(border, "insert ")
+	Else If IsObject(border)
+		insert := border.1, push := border.2, border := "[]"
 
 	If Blank(color)
 		color := 0
@@ -59,7 +71,7 @@ Gui_BackgroundPanel(HWND, rounded_corners := "[]", radius := "", border := "[]",
 
 		If !Blank(push)
 			border.Push(push)
-		Else If contrast && color && (color != cButtons2)
+		Else If contrast && color && (color != cButtons2) && (color != border[border.MaxIndex()])
 			border.Push(0)
 		Else If !color
 			border.Push(cButtons)

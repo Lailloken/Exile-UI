@@ -70,9 +70,9 @@
 	Gui_Label(GUI, "Hidden xp yp wp Center cRed gSettings_actdecoder2", Lang_Trans("global_save"),, ["hwnd.settings.hotkey_save", "_bar"], [slop, slop, 0, 0],, "Push FF0000", cButtons)
 	Gui_Label(GUI, "xs y+0 wp",, "settings_hotkeys formatting",, [0, 0, slop, slop],,, "0x01000000")
 	Gui, %GUI%: Font, % "s" settings.general.fSize - 2
-	Gui, %GUI%: Add, Edit, % "xp yp wp hp cBlack Center gSettings_actdecoder2 HWNDhwnd", % settings.actdecoder.hotkey
+	Gui, %GUI%: Add, Edit, % "xp yp wp hp cBlack Border Center gSettings_actdecoder2 HWNDhwnd", % settings.actdecoder.hotkey
 	Gui, %GUI%: Font, % "s" settings.general.fSize
-	vars.hwnd.settings.hotkey := hwnd
+	vars.hwnd.settings.hotkey := hwnd, Gui_AddTooltip(hwnd, "settings_hotkeys formatting")
 
 	Gui_Label(GUI, "Section ys w" wOpacity " Right", Lang_Trans("global_opacity",,, 1) " ", "settings_actdecoder layouts opacity",, [slop, 0, 0, 0])
 	Gui_Label(GUI, "ys x+0 w" 3*fWidth " Center", settings.actdecoder.trans_zones, "settings_actdecoder layouts opacity|", "hwnd.settings.zonesopac_text",,,, 0)
@@ -831,9 +831,9 @@ Settings_cheatsheets()
 	Gui_Label(GUI, "ys", " " Lang_Trans("global_name",,, 1) " ",,, [slop, 0, slop, 0])
 	Gui_Label(GUI, "ys x+0 w" 12*fWidth,, "settings_cheatsheets name",, [0, slop, 0, slop],,, "0x50" cButtons)
 	Gui, %GUI%: Font, % "s" settings.general.fSize - 2
-	Gui, %GUI%: Add, Edit, % "xp yp wp hp cBlack HWNDhwnd",
+	Gui, %GUI%: Add, Edit, % "xp yp wp hp Border cBlack HWNDhwnd",
 	Gui, %GUI%: Font, % "s" settings.general.fSize
-	vars.hwnd.settings.name := hwnd
+	vars.hwnd.settings.name := hwnd, Gui_AddTooltip(hwnd, "settings_cheatsheets name")
 
 	For index, object in vars.cheatsheets.samples
 	{
@@ -1107,8 +1107,8 @@ Settings_client()
 	{
 		Gui, %GUI%: Font, % "s" settings.general.fSize - 2
 		Gui_Label(GUI, "xp y+0 w" wResolution/2 " h" settings.general.fHeight - 2,, "settings_force resolution|",, [0, 0, slop, 0],,, "0x50" cButtons)
-		Gui, %GUI%: Add, Edit, % "xp yp wp hp Limit4 Number Center cBlack gSettings_client2 HWNDhwnd", % vars.client.w0
-		vars.hwnd.settings.custom_width := hwnd
+		Gui, %GUI%: Add, Edit, % "xp yp wp hp Limit4 Number Center Border cBlack gSettings_client2 HWNDhwnd", % vars.client.w0
+		vars.hwnd.settings.custom_width := hwnd, Gui_AddTooltip(hwnd, "settings_force resolution|")
 		Gui, %GUI%: Font, % "s" settings.general.fSize
 	}
 
@@ -1346,9 +1346,9 @@ Settings_cloneframes()
 	Gui_Label(GUI, "ys x+0 w" xMax - x_anchor - (addPos.x - x_anchor + addPos.w),, "settings_cloneframes new",, [0, slop, 0, slop],,, "0x50" cButtons)
 
 	Gui, %GUI%: Font, % "norm s"settings.general.fSize - 2
-	Gui, %GUI%: Add, Edit, % "xp yp wp hp cBlack HWNDhwnd"
+	Gui, %GUI%: Add, Edit, % "xp yp wp hp Border cBlack HWNDhwnd"
 	Gui, %GUI%: Add, Button, % "xp yp wp hp Hidden Default gSettings_cloneframes2 HWNDhwnd1", % "ok"
-	vars.hwnd.settings.name := hwnd, vars.hwnd.settings.add := hwnd1
+	vars.hwnd.settings.name := hwnd, vars.hwnd.settings.add := hwnd1, Gui_AddTooltip(hwnd, "settings_cloneframes new")
 	Gui, %GUI%: Font, % "s"settings.general.fSize
 
 	copy := vars.cloneframes.list.Clone(), copy.Delete("settings_cloneframe"), LLK_PanelDimensions(copy, fSize, wList, hList,,,,, 1), wList := Max(wList, 12*fWidth)
@@ -1363,9 +1363,9 @@ Settings_cloneframes()
 
 		Gui_Label(GUI, "ys x+0 w" fHeight,, "settings_cloneframes groups" handle, "hwnd.settings.group_" cloneframe, [0, slop, 0, slop],,, "0x50" cButtons)
 		Gui, %GUI%: Font, % "s" settings.general.fSize - 2
-		Gui, %GUI%: Add, Edit, % "xp yp wp hp gSettings_cloneframes2 cBlack Center Limit1 Number HWNDhwnd", % val.group
+		Gui, %GUI%: Add, Edit, % "xp yp wp hp Border gSettings_cloneframes2 cBlack Center Limit1 Number HWNDhwnd", % val.group
 		Gui, %GUI%: Font, % "s" settings.general.fSize
-		vars.hwnd.settings["group_" cloneframe] := hwnd, handle .= "|"
+		vars.hwnd.settings["group_" cloneframe] := hwnd, Gui_AddTooltip(hwnd, "settings_cloneframes groups" handle), handle .= "|"
 	}
 
 	If (vars.cloneframes.list.Count() = 1)
@@ -1443,30 +1443,30 @@ Settings_cloneframes()
 
 		Gui_Label(GUI, "yp x+0 w" 4*fWidth,, "settings_cloneframes scroll" handle, "cloneframes.scroll." val.1.2,,,, "0x50" cButtons)
 		Gui, %GUI%: Font, % "s" settings.general.fSize - 2
-		Gui, %GUI%: Add, Edit, % "Hidden xp yp wp hp cBlack Number Right Limit4 gCloneframes_SettingsApply HWNDhwnd", % val.1.1
+		Gui, %GUI%: Add, Edit, % "Hidden xp yp wp hp Border cBlack Number Right Limit4 gCloneframes_SettingsApply HWNDhwnd", % val.1.1
 		Gui, %GUI%: Font, % "s" settings.general.fSize
-		vars.hwnd.settings[val.1.2] := vars.cloneframes.scroll[val.1.2 "|"] := hwnd, handle .= "|"
+		vars.hwnd.settings[val.1.2] := vars.cloneframes.scroll[val.1.2 "|"] := hwnd, Gui_AddTooltip(hwnd, "settings_cloneframes scroll" handle), handle .= "|"
 
 		Gui_Label(GUI, "yp x+0 w" 4*fWidth,, "settings_cloneframes scroll" handle, "cloneframes.scroll." val.2.2, [0, slop, 0, slop],,, "0x50" cButtons)
 		Gui, %GUI%: Font, % "s" settings.general.fSize - 2
-		Gui, %GUI%: Add, Edit, % "Hidden xp yp wp hp cBlack Number Right Limit4 gCloneframes_SettingsApply HWNDhwnd", % val.2.1
+		Gui, %GUI%: Add, Edit, % "Hidden xp yp wp hp Border cBlack Number Right Limit4 gCloneframes_SettingsApply HWNDhwnd", % val.2.1
 		Gui, %GUI%: Font, % "s" settings.general.fSize
-		vars.hwnd.settings[val.2.2] := vars.cloneframes.scroll[val.2.2 "|"] := hwnd, handle .= "|"
+		vars.hwnd.settings[val.2.2] := vars.cloneframes.scroll[val.2.2 "|"] := hwnd, Gui_AddTooltip(hwnd, "settings_cloneframes scroll" handle), handle .= "|"
 	}
 
 	Gui_Label(GUI, "Section ys", " " Lang_Trans("m_clone_scale",,, 1) " ",,, [slop, 0, slop, 0])
 
 	Gui_Label(GUI, "yp x+0 w" 3.5*fWidth,, "settings_cloneframes scroll" handle, "cloneframes.scroll.xScale", [0, 0, 0, 0],,, "0x50" cButtons)
 	Gui, %GUI%: Font, % "s" settings.general.fSize - 2
-	Gui, %GUI%: Add, Edit, % "Hidden xp yp wp hp cBlack Number Center Limit3 gCloneframes_SettingsApply HWNDhwnd", 100
+	Gui, %GUI%: Add, Edit, % "Hidden xp yp wp hp Border cBlack Number Center Limit3 gCloneframes_SettingsApply HWNDhwnd", 100
 	Gui, %GUI%: Font, % "s" settings.general.fSize
-	vars.hwnd.settings.xScale := vars.cloneframes.scroll["xScale|"] := hwnd, handle .= "|"
+	vars.hwnd.settings.xScale := vars.cloneframes.scroll["xScale|"] := hwnd, Gui_AddTooltip(hwnd, "settings_cloneframes scroll" handle), handle .= "|"
 
 	Gui_Label(GUI, "yp x+0 w" 3.5*fWidth,, "settings_cloneframes scroll" handle, "cloneframes.scroll.yScale", [0, slop, 0, slop],,, "0x50" cButtons)
 	Gui, %GUI%: Font, % "s" settings.general.fSize - 2
-	Gui, %GUI%: Add, Edit, % "Hidden xp yp wp hp cBlack Number Center Limit3 gCloneframes_SettingsApply HWNDhwnd", 100
+	Gui, %GUI%: Add, Edit, % "Hidden xp yp wp hp Border cBlack Number Center Limit3 gCloneframes_SettingsApply HWNDhwnd", 100
 	Gui, %GUI%: Font, % "s" settings.general.fSize
-	vars.hwnd.settings.yScale := vars.cloneframes.scroll["yScale|"] := hwnd, handle .= "|"
+	vars.hwnd.settings.yScale := vars.cloneframes.scroll["yScale|"] := hwnd, Gui_AddTooltip(hwnd, "settings_cloneframes scroll" handle), handle .= "|"
 
 	Gui_Label(GUI, "Section xs", " " Lang_Trans("global_opacity",,, 1) " ",,, [slop, 0, slop, 0])
 	hwnd := Gui_Label(GUI, "ys x+0 w" fHeight " Center", 5, "settings_cloneframes scroll" handle,, [0, slop, 0, slop],,, 0)
@@ -1578,7 +1578,7 @@ Settings_donations()
 {
 	local
 	global vars, settings, JSON
-	static last_update, live_list, patterns := [["000000", "F99619"], ["000000", "F05A23"], ["FFFFFF", "F05A23"], ["Red", "FFFFFF"]], placeholder := "these are placeholders, not actual donations:`ncouldn't download the list"
+	static last_update, live_list, patterns := {0: ["404040", "404040"], 1: ["000000", "F99619"], 2: ["000000", "F05A23"], 3: ["FFFFFF", "F05A23"], 4: ["FF0000", "FFFFFF"]}
 
 	If !vars.settings.donations
 		vars.settings.donations := {"Le Toucan": [1, ["june 17, 2024:`ni have arrived. caw, caw"]], "Lightwoods": [4, ["december 23, 2015:`ni can offer you 2 exalted orbs for your mirror", "december 23, 2015:`nsince i'm feeling happy today, i'll give you some maps on top", "december 23, 2015:`n<necropolis map> 5 of these?"]], "Average Redditor": [1, ["june 18, 2024:`nbruh, just enjoy the game"]], "Sanest Redditor": [3, ["august 5, 2023:`nyassss keep making more powerful and intrusive tools so ggg finally bans all ahk scripts"]], "ILoveLootsy": [2, ["february 1, 2016:`ndang yo"]]}
@@ -1603,8 +1603,8 @@ Settings_donations()
 		vars.settings.donations[val.2].0 := 1
 	}
 
-	LLK_PanelDimensions(dimensions, settings.general.fSize - 2, width, height), columns := 4, slop := settings.general.slop, cButtons := settings.general.cButtons
-	GUI := "settings_menu" vars.settings.GUI_toggle, x_anchor := vars.settings.x_anchor
+	LLK_PanelDimensions(dimensions, settings.general.fSize - 2, width, height), columns := 5, slop := settings.general.slop, cButtons := settings.general.cButtons
+	GUI := "settings_menu" vars.settings.GUI_toggle, x_anchor := vars.settings.x_anchor, object := vars.settings.donations.Clone()
 
 	Gui_Label(GUI, "Section x" x_anchor " y" vars.settings.ySelection, " " Lang_Trans("global_web") " ",,, [1, 0, 1, 0])
 	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " more info ", "settings_donations howto",,,,, cButtons)
@@ -1612,19 +1612,16 @@ Settings_donations()
 
 	hwnd := Gui_Label(GUI, "ys x+0 gURL cAqua", " ko-fi.com ", "settings_donations kofi",, [0, 1, 0, 1],,, cButtons), vars.URLs[hwnd.text] := "https://ko-fi.com/lailloken"
 
-	Gui, %GUI%: Add, Text, % "Section xs y+" vars.settings.spacing " BackgroundTrans", % "special thanks to these exiles who help me stay sane:"
+	Gui_Label(GUI, "Section xs y+" vars.settings.spacing " w" columns*width " Center", "exiles who help me stay sane:",,, [1, 1, 0, 0], settings.general.radius, "insert 404040", "404040")
 	Gui, %GUI%: Font, % "s" settings.general.fSize - 2
-	For key, val in vars.settings.donations
-	{
-		pos := (A_Index = 1) || !Mod(A_Index - 1, columns) ? "xs Section" : "ys"
-		Gui, %GUI%: Add, Text, % pos " Center Border HWNDhwnd BackgroundTrans w" width " h" height " c" patterns[val.1].1 . (!InStr(key, "`n") ? " 0x200" : ""), % StrReplace(key, "|")
-		Gui, %GUI%: Add, Progress, % "xp+3 yp+3 wp-6 hp-6 Disabled HWNDhwnd Background" patterns[val.1].2, 0
-		Gui, %GUI%: Add, Progress, % "xp-3 yp-3 wp+6 hp+6 Disabled Background" patterns[val.1].1, 0
-		vars.hwnd.help_tooltips["donation_" key] := hwnd
-	}
+	While Mod(object.Count(), columns)
+		object["ZZZ" A_Index] := [0]
+
+	For key, val in object
+		pos := (A_Index = 1) || !Mod(A_Index - 1, columns) ? "Section xs y+0" : "ys x+0"
+		, Gui_Label(GUI, pos " w" width " h" height " Center c" patterns[val.1].1 . (!InStr(key, "`n") ? " 0x200" : ""), StrReplace((!val.1 ? "" : key), "|"), (val.1 ? "donation_" key : ""),, 0,, ["404040", patterns[val.1].1], patterns[val.1].2)
 	Gui, %GUI%: Font, % "s" settings.general.fSize
-	If !live_list
-		Gui, %GUI%: Add, Text, % "xs Section cAqua y+" vars.settings.spacing, % placeholder
+	Gui_Label(GUI, "Section xs y+0 w" columns*width " Center", "thanks for the support!",,, [0, 0, 1, 1], settings.general.radius, "insert 404040", "404040")
 }
 
 Settings_exchange()
@@ -2092,8 +2089,8 @@ Settings_hotkeys()
 		Gui_Label(GUI, "Section xs w" Max(wMovekey, wHotkeys, (rebound_c ? wHotkeys2 : 0)) " Right", Lang_Trans("m_hotkeys_movekey",,, 1) " ", "settings_hotkeys movekey",, [slop, 0, slop, 0])
 		Gui_Label(GUI, "ys x+0 w" wEdits,, "settings_hotkeys formatting",, [0, slop, 0, slop],,, "0x01000000")
 		Gui, %GUI%: Font, % "s"settings.general.fSize - 2
-		Gui, %GUI%: Add, Edit, % "xp yp wp hp gSettings_hotkeys2 HWNDhwnd cBlack", % settings.hotkeys.movekey
-		vars.hwnd.settings.movekey := hwnd, movekey := 1
+		Gui, %GUI%: Add, Edit, % "xp yp wp hp Border gSettings_hotkeys2 HWNDhwnd cBlack", % settings.hotkeys.movekey
+		vars.hwnd.settings.movekey := hwnd, movekey := 1, Gui_AddTooltip(hwnd, "settings_hotkeys formatting")
 		Gui, %GUI%: Font, % "s"settings.general.fSize
 	}
 
@@ -2108,18 +2105,18 @@ Settings_hotkeys()
 	Gui_Label(GUI, "Section xs w" width " Right", Lang_Trans("m_hotkeys_omnikey_new",,, 1) " ", "settings_hotkeys omnikey-info",, [slop, 0, slop, 0])
 	Gui_Label(GUI, "ys x+0 w" wEdits,, "settings_hotkeys formatting|",,,,, "0x01000000")
 	Gui, %GUI%: Font, % "s" settings.general.fSize - 2
-	Gui, %GUI%: Add, Edit, % "xp yp wp hp cBlack HWNDhwnd gSettings_hotkeys2", % settings.hotkeys.omnikey
+	Gui, %GUI%: Add, Edit, % "xp yp wp hp Border cBlack HWNDhwnd gSettings_hotkeys2", % settings.hotkeys.omnikey
 	Gui, %GUI%: Font, % "s" settings.general.fSize
 	Gui_Label(GUI, "ys x+0 cFF8000", " " Lang_Trans("m_hotkeys_exclusive") " ", "settings_hotkeys omniblock",, [0, slop, 0, slop],,, 0)
-	vars.hwnd.settings.omnikey := hwnd
+	vars.hwnd.settings.omnikey := hwnd, Gui_AddTooltip(hwnd, "settings_hotkeys formatting|")
 
 	If rebound_c
 	{
 		Gui_Label(GUI, "Section xs w" Max(wHotkeys, wHotkeys2, (movekey ? wMovekey : 0)) " Right", Lang_Trans("m_hotkeys_omnikey_new",,, 1) " 2 ", "settings_hotkeys omnikey2",, [slop, 0, slop, 0],, (rebound_c ? "insert 00FFFF" : ""))
 		Gui_Label(GUI, "ys x+0 w" wEdits,, "settings_hotkeys formatting||",,,, (rebound_c ? "insert 00FFFF" : ""), "0x01000000")
 		Gui, %GUI%: Font, % "s" settings.general.fSize - 2
-		Gui, %GUI%: Add, Edit, % "xp yp wp hp cBlack HWNDhwnd gSettings_hotkeys2", % settings.hotkeys.omnikey2
-		vars.hwnd.settings.omnikey2 := hwnd
+		Gui, %GUI%: Add, Edit, % "xp yp wp hp Border cBlack HWNDhwnd gSettings_hotkeys2", % settings.hotkeys.omnikey2
+		vars.hwnd.settings.omnikey2 := hwnd, Gui_AddTooltip(hwnd, "settings_hotkeys formatting||")
 		Gui, %GUI%: Font, % "s" settings.general.fSize
 		Gui_Label(GUI, "ys x+0 cFF8000", " " Lang_Trans("m_hotkeys_exclusive") " ", "settings_hotkeys omniblock|",, [0, slop, 0, slop],, (rebound_c ? "insert 00FFFF" : ""), 0)
 	}
@@ -2127,16 +2124,16 @@ Settings_hotkeys()
 	Gui_Label(GUI, "Section xs w" width " Right", Lang_Trans("m_hotkeys_widget",,, 1) " ", "settings_hotkeys tab",, [slop, 0, slop, 0])
 	Gui_Label(GUI, "ys x+0 w" wEdits,, "settings_hotkeys formatting|||",,,,, "0x01000000")
 	Gui, %GUI%: Font, % "s"settings.general.fSize - 2
-	Gui, %GUI%: Add, Edit, % "xp yp wp hp cBlack HWNDhwnd gSettings_hotkeys2", % settings.hotkeys.tab
-	vars.hwnd.settings.tab := hwnd
+	Gui, %GUI%: Add, Edit, % "xp yp wp hp Border cBlack HWNDhwnd gSettings_hotkeys2", % settings.hotkeys.tab
+	vars.hwnd.settings.tab := hwnd, Gui_AddTooltip(hwnd, "settings_hotkeys formatting|||")
 	Gui, %GUI%: Font, % "s"settings.general.fSize
 
 	Gui_Label(GUI, "ys x+0 gSettings_hotkeys2", " " Lang_Trans("m_hotkeys_exclusive") " ", "settings_hotkeys omniblock||", "hwnd.settings.tabblock", [0, slop, 0, slop],,, cButtons, vars.settings.tabblock_provisional)
 	Gui_Label(GUI, "Section xs w" width " Right", Lang_Trans("m_hotkeys_menukey",,, 1) " ", "settings_hotkeys menu-widget alternative",, [slop, 0, slop, 0])
 	Gui_Label(GUI, "ys x+0 w" wEdits,, "settings_hotkeys formatting||||",, [0, slop, 0, slop],,, "0x01000000")
 	Gui, %GUI%: Font, % "s" settings.general.fSize - 2
-	Gui, %GUI%: Add, Edit, % "xp yp wp hp HWNDhwnd gSettings_hotkeys2 cBlack", % settings.hotkeys.menuwidget
-	vars.hwnd.settings.menuwidget := hwnd
+	Gui, %GUI%: Add, Edit, % "xp yp wp hp Border HWNDhwnd gSettings_hotkeys2 cBlack", % settings.hotkeys.menuwidget
+	vars.hwnd.settings.menuwidget := hwnd, Gui_AddTooltip(hwnd, "settings_hotkeys formatting||||")
 	Gui, %GUI%: Font, % "s"settings.general.fSize
 
 	Gui_Label(GUI, "Section xs w" width " h" 2*settings.general.fHeight - 2 " Right 0x200", Lang_Trans("m_hotkeys_restartkey",,, 1) " ", "settings_hotkeys restart",, [slop, 0, slop, 0], radius)
@@ -2144,8 +2141,8 @@ Settings_hotkeys()
 		Gui_Label(GUI, (index = 1 ? "Section " : "") "ys x+0 w" wCtrl " Center gSettings_hotkeys2", Lang_Trans("global_" val), "settings_hotkeys modifiers" handle, "hwnd.settings.emergencykey_" val, [0, (slop && index = 2), 0, 0],,, cButtons, settings.hotkeys["emergencykey_" val]), handle .= "|"
 	Gui_Label(GUI, "xs y+0 w" wEdits,, "settings_hotkeys formatting|||||",, [0, 0, 0, slop],,, "0x01000000")
 	Gui, %GUI%: Font, % "s" settings.general.fSize - 2
-	Gui, %GUI%: Add, Edit, % "xp yp wp hp HWNDhwnd gSettings_hotkeys2 cBlack", % settings.hotkeys.emergencykey
-	vars.hwnd.settings.emergencykey := hwnd
+	Gui, %GUI%: Add, Edit, % "xp yp wp hp Border HWNDhwnd gSettings_hotkeys2 cBlack", % settings.hotkeys.emergencykey
+	vars.hwnd.settings.emergencykey := hwnd, Gui_AddTooltip(hwnd, "settings_hotkeys formatting|||||")
 	Gui, %GUI%: Font, % "s" settings.general.fSize
 }
 
@@ -2289,10 +2286,10 @@ Settings_iteminfo()
 	Gui_Label(GUI, "xs y+0 w" wActive " Center", Lang_Trans("global_name",,, 1),,, [0, 0, slop, 0])
 	Gui_Label(GUI, "yp x+0 w" 5*fHeight,, "settings_iteminfo profile name",, [0, 0, 0, slop],,, "0x50" cButtons)
 	Gui, %GUI%: Font, % "s" settings.general.fSize - 2
-	Gui, %GUI%: Add, Edit, % "xp yp wp hp cBlack gSettings_iteminfo2 HWNDhwnd", % settings.iteminfo["profile_name" profile]
+	Gui, %GUI%: Add, Edit, % "xp yp wp hp Border cBlack gSettings_iteminfo2 HWNDhwnd", % settings.iteminfo["profile_name" profile]
 	Gui, %GUI%: Add, Button, % "Hidden xp yp wp hp Default HWNDhwnd1 gSettings_iteminfo2", ok
 	Gui, %GUI%: Font, % "s" settings.general.fSize
-	vars.hwnd.settings.profile_name := hwnd, vars.hwnd.settings.ok_button := hwnd1
+	vars.hwnd.settings.profile_name := hwnd, vars.hwnd.settings.ok_button := hwnd1, Gui_AddTooltip(hwnd, "settings_iteminfo profile name")
 
 	Gui_Label(GUI, "ys w" wReset " Center", Lang_Trans("m_iteminfo_profiles", 3,, 1),,, [slop, slop, 0, 0])
 	Gui_Label(GUI, "xp y+0 w" wDesired " Center gSettings_iteminfo2", Lang_Trans("m_iteminfo_desired"), "settings_iteminfo reset", "hwnd.settings.desired", [0, 0, slop, 0],,, cButtons)
@@ -2669,9 +2666,9 @@ Settings_leveltracker()
 	{
 		Gui_Label(GUI, "ys x+0 w" 2*fWidth,, "settings_leveltracker fade-timer|",,,,, "0x50" cButtons)
 		Gui, %GUI%: Font, % "s"settings.general.fSize - 2
-		Gui, %GUI%: Add, Edit, % "xp yp wp hp cBlack Center gSettings_leveltracker2 Limit1 Number HWNDhwnd", % !settings.leveltracker.fadetime ? 0 : Round(settings.leveltracker.fadetime/1000)
+		Gui, %GUI%: Add, Edit, % "xp yp wp hp Border cBlack Center gSettings_leveltracker2 Limit1 Number HWNDhwnd", % !settings.leveltracker.fadetime ? 0 : Round(settings.leveltracker.fadetime/1000)
 		Gui, %GUI%: Font, % "s"settings.general.fSize
-		vars.hwnd.settings.fadetime := hwnd
+		vars.hwnd.settings.fadetime := hwnd, Gui_AddTooltip(hwnd, "settings_leveltracker fade-timer|")
 
 		Gui_Label(GUI, "ys x+0 gSettings_leveltracker2", " " Lang_Trans("m_lvltracker_fadeout", 2) " ", "settings_leveltracker fade mouse", "hwnd.settings.fade_hover", [0, slop, 0, slop],,, cButtons, settings.leveltracker.fade_hover)
 	}
@@ -2683,19 +2680,19 @@ Settings_leveltracker()
 
 	line_break := (vars.poe_version && !settings.leveltracker.fade), hotkeys := settings.leveltracker.hotkeys
 	Gui_Label(GUI, "Hidden Section " (line_break ? "xs" : "ys") " w" (hotkeys ? wHotkeys2 : wHotkeys) " Center cRed gSettings_leveltracker2", Lang_Trans("global_save"),, ["hwnd.settings.hotkeys_save", "_bar"], (!hotkeys ? 1 : [1, 1, 0, 0]),, "push FF0000", cButtons)
-	Gui_Label(GUI, "xp yp w" (hotkeys ? wHotkeys2 : wHotkeys) " Center gSettings_leveltracker2", Lang_Trans("m_lvltracker_pagehotkeys"), "settings_leveltracker hotkeys enable", "hwnd.settings.hotkeys_enable", (!hotkeys ? 1 : [1, 1, 0, 0]),,, cButtons, hotkeys)
+	Gui_Label(GUI, "xp yp w" (hotkeys ? wHotkeys2 : wHotkeys) " Center gSettings_leveltracker2", Lang_Trans("m_lvltracker_pagehotkeys"), "settings_leveltracker hotkeys enable", ["hwnd.settings.hotkeys_enable", "_bar"], (!hotkeys ? 1 : [1, 1, 0, 0]),,, cButtons, hotkeys)
 
 	If settings.leveltracker.hotkeys
 	{
 		Gui_Label(GUI, "xs y+0 w" wHotkeys2//2,, "settings_leveltracker hotkeys",, [0, 0, slop, 0],,, "0x50" cButtons)
 		Gui, %GUI%: Font, % "s" settings.general.fSize - 2
-		Gui, %GUI%: Add, Edit, % "xp yp wp hp Center cBlack HWNDhwnd1 gSettings_leveltracker2", % settings.leveltracker.hotkey_1
+		Gui, %GUI%: Add, Edit, % "xp yp wp hp Border Center cBlack HWNDhwnd1 gSettings_leveltracker2", % settings.leveltracker.hotkey_1
 		Gui, %GUI%: Font, % "s" settings.general.fSize
 		Gui_Label(GUI, "yp x+0 w" wHotkeys2//2,, "settings_leveltracker hotkeys|",, [0, 0, 0, slop],,, "0x50" cButtons)
 		Gui, %GUI%: Font, % "s" settings.general.fSize - 2
-		Gui, %GUI%: Add, Edit, % "xp yp wp hp Center cBlack HWNDhwnd2 gSettings_leveltracker2", % settings.leveltracker.hotkey_2
+		Gui, %GUI%: Add, Edit, % "xp yp wp hp Border Center cBlack HWNDhwnd2 gSettings_leveltracker2", % settings.leveltracker.hotkey_2
 		Gui, %GUI%: Font, % "s" settings.general.fSize
-		vars.hwnd.settings.hotkey_1 := hwnd1, vars.hwnd.settings.hotkey_2 := hwnd2
+		vars.hwnd.settings.hotkey_1 := hwnd1, vars.hwnd.settings.hotkey_2 := hwnd2, Gui_AddTooltip(hwnd1, "settings_leveltracker hotkeys"), Gui_AddTooltip(hwnd2, "settings_leveltracker hotkeys|")
 	}
 
 	Gui, %GUI%: Font, bold underline
@@ -2803,8 +2800,8 @@ Settings_leveltracker()
 				Gui_Label(GUI, "ys x+0 gSettings_leveltracker2", " " Lang_Trans("global_delete", 2) " ", "settings_leveltracker skilltree clear", "hwnd.settings.treeclear",,,, cButtons)
 			Gui_Label(GUI, "ys x+0 w" 8*fWidth,, "settings_leveltracker tree hotkey",,,,, "0x50" cButtons)
 			Gui, %GUI%: Font, % "s" settings.general.fSize - 4
-			Gui, %GUI%: Add, Edit, % "xp yp wp hp Center gSettings_leveltracker2 cBlack HWNDhwnd", % settings.leveltracker.tree_hotkey
-			vars.hwnd.settings.tree_hotkey := hwnd
+			Gui, %GUI%: Add, Edit, % "xp yp wp hp Border Center gSettings_leveltracker2 cBlack HWNDhwnd", % settings.leveltracker.tree_hotkey
+			vars.hwnd.settings.tree_hotkey := hwnd, Gui_AddTooltip(hwnd, "settings_leveltracker tree hotkey")
 			Gui, %GUI%: Font, % "s" settings.general.fSize
 		}
 		Gui_Label(GUI, "ys x+0" (manual ? " w" wManual : "") " gSettings_leveltracker2", " " Lang_Trans("global_manual") " ", "settings_leveltracker pob manual", "hwnd.settings.pobmanual", (manual ? "" : [0, slop, 0, slop]),,, cButtons, manual)
@@ -2967,6 +2964,11 @@ Settings_leveltracker2(cHWND := "")
 		modified := (LLK_ControlGet(vars.hwnd.settings.hotkey_1) != settings.leveltracker.hotkey_1 || LLK_ControlGet(vars.hwnd.settings.hotkey_2) != settings.leveltracker.hotkey_2)
 		GuiControl, % (modified ? "-" : "+") "Hidden", % vars.hwnd.settings.hotkeys_save
 		GuiControl, % (modified ? "-" : "+") "Hidden", % vars.hwnd.settings.hotkeys_save_bar
+		If vars.linux
+		{
+			GuiControl, % (modified ? "+" : "-") "Hidden", % vars.hwnd.settings.hotkeys_enable
+			GuiControl, % (modified ? "+" : "-") "Hidden", % vars.hwnd.settings.hotkeys_enable_bar
+		}
 	}
 	Else If (check = "hotkeys_save")
 	{
@@ -2996,6 +2998,11 @@ Settings_leveltracker2(cHWND := "")
 		GuiControl, movedraw, % vars.hwnd.settings.hotkey_2
 		GuiControl, +Hidden, % vars.hwnd.settings.hotkeys_save
 		GuiControl, +Hidden, % vars.hwnd.settings.hotkeys_save_bar
+		If vars.linux
+		{
+			GuiControl, -Hidden, % vars.hwnd.settings.hotkeys_enable
+			GuiControl, -Hidden, % vars.hwnd.settings.hotkeys_enable_bar
+		}
 	}
 	Else If (check = "treeclear")
 	{
@@ -3339,9 +3346,9 @@ Settings_lootfilter()
 
 	Gui_Label(GUI, "ys x+0 w" cReset.xMax - cDDL.xMax,, "settings_lootfilter filter-tester sound tags",, [0, slop, 0, slop],,, "0x50" cButtons)
 	Gui, %GUI%: Font, % "s" settings.general.fSize - 2
-	Gui, %GUI%: Add, Edit, % "xp yp wp hp Limit16 cBlack gSettings_lootfilter2 HWNDhwnd1", % (IsNumber(vars.lootfilter_tester.sound) ? "" : vars.lootfilter_tester.sound)
+	Gui, %GUI%: Add, Edit, % "xp yp wp hp Border Limit16 cBlack gSettings_lootfilter2 HWNDhwnd1", % (IsNumber(vars.lootfilter_tester.sound) ? "" : vars.lootfilter_tester.sound)
 	Gui, %GUI%: Add, Button, % "xp hp Hidden Default gSettings_lootfilter2 HWNDhwnd2", a
-	vars.hwnd.settings.sound_tag := hwnd1, vars.hwnd.settings.sound_ok := hwnd2
+	vars.hwnd.settings.sound_tag := hwnd1, vars.hwnd.settings.sound_ok := hwnd2, Gui_AddTooltip(hwnd1, "settings_lootfilter filter-tester sound tags")
 
 	Gui, %GUI%: Font, % "s" settings.general.fSize
 	Gui_Label(GUI, "Section xs y+" vars.settings.spacing " gSettings_lootfilter2", " " Lang_Trans("global_test") " ", "settings_lootfilter filter-tester apply", "hwnd.settings.tester_test", [slop, 0, slop, 0],,, cButtons)
@@ -3542,24 +3549,23 @@ Settings_macros()
 
 	xPos := x_anchor + 2*settings.general.fWidth + Max(wHeader, 2*settings.general.fWidth + Round(settings.general.fWidth * 3.2 * 4.5))
 	Gui_Label(GUI, "Hidden ys x" xPos " w" wHotkey " Center gSettings_macros2 cRed", Lang_Trans("global_save"),, ["hwnd.settings.hotkeysave_fasttravel", "_bar"], [slop, 0, slop, 0],, "push FF0000", cButtons)
-	Gui_Label(GUI, "xp yp w" wHotkey " Center", Lang_Trans("global_hotkey",,, 1), "settings_macros fast-travel",, [slop, 0, slop, 0])
+	Gui_Label(GUI, "xp yp w" wHotkey " Center", Lang_Trans("global_hotkey",,, 1), "settings_macros fast-travel", ["hwnd.settings.hotkeylabel_fasttravel", "_bar"], [slop, 0, slop, 0])
 
 	Gui_Label(GUI, "ys x+0 w" 6*fWidth,, "settings_macros hotkeys",, [0, slop, 0, slop],,, "0x50" cButtons)
 	Gui, %GUI%: Font, % "s" settings.general.fSize - 4
-	Gui, %GUI%: Add, Edit, % "xp yp wp hp Center HWNDhwnd gSettings_macros2 cBlack", % settings.macros.hotkey_fasttravel
+	Gui, %GUI%: Add, Edit, % "xp yp wp hp Border Center HWNDhwnd gSettings_macros2 cBlack", % settings.macros.hotkey_fasttravel
 	Gui, %GUI%: Font, % "s" settings.general.fSize
-	vars.hwnd.settings.hotkey_fasttravel := hwnd
+	vars.hwnd.settings.hotkey_fasttravel := hwnd, Gui_AddTooltip(hwnd, "settings_macros hotkeys")
 
 	height := Round(settings.general.fWidth * 3.2) + 4
 	For index, travel in vars.macros.fasttravels
 	{
 		If !vars.pics.settings_macros[travel]
-			vars.pics.settings_macros[travel] := LLK_ImageCache("img\GUI\radial menu\" travel ".png",, height)
-		Gui, %GUI%: Add, Pic, % (index = 1 ? "Section xs" : "ys x+" fWidth/2) " BackgroundTrans", % "HBitmap:*" vars.pics.settings_macros[travel]
-		hwnd := Gui_Label(GUI, "xp yp wp hp-2 gSettings_macros2",, "settings_macros " travel, ["hwnd.settings.fasttravel_" travel, "_bar", "_toggle"], slop, radius, "push FFFF00", cButtons)
-
-		If !settings.macros[travel]
-			GuiControl, +Hidden, % hwnd.back
+			vars.pics.settings_macros[travel] := Gui_BackgroundPanel([0, height, height], 1,,,, "img\GUI\radial menu\" travel ".png")
+			vars.pics.settings_macros[travel "2"] := Gui_BackgroundPanel([0, height, height], 1,, "push FFFF00",, "img\GUI\radial menu\" travel ".png")
+		Gui, %GUI%: Add, Pic, % (settings.macros[travel] ? "Hidden " : "") . (index = 1 ? "Section xs" : "ys x+" fWidth/2) " BackgroundTrans gSettings_macros2 HWNDhwnd", % "HBitmap:*" vars.pics.settings_macros[travel]
+		Gui, %GUI%: Add, Pic, % (settings.macros[travel] ? "" : "Hidden ") "xp yp BackgroundTrans gSettings_macros2 HWNDhwnd1", % "HBitmap:*" vars.pics.settings_macros[travel "2"]
+		vars.hwnd.settings["fasttravel_" travel] := vars.hwnd.help_tooltips["settings_macros " travel] := hwnd, vars.hwnd.settings["fasttravel_" travel "2"] := vars.hwnd.help_tooltips["settings_macros " travel "|"] := hwnd1
 	}
 
 	Gui, %GUI%: Font, bold underline
@@ -3570,13 +3576,13 @@ Settings_macros()
 	Gui_Label(GUI, "Hidden xp yp wp Center gSettings_macros2 cRed", " " Lang_Trans("global_save") " ",, ["hwnd.settings.custommacros_save", "_bar"], slop,, "push FF0000")
 
 	Gui_Label(GUI, "Hidden ys x" xPos " w" wHotkey " Center gSettings_macros2 cRed", Lang_Trans("global_save"),, ["hwnd.settings.hotkeysave_custommacros", "_bar"], [slop, 0, slop, 0],, "push FF0000", cButtons)
-	Gui_Label(GUI, "xp yp w" wHotkey " Center", Lang_Trans("global_hotkey",,, 1), "settings_macros custom",, [slop, 0, slop, 0])
+	Gui_Label(GUI, "xp yp w" wHotkey " Center", Lang_Trans("global_hotkey",,, 1), "settings_macros custom", ["hwnd.settings.hotkeylabel_custommacros", "_bar"], [slop, 0, slop, 0])
 
 	Gui_Label(GUI, "ys x+0 w" 6*fWidth,, "settings_macros hotkeys|",, [0, slop, 0, slop],,, "0x50" cButtons)
 	Gui, %GUI%: Font, % "s" settings.general.fSize - 4
-	Gui, %GUI%: Add, Edit, % "xp yp wp hp Center HWNDhwnd gSettings_macros2 cBlack", % settings.macros.hotkey_custommacros
+	Gui, %GUI%: Add, Edit, % "xp yp wp hp Border Center HWNDhwnd gSettings_macros2 cBlack", % settings.macros.hotkey_custommacros
 	Gui, %GUI%: Font, % "s" settings.general.fSize
-	vars.hwnd.settings.hotkey_custommacros := hwnd
+	vars.hwnd.settings.hotkey_custommacros := hwnd, Gui_AddTooltip(hwnd, "settings_macros hotkeys|")
 
 	wEdit := Max(wHeader, 2*settings.general.fWidth + Round(settings.general.fWidth * 3.2 * 4.5)) + wHotkey - settings.general.fHeight + 4*settings.general.fWidth
 	Loop 9
@@ -3588,14 +3594,14 @@ Settings_macros()
 		Gui, %GUI%: Font, % "s" settings.general.fSize - 2
 		Gui, %GUI%: Add, Edit, % "xp yp wp hp Center cBlack HWNDhwnd Limit3 gSettings_macros2" (A_Index = 1 ? " Hidden" : ""), % settings.macros["label_" A_Index - 1]
 		Gui, %GUI%: Font, % "s" settings.general.fSize
-		Gui_Label(GUI, "ys x+0 w" wEdit,, (A_Index != 1 ? "settings_macros command" handle : ""),, [0, slop, 0, slop],,, "0x50" cButtons)
+		Gui_Label(GUI, "ys x+0 w" wEdit,, "settings_macros command" handle,, [0, slop, 0, slop],,, "0x50" cButtons)
 		Gui, %GUI%: Font, % "s" settings.general.fSize - 2
 		Gui, %GUI%: Add, Edit, % "xp yp wp hp cBlack HWNDhwnd1 gSettings_macros2", % settings.macros["command_" A_Index - 1]
 		Gui, %GUI%: Font, % "s" settings.general.fSize
 
 		If (A_Index != 1)
-			vars.hwnd.settings["label_" A_Index - 1] := hwnd
-		vars.hwnd.settings["command_" A_Index - 1] := hwnd1, handle .= "|"
+			vars.hwnd.settings["label_" A_Index - 1] := hwnd, Gui_AddTooltip(hwnd, "settings_macros label" handle)
+		vars.hwnd.settings["command_" A_Index - 1] := hwnd1, Gui_AddTooltip(hwnd1, "settings_macros command" handle), handle .= "|"
 	}
 }
 
@@ -3628,13 +3634,20 @@ Settings_macros2(cHWND)
 			vars.pics.radial.macros := {}
 
 		Case InStr(check, "fasttravel_"):
+			control := (RegExMatch(control, "2$") ? SubStr(control, 1, -1) : control)
 			IniWrite, % (settings.macros[control] := !settings.macros[control]), % "ini" vars.poe_version "\chat macros.ini", settings, % "enable " control
-			GuiControl, % (settings.macros[control] ? "-" : "+") "Hidden", % vars.hwnd.settings["fasttravel_" control "_bar"]
+			GuiControl, % (settings.macros[control] ? "-" : "+") "Hidden", % vars.hwnd.settings["fasttravel_" control "2"]
+			GuiControl, % (settings.macros[control] ? "+" : "-") "Hidden", % vars.hwnd.settings["fasttravel_" control]
 
 		Case InStr(check, "hotkey_"):
 			input := LLK_ControlGet(cHWND)
 			GuiControl, % (input != settings.macros["hotkey_" control] ? "-" : "+") "Hidden", % vars.hwnd.settings["hotkeysave_" control]
 			GuiControl, % (input != settings.macros["hotkey_" control] ? "-" : "+") "Hidden", % vars.hwnd.settings["hotkeysave_" control "_bar"]
+			If vars.linux
+			{
+				GuiControl, % (input != settings.macros["hotkey_" control] ? "+" : "-") "Hidden", % vars.hwnd.settings["hotkeylabel_" control]
+				GuiControl, % (input != settings.macros["hotkey_" control] ? "+" : "-") "Hidden", % vars.hwnd.settings["hotkeylabel_" control "_bar"]
+			}
 
 		Case InStr(check, "hotkeysave_"):
 			input := LLK_ControlGet(vars.hwnd.settings["hotkey_" control])
@@ -3783,13 +3796,14 @@ Settings_mapinfo()
 		{
 			label := (val ? Lang_Trans("maps_stats" . StrReplace(vars.poe_version, " "), A_Index + 1) : "")
 			Gui_Label(GUI, (InStr("14", A_Index) ? "Section " (A_Index = 1 ? "ys x+0" : "xs y+0") : "ys x+0") " w" fHeight " Center", label, "settings_mapinfo requirements" handle,,,,, (val ? "" : settings.general.cButtons2))
-			Gui_Label(GUI, "ys x+0 w" 3*fWidth,, "settings_mapinfo requirements|" handle,, [0, (A_Index = 3), 0, (A_Index = 6)],,, (val ? "0x50" cButtons : settings.general.cButtons2)), handle .= "||"
+			Gui_Label(GUI, "ys x+0 w" 3*fWidth,, "settings_mapinfo requirements|" handle,, [0, (A_Index = 3), 0, (A_Index = 6)],,, (val ? "0x50" cButtons : settings.general.cButtons2))
 			Gui, %GUI%: Font, % "s" settings.general.fSize - 4
 			If val
 			{
-				Gui, %GUI%: Add, Edit, % "xp yp wp hp Center cBlack Number HWNDhwnd1 Limit3 gSettings_mapinfo2", % settings.mapinfo.roll_requirements[val]
-				vars.hwnd.settings["thresh_" val] := hwnd1
+				Gui, %GUI%: Add, Edit, % "xp yp wp hp Border Center cBlack Number HWNDhwnd1 Limit3 gSettings_mapinfo2", % settings.mapinfo.roll_requirements[val]
+				vars.hwnd.settings["thresh_" val] := hwnd1, Gui_AddTooltip(hwnd1, "settings_mapinfo requirements|" handle)
 			}
+			handle .= "||"
 			Gui, %GUI%: Font, % "s" settings.general.fSize
 		}
 	}
@@ -3829,8 +3843,8 @@ Settings_mapinfo()
 	ControlGetPos, x1, y1, w1, h1,, % "ahk_id " hwnd1
 	Gui_Label(GUI, "ys x+0 w" (settings.general.fWidth * vars.settings.min_width) - w1,, "settings_mapinfo modsearch",, [0, slop, 0, slop],,, "0x50" cButtons)
 	Gui, %GUI%: Font, % "norm s" settings.general.fSize - 4
-	Gui, %GUI%: Add, Edit, % "xp yp wp hp cBlack HWNDhwnd2 gSettings_mapinfo2", % vars.settings.mapinfo_search
-	vars.hwnd.settings.modsearch := hwnd2, vars.hwnd.settings.modsearch_ok := hwnd1
+	Gui, %GUI%: Add, Edit, % "xp yp wp hp Border cBlack HWNDhwnd2 gSettings_mapinfo2", % vars.settings.mapinfo_search
+	vars.hwnd.settings.modsearch := hwnd2, vars.hwnd.settings.modsearch_ok := hwnd1, Gui_AddTooltip(hwnd2, "settings_mapinfo modsearch")
 	Gui, %GUI%: Font, % "s" settings.general.fSize
 
 	If (search := vars.settings.mapinfo_search)
@@ -4122,7 +4136,7 @@ Settings_maptracker()
 		}
 
 		If Mod(added, 4)
-			width := wContentHeader - (LLK_ControlGetPos(hwnd.back).xMax - x_anchor), Gui_Label(GUI, "ys x+0 w" width,,,, [0, 0, 0, slop],,, cButtons2)
+			width := wContentHeader - (LLK_ControlGetPos(hwnd.back).xMax - x_anchor) + (vars.linux ? 1 : 0), Gui_Label(GUI, "ys x+0 w" width,,,, [0, 0, 0, slop],,, cButtons2)
 
 		Gui_Label(GUI, "Section xs w" wContentHeader, " " Lang_Trans("maptracker_content") . Lang_Trans("global_colon") " " Lang_Trans("m_maptracker_screen",,, 1), "settings_maptracker screen tracking",, [slop, slop, 0, 0])
 		handle := "", added := 0, screens := LLK_HasVal(vars.maptracker.mechanics, 2,,, 1), column := 1
@@ -4136,9 +4150,9 @@ Settings_maptracker()
 		}
 
 		If Mod(added, 4)
-			width := wContentHeader - (LLK_ControlGetPos(hwnd.back).xMax - x_anchor), Gui_Label(GUI, "ys x+0 w" width,,,, [0, 0, 0, slop],,, cButtons2)
+			width := wContentHeader - (LLK_ControlGetPos(hwnd.back).xMax - x_anchor) + (vars.linux ? 1 : 0), Gui_Label(GUI, "ys x+0 w" width,,,, [0, 0, 0, slop],,, cButtons2)
 
-		Gui_Label(GUI, "Section xs", " " Lang_Trans("maptracker_content") . Lang_Trans("global_colon") " " Lang_Trans("m_maptracker_portalreminder",,, 1) " ",,, [slop, 0, (slop && !settings.maptracker.portal_reminder), 0])
+		Gui_Label(GUI, "Section xs", " " Lang_Trans("m_maptracker_portalreminder",,, 1) " ",,, [slop, 0, (slop && !settings.maptracker.portal_reminder), 0])
 		hwnd := Gui_Label(GUI, "ys x+0 w" wOn " Center gSettings_maptracker2", Lang_Trans("global_" (settings.maptracker.portal_reminder ? "on" : "off")), "settings_maptracker portal reminder", "hwnd.settings.portal_reminder", [0, slop, 0, (slop && !settings.maptracker.portal_reminder)],,, cButtons, settings.maptracker.portal_reminder)
 
 		If settings.maptracker.portal_reminder
@@ -4146,9 +4160,9 @@ Settings_maptracker()
 			hwnd2 := Gui_Label(GUI, "Section xs y+0" (Blank(settings.maptracker.portal_hotkey) ? " cRed" : ""), " " Lang_Trans("global_hotkey") " ",, "hwnd.settings.portal_hotkey_label", [0, 0, slop, 0])
 			Gui_Label(GUI, "ys x+0 w" LLK_ControlGetPos(hwnd.back).xMax - LLK_ControlGetPos(hwnd2.back).xMax,, "settings_maptracker portal hotkey",, [0, 0, 0, slop],,, "0x50" cButtons)
 			Gui, %GUI%: Font, % "s" settings.general.fSize - 2
-			Gui, %GUI%: Add, Edit, % "xp yp wp hp Center cBlack gSettings_maptracker2 HWNDhwnd", % settings.maptracker.portal_hotkey
+			Gui, %GUI%: Add, Edit, % "xp yp wp hp Border Center cBlack gSettings_maptracker2 HWNDhwnd", % settings.maptracker.portal_hotkey
 			Gui, %GUI%: Font, % "s" settings.general.fSize
-			vars.hwnd.settings.portal_hotkey := hwnd
+			vars.hwnd.settings.portal_hotkey := hwnd, Gui_AddTooltip(hwnd, "settings_maptracker portal hotkey")
 		}
 	}
 }
@@ -5016,16 +5030,16 @@ Settings_qol()
 	If settings.qol.quickpob
 	{
 		Gui_Label(GUI, "Hidden Section xs y+0 w" wHotkey " Center cRed gSettings_qol2", Lang_Trans("global_save"),, ["hwnd.settings.quickpob_save", "_bar"],,, "push FF0000", cButtons)
-		Gui_Label(GUI, "xp yp w" wHotkey " Center", Lang_Trans("global_hotkey",,, 1))
+		Gui_Label(GUI, "xp yp w" wHotkey " Center", Lang_Trans("global_hotkey",,, 1),, ["hwnd.settings.quickpob_label", "_bar"])
 
 		For index, val in ["ctrl", "alt"]
 			Gui_Label(GUI, "ys x+0 w" wControl " Center gSettings_qol2", Lang_Trans("global_" val),, "hwnd.settings.quickpob_" val,,,, cButtons, settings.quickpob["hotkey_" val])
 
 		Gui_Label(GUI, "ys x+0 w" 2.5*wControl,, "settings_hotkeys formatting",,,,, "0x50" cButtons)
 		Gui, %GUI%: Font, % "s" settings.general.fSize - 4
-		Gui, %GUI%: Add, Edit, % "xp yp wp hp Center cBlack gSettings_qol2 HWNDhwnd1", % settings.quickpob.hotkey
+		Gui, %GUI%: Add, Edit, % "xp yp wp hp Border Center cBlack gSettings_qol2 HWNDhwnd1", % settings.quickpob.hotkey
 		Gui, %GUI%: Font, % "s" settings.general.fSize
-		vars.hwnd.settings.quickpob_hotkey := hwnd1
+		vars.hwnd.settings.quickpob_hotkey := hwnd1, Gui_AddTooltip(hwnd1, "settings_hotkeys formatting")
 
 		If wFiller3
 			Gui_Label(GUI, "ys x+0 w" wFiller3 " h" 2*fHeight - 2,,,,,,, cButtons2)
@@ -5194,6 +5208,11 @@ Settings_qol2(cHWND)
 		IniWrite, % (settings.quickpob.hotkey_ctrl := vars.settings.quickpob_ctrl_provisional), % "ini" vars.poe_version "\qol tools.ini", quickpob, ctrl modifier
 		GuiControl, % "+Hidden", % vars.hwnd.settings.quickpob_save
 		GuiControl, % "+Hidden", % vars.hwnd.settings.quickpob_save_bar
+		If vars.linux
+		{
+			GuiControl, % "-Hidden", % vars.hwnd.settings.quickpob_label
+			GuiControl, % "-Hidden", % vars.hwnd.settings.quickpob_label_bar
+		}
 		GuiControl, % "+cBlack", % vars.hwnd.settings.quickpob_hotkey
 		GuiControl, % "movedraw", % vars.hwnd.settings.quickpob_hotkey
 	}
@@ -5204,6 +5223,11 @@ Settings_qol2(cHWND)
 		GuiControl, % "movedraw", % cHWND
 		GuiControl, % (modified ? "-" : "+") "Hidden", % vars.hwnd.settings.quickpob_save
 		GuiControl, % (modified ? "-" : "+") "Hidden", % vars.hwnd.settings.quickpob_save_bar
+		If vars.linux
+		{
+			GuiControl, % (modified ? "+" : "-") "Hidden", % vars.hwnd.settings.quickpob_label
+			GuiControl, % (modified ? "+" : "-") "Hidden", % vars.hwnd.settings.quickpob_label_bar
+		}
 	}
 	Else If (check = "quickpob_snip")
 	{
@@ -5558,6 +5582,7 @@ Settings_screenchecks()
 		Gui_Label(GUI, "ys x+0 w" 4*fWidth,, "settings_screenchecks variance input",, [0, slop, 0, slop],,, "0x01000000")
 		Gui, %GUI%: Font, % "s" settings.general.fSize - 2
 		Gui, %GUI%: Add, Edit, % "xp yp wp hp Center Border Number Limit3 cBlack gSettings_screenchecks2 HWNDhwnd", % vars.pixelsearch.variation
+		vars.hwnd.settings.variance_pixel := hwnd, Gui_AddTooltip(hwnd, "settings_screenchecks variance input")
 		Gui, %GUI%: Font, % "s" settings.general.fSize
 	}
 
@@ -5586,9 +5611,9 @@ Settings_screenchecks()
 			Gui_Label(GUI, "ys", " " Lang_Trans("global_variance") " ", "settings_screenchecks variance|",, [slop, 0, slop, 0])
 			Gui_Label(GUI, "ys x+0 w" 4*fWidth " Center",, "settings_screenchecks variance input|",, [0, slop, 0, slop],,, "0x01000000")
 			Gui, %GUI%: Font, % "s" settings.general.fSize - 2
-			Gui, %GUI%: Add, Edit, % "xp yp wp hp Center Number Limit3 cBlack gSettings_screenchecks2 HWNDhwnd", % vars.imagesearch.variation
+			Gui, %GUI%: Add, Edit, % "xp yp wp hp Border Center Number Limit3 cBlack gSettings_screenchecks2 HWNDhwnd", % vars.imagesearch.variation
 			Gui, %GUI%: Font, % "s" settings.general.fSize
-			vars.hwnd.settings.variance_image := hwnd
+			vars.hwnd.settings.variance_image := hwnd, Gui_AddTooltip(hwnd, "settings_screenchecks variance input|")
 		}
 	}
 	Else If !(active_pixel.Count() + active_image.Count())
@@ -5782,8 +5807,8 @@ Settings_searchstrings()
 
 	Gui_Label(GUI, "ys x+0 w" width,, "settings_searchstrings add",, [0, slop, 0, slop],,, "0x50" cButtons)
 	Gui, %GUI%: Font, % "s" settings.general.fSize - 2
-	Gui, %GUI%: Add, Edit, % "xp yp wp hp cBlack HWNDhwnd"
-	vars.hwnd.settings.name := hwnd
+	Gui, %GUI%: Add, Edit, % "xp yp wp hp Border cBlack HWNDhwnd"
+	vars.hwnd.settings.name := hwnd, Gui_AddTooltip(hwnd, "settings_searchstrings add")
 	Gui, %GUI%: Font, % "s" settings.general.fSize
 	GuiControl, % "+c" (!vars.searchstrings.enabled ? cDisabled : "White"), % vars.hwnd.settings["search-strings"]
 	GuiControl, % "movedraw", % vars.hwnd.settings["search-strings"]
@@ -5796,12 +5821,12 @@ Settings_searchstrings()
 	Gui_Label(GUI, "Section xs gSettings_searchstrings2", " " Lang_Trans("m_search_edit") " ", "settings_searchstrings edit" handle, "hwnd.settings.edit_universal_search-strings", slop,,, cButtons)
 
 	Gui_Label(GUI, "Hidden ys w" wHotkey " Center cRed gSettings_searchstrings2", Lang_Trans("global_save"),, ["hwnd.settings.universal_save", "_bar"], [slop, 0, slop, 0],, "push FF0000", cButtons)
-	hwnd := Gui_Label(GUI, "xp yp w" wHotkey " Center", Lang_Trans("global_hotkey",,, 1),,, [slop, 0, slop, 0])
+	hwnd := Gui_Label(GUI, "xp yp w" wHotkey " Center", Lang_Trans("global_hotkey",,, 1),, ["hwnd.settings.universal_label", "_bar"], [slop, 0, slop, 0])
 	Gui_Label(GUI, "ys x+0 w" xMax - LLK_ControlGetPos(hwnd.text).xMax,, "settings_hotkeys formatting",, [0, slop, 0, slop],,, "0x50" cButtons)
 	Gui, %GUI%: Font, % "s" settings.general.fSize - 4
-	Gui, %GUI%: Add, Edit, % "xp yp wp hp cBlack HWNDhwnd2 gSettings_searchstrings2", % settings.searchstrings.universal_hotkey
+	Gui, %GUI%: Add, Edit, % "xp yp wp hp Border cBlack HWNDhwnd2 gSettings_searchstrings2", % settings.searchstrings.universal_hotkey
 	Gui, %GUI%: Font, % "s" settings.general.fSize
-	vars.hwnd.help_tooltips["settings_searchstrings universal"] := hwnd_pic, vars.hwnd.settings.universal_bind := hwnd2
+	vars.hwnd.help_tooltips["settings_searchstrings universal"] := hwnd_pic, vars.hwnd.settings.universal_bind := hwnd2, Gui_AddTooltip(hwnd2, "settings_hotkeys formatting")
 }
 
 Settings_searchstrings2(cHWND)
@@ -5892,6 +5917,11 @@ Settings_searchstrings2(cHWND)
 		input := LLK_ControlGet(cHWND)
 		GuiControl, % (input != settings.searchstrings.universal_hotkey ? "-" : "+") "Hidden", % vars.hwnd.settings.universal_save
 		GuiControl, % (input != settings.searchstrings.universal_hotkey ? "-" : "+") "Hidden", % vars.hwnd.settings.universal_save_bar
+		If vars.linux
+		{
+			GuiControl, % (input != settings.searchstrings.universal_hotkey ? "+" : "-") "Hidden", % vars.hwnd.settings.universal_label
+			GuiControl, % (input != settings.searchstrings.universal_hotkey ? "+" : "-") "Hidden", % vars.hwnd.settings.universal_label_bar
+		}
 	}
 	Else If (check = "universal_save")
 	{
@@ -5909,6 +5939,11 @@ Settings_searchstrings2(cHWND)
 		IniWrite, % """" input """", % "ini" vars.poe_version "\search-strings.ini", universal_search-strings, hotkey_
 		GuiControl, +Hidden, % vars.hwnd.settings.universal_save
 		GuiControl, +Hidden, % vars.hwnd.settings.universal_save_bar
+		If vars.linux
+		{
+			GuiControl, % "-Hidden", % vars.hwnd.settings.universal_label
+			GuiControl, % "-Hidden", % vars.hwnd.settings.universal_label_bar
+		}
 	}
 	Else LLK_ToolTip("no action")
 }
@@ -5949,9 +5984,9 @@ Settings_stash()
 		Gui_Label(GUI, "ys", " " Lang_Trans("global_hotkey") " ",,, [slop, 0, slop, 0])
 		Gui_Label(GUI, "ys x+0 w" 6*fWidth,, "settings_stash hotkey",, [0, slop, 0, slop],,, "0x50" cButtons)
 		Gui, %GUI%: Font, % "s" settings.general.fSize - 4
-		Gui, %GUI%: Add, Edit, % "xp yp wp hp Center HWNDhwnd cBlack Border gSettings_stash2", % settings.stash.hotkey
+		Gui, %GUI%: Add, Edit, % "xp yp wp hp Border Center HWNDhwnd cBlack Border gSettings_stash2", % settings.stash.hotkey
 		Gui, %GUI%: Font, % "s" settings.general.fSize
-		vars.hwnd.settings.hotkey := hwnd
+		vars.hwnd.settings.hotkey := hwnd, Gui_AddTooltip(hwnd, "settings_stash hotkey")
 	}
 
 	Gui_Label(GUI, "Section xs", " " Lang_Trans("global_league") " ",,, [slop, 0, slop, 0])
@@ -6238,13 +6273,14 @@ Settings_stash_profiles(GUI_name, tab)
 
 		array := (tab = "global" ? settings.stash.global_profile[A_Index] : settings.stash[tab].limits[A_Index])
 		Gui_Label(GUI_name, "xs y+0 w" fHeight " h" fHeight - 2,, "settings_stash currencies" handle,, [0, 0, (slop && A_Index = 1), 0],,, "0x50" cButtons)
-		Gui, %GUI_name%: Add, Edit, % "xp yp wp hp Center HWNDhwnd2 gSettings_stash2 Limit1", % currencies[array.3]
+		Gui, %GUI_name%: Add, Edit, % "xp yp wp hp Border Center HWNDhwnd2 gSettings_stash2 Limit1", % currencies[array.3]
 
 		Gui_Label(GUI_name, "Section ys x+0 w" 4*fWidth " h" fHeight - 2,, "settings_stash top" handle,,,,, "0x50" cButtons)
-		Gui, %GUI_name%: Add, Edit, % "xp yp wp hp Center HWNDhwnd gSettings_stash2 Limit" style, % array.2
+		Gui, %GUI_name%: Add, Edit, % "xp yp wp hp Border Center HWNDhwnd gSettings_stash2 Limit" style, % array.2
 
 		Gui_Label(GUI_name, "xs y+0 w" 4*fWidth " h" fHeight - 2,, "settings_stash bot" handle,, [0, 0, 0, (slop && A_Index = 5)],,, "0x50" cButtons)
 		Gui, %GUI_name%: Add, Edit, % "xp yp wp hp Border Center HWNDhwnd1 Limit gSettings_stash2 wp hp" style, % array.1
+		Gui_AddTooltip(hwnd2, "settings_stash currencies" handle), Gui_AddTooltip(hwnd, "settings_stash top" handle), Gui_AddTooltip(hwnd1, "settings_stash bot" handle)
 		vars.hwnd.settings["limits" A_Index "top_" tab] := hwnd, vars.hwnd.settings["limits" A_Index "bot_" tab] := hwnd1, vars.hwnd.settings["limits" A_Index "cur_" tab] := hwnd2, handle .= "|"
 	}
 }
@@ -6381,8 +6417,8 @@ Settings_TLDR()
 	Gui_Label(GUI, "ys x+0 w" wShared " Center gSettings_TLDR2", Lang_Trans("global_shared"), "settings_TLDR hotkey shared", "hwnd.settings.hotkey_shared",,,, cButtons, [shared, "White"])
 	Gui_Label(GUI, "xp y+0 w" (shared ? 2*wShared : wShared),, "settings_TLDR " (shared ? "z " : "") "hotkey",, [0, 0, 0, (slop && shared)],,, "0x50" cButtons)
 	Gui, %GUI%: Font, % "s" settings.general.fSize - 2
-	Gui, %GUI%: Add, Edit, % "xp yp wp hp Center HWNDhwnd2 cBlack gSettings_TLDR2", % (shared ? settings.TLDR.z_hotkey : settings.TLDR.hotkey)
-	vars.hwnd.settings.hotkey := hwnd2
+	Gui, %GUI%: Add, Edit, % "xp yp wp hp Border Center HWNDhwnd2 cBlack gSettings_TLDR2", % (shared ? settings.TLDR.z_hotkey : settings.TLDR.hotkey)
+	vars.hwnd.settings.hotkey := hwnd2, Gui_AddTooltip(hwnd2, "settings_TLDR " (shared ? "z " : "") "hotkey")
 	Gui, %GUI%: Font, % "s" settings.general.fSize
 
 	Gui_Label(GUI, "ys " (shared ? "xp+" wShared : "x+0") " w" wShared " Center gSettings_TLDR2", Lang_Trans("global_separate"), "settings_TLDR hotkey separate", "hwnd.settings.hotkey_separate", [0, slop, 0, 0],,, cButtons, [!shared, "White"])
@@ -6391,8 +6427,8 @@ Settings_TLDR()
 	{
 		Gui_Label(GUI, "xp y+0 w" wShared,, "settings_TLDR z hotkey",, [0, 0, 0, slop],,, "0x50" cButtons)
 		Gui, %GUI%: Font, % "s" settings.general.fSize - 2
-		Gui, %GUI%: Add, Edit, % "xp yp wp hp Center HWNDhwnd cBlack gSettings_TLDR2", % settings.TLDR.z_hotkey
-		vars.hwnd.settings.z_hotkey := hwnd
+		Gui, %GUI%: Add, Edit, % "xp yp wp hp Border Center HWNDhwnd cBlack gSettings_TLDR2", % settings.TLDR.z_hotkey
+		vars.hwnd.settings.z_hotkey := hwnd, Gui_AddTooltip(hwnd, "settings_TLDR z hotkey")
 		Gui, %GUI%: Font, % "s" settings.general.fSize
 	}
 
@@ -6834,12 +6870,12 @@ Settings_CharTracking(mode, wEdits := "", yCoord := 0)
 
 	Gui, %GUI%: Font, % "s" settings.general.fSize - (mode = "general" ? 2 : 4)
 	char_text := (mode = "general" ? settings.general.character : settings.leveltracker["guide" profile].info.character)
-	Gui, %GUI%: Add, Edit, % "xp yp wp hp cBlack HWNDhwnd1 LowerCase gSettings_CharTracking2", % char_text
+	Gui, %GUI%: Add, Edit, % "xp yp wp hp Border cBlack HWNDhwnd1 LowerCase gSettings_CharTracking2", % char_text
 
 	If (mode = "general" && settings.general.character || mode = "leveltracker")
 		Gui_Label(GUI, "xs xp y+0 wp h" fHeight - 2 " 0x200", " " Lang_Trans("system_parenthesis",, [(level ? level : "00")]) " " (level ? vars.log.character_class : Lang_Trans("m_permission_unknown")), "settings_ascendancy",, [0, 0, 0, (mode = "general" && !build)],,, 0)
 	Gui, %GUI%: Font, % "s" settings.general.fSize
-	vars.hwnd.settings.charinfo := hwnd1
+	vars.hwnd.settings.charinfo := hwnd1, Gui_AddTooltip(hwnd1, "settings_" (mode = "general" ? "active character" : "leveltracker character info"))
 
 	If vars.log.level && settings.features.maptracker && settings.maptracker.character || (mode = "leveltracker")
 	{
@@ -6847,9 +6883,9 @@ Settings_CharTracking(mode, wEdits := "", yCoord := 0)
 		Gui, %GUI%: Font, % "s"settings.general.fSize - 2
 		build_text := (mode = "general" ? settings.general.build : settings.leveltracker["guide" profile].info.name)
 		Gui_Label(GUI, "ys x+0 w" wEdits " h" fHeight - 2,, "settings_" (mode = "general" ? "active build" : "leveltracker profile name"),, [0, 0, 0, slop],,, "0x50" cButtons2)
-		Gui, %GUI%: Add, Edit, % "xp yp wp hp cBlack HWNDhwnd1 LowerCase gSettings_CharTracking2", % build_text
+		Gui, %GUI%: Add, Edit, % "xp yp wp hp Border cBlack HWNDhwnd1 LowerCase gSettings_CharTracking2", % build_text
 		Gui, %GUI%: Font, % "s" settings.general.fSize
-		vars.hwnd.settings.buildinfo := hwnd1
+		vars.hwnd.settings.buildinfo := hwnd1, Gui_AddTooltip(hwnd1, "settings_" (mode = "general" ? "active build" : "leveltracker profile name"))
 	}
 }
 
